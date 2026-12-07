@@ -1,0 +1,37 @@
+# 生产环境一键部署编排（FastAPI 应用 + Caddy 自动免费签发/续期 HTTPS 证书）
+# 启动命令：docker compose up -d --build
+
+services:
+  um-qa:
+    build: .
+    container_name: um-grad-qa
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "8000"
+    volumes:
+      - ./data:/app/data
+      - ./knowledge:/app/knowledge:ro
+      - ./web/images:/app/web/images:ro
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: um-grad-caddy
+    restart: unless-stopped
+    depends_on:
+      - um-qa
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - DOMAIN=${DOMAIN:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

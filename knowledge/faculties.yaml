@@ -1,0 +1,736 @@
+# 澳门大学（UM）2026年8月改组后最新 17 个官方单位（研究生院总院 + 10大学院 + 6大研究院）硕博专业与通讯录源数据
+# 架构设计：
+# 1. 每个单位下设本院直属专业（master_programmes / doctoral_programmes）；
+# 2. 跨院共建、研究院挂靠但由实体学院实质招生的项目统一维护在底部 joint_programmes（单一数据源，自动双向映射到相关学院与研究院的“跨院共建 / 联合招生”栏，零重复统计）。
+
+general_contacts:
+  grs:
+    id: GRS
+    name: 澳门大学研究生院
+    name_en: Graduate School (GRS)
+    group: 总院统筹与网申系统
+    scope: 统筹全校硕博网申系统、账号密码、报名费缴纳、推荐信系统、学历核验及录取通知书发放
+    email: gradschool@um.edu.mo
+    phone: "+853 8822 4898"
+    fax: "+853 8822 2327"
+    address: 澳门大学行政楼（N6）G001 室
+    website: https://grs.um.edu.mo/
+    programmes_url: https://grs.um.edu.mo/index.php/prospective-students/
+    master_url: https://grs.um.edu.mo/index.php/prospective-students/master-s-degree-postgraduate-certificate-diploma-programmes/
+    doctoral_url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+    apply_portal: https://isw.um.edu.mo/naweb_grs/
+
+timelines:
+  master:
+    title: 2027/2028 硕士网申日程
+    rounds:
+      - label: 第一期
+        date: 2026.08.03 – 12.03
+      - label: 第二期
+        date: 2026.12.04 – 2027.04.30
+  phd:
+    title: 2027/2028 博士网申日程
+    rounds:
+      - label: 第1轮（秋季入学）
+        date: 2026.08.03 – 10.23
+      - label: 第2轮（秋季入学）
+        date: 2026.10.24 – 2027.04.30
+      - label: 博士奖学金/助教期
+        date: 2026.08.03 – 2027.01.08
+      - label: 第3轮（春季·部分）
+        date: 2027.05.04 – 07.30
+
+units:
+  # ==================== 五大新科技与设计类学院（2026年8月重组及新设） ====================
+  - id: FIC
+    name: 信息学院
+    name_en: Faculty of Information Science and Computing
+    group: 科技与设计类学院
+    legacy_names: [科技学院, FST, 电脑及资讯科学系, DCIS]
+    campus_note: 下设人工智能、计算机及信息科学、微电子、机器人四系；实行“一校两区”联动（主校区及澳琴国际教育大学城一期办学点）
+    special_rules:
+      - 原“科技学院（FST）”计算机与信息科学板块于 2026 年 8 月组建为信息学院（FIC）。
+      - “数据科学（MSABDTS）”由数据科学研究中心（CDS，现隶属人工智能与脑科学研究院 IAIBS，课程专页 cds.iaibs.um.edu.mo）统筹，信息学院（FIC）承担 4 门核心基础课教学及“人工智能应用”等核心方向的培养与实质招生；“微电子学（MSc / MPhil）”与微电子研究院（IME）联合培养并由 FIC 实质招生。网申系统不按学院划分，直接在专业总表中勾选对应课程与具体范畴即可。
+      - 网申人工智能（MSICAI）、微电子等课程须勾选是否接受安排在横琴合作区办学点及主校区上课；在该点上课及科研的学生可申请合作区宿舍。
+    contact:
+      email: fic.enquiry@um.edu.mo
+      phone: "+853 8822 4963"
+      address: 澳门大学 E11 大楼 4040 室
+      website: https://fic.um.edu.mo/
+      programmes_url: https://fic.um.edu.mo/programmes/
+    master_programmes:
+      - name: 理学硕士学位（人工智能）
+        code: MSICAI
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [人工智能, AI, 机器学习, 大模型, 视觉]
+      - name: 理学硕士学位（计算机科学）
+        code: MSCS
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [计算机科学, 计算机, CS, 软件, 网络安全]
+      - name: 理学硕士学位（金融科技）
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [金融科技, FinTech, 区块链, 商业智能]
+      - name: 理学硕士学位（物联网）
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [物联网, IoT, 传感通信]
+      - name: 理学硕士学位（机器人与自主系统）
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [机器人, 自主系统, 自动驾驶, 智能控制]
+      - name: 理学硕士学位（电子商贸技术）
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [电子商贸, 电商技术, E-Commerce]
+    doctoral_programmes:
+      - name: 哲学博士学位（电脑科学 / 计算机科学）
+        code: PhD-CS
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [计算机博士, 人工智能博士, AI博士, CS PhD]
+      - name: 哲学博士学位（电机及电脑工程 — 信息与智能系统方向）
+        url: https://fic.um.edu.mo/programmes/
+        keywords: [电子通信博士, 机器人博士]
+
+  - id: FEG
+    name: 工学院
+    name_en: Faculty of Engineering
+    group: 科技与设计类学院
+    legacy_names: [科技学院, FST, 工程学院]
+    campus_note: 主校区与横琴合作区协同培养新工科人才
+    special_rules:
+      - 原“科技学院（FST）”工程类学系于 2026 年 8 月升级组建为工学院，拓展材料、能源、化工生物及生物医学工程。
+      - 个别新筹办课程（如智能医学工程）以特区公报刊登后正式实施为准。
+    contact:
+      email: feg.enquiry@um.edu.mo
+      phone: "+853 8822 4963"
+      address: 澳门大学 E11 大楼 4040 室
+      website: https://feg.um.edu.mo/
+      programmes_url: https://feg.um.edu.mo/zh-hant/
+    master_programmes:
+      - name: 理学硕士学位（电机及电脑工程）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [电机, 电脑工程, 电气, ECE]
+      - name: 理学硕士学位（机电工程）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [机电, 机械, 制造, 自动化]
+      - name: 理学硕士学位（土木工程 / 水力及环境工程）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [土木, 结构, 水力, 环境工程]
+      - name: 理学硕士学位（建造项目管理）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [建造管理, 工程管理, 项目管理]
+      - name: 理学硕士学位（海岸带环境与安全）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [海岸带, 防灾安全, 海洋环境]
+      - name: 理学硕士学位（智慧海洋技术）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [智慧海洋, 海洋技术, 海洋工程]
+      - name: 理学硕士学位（智能电网）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [智能电网, 电力系统, 新能源, 能源]
+      - name: 理学硕士学位（智能医学工程）
+        url: https://feg.um.edu.mo/zh-hant/
+        keywords: [智能医学工程, 生物医学工程, 医疗器械]
+    doctoral_programmes:
+      - name: 哲学博士学位（土木工程）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [土木博士, 环境工程博士]
+      - name: 哲学博士学位（电机及电脑工程）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [电机博士, 电气工程博士]
+      - name: 哲学博士学位（机电工程）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [机电博士, 机械工程博士, 能源材料博士]
+
+  - id: FSC
+    name: 理学院
+    name_en: Faculty of Science
+    group: 科技与设计类学院
+    legacy_names: [科技学院, FST]
+    campus_note: 立足于澳门氹仔主校区，聚焦数学、物理、化学、生物基础科学支撑
+    special_rules:
+      - 原“科技学院（FST）”数学系及基础理科方向于 2026 年 8 月组建为理学院；“创新材料”硕士与 IAPME 及工学院联合培养。
+    contact:
+      email: fsc.enquiry@um.edu.mo
+      phone: "+853 8822 8551"
+      address: 澳门大学 E11 大楼 4034 室
+      website: https://www.fsc.um.edu.mo/
+      programmes_url: https://www.fsc.um.edu.mo/zh-hant/
+    master_programmes:
+      - name: 理学硕士学位（数学）
+        url: https://www.fsc.um.edu.mo/zh-hant/
+        keywords: [数学, 应用数学, 概率统计, 金融数学]
+      - name: 哲学硕士学位（生物人工智能）
+        url: https://www.fsc.um.edu.mo/zh-hant/
+        keywords: [生物人工智能, 人工智能生物学, AI生物, 计算生物]
+    doctoral_programmes:
+      - name: 哲学博士学位（数学）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [数学博士, 统计博士]
+      - name: 哲学博士学位（物理 / 化学 / 生物学相关方向）
+        url: https://www.fsc.um.edu.mo/zh-hant/
+        keywords: [物理博士, 化学博士, 生物博士]
+
+  - id: FMD
+    name: 医学院
+    name_en: Faculty of Medicine
+    group: 科技与设计类学院
+    legacy_names: [健康科学学院, FHS]
+    campus_note: 主校区与横琴合作区联动发展医学、药学、公共卫生与生命科学
+    special_rules:
+      - 由原“健康科学学院（FHS）”于 2026 年 8 月融入并升级重组而成（如在往年资料见到原健康科学学院 FHS 表述，现均归属本院）。
+    contact:
+      email: um_fmd@um.edu.mo
+      phone: "+853 8822 4130"
+      address: 澳门大学医学院大楼（E12）4045 室
+      website: https://fmd.um.edu.mo/
+      programmes_url: https://fmd.um.edu.mo/zh-hant/
+    master_programmes:
+      - name: 理学硕士学位（全球公共卫生）
+        url: https://fmd.um.edu.mo/zh-hant/
+        keywords: [公共卫生, 流行病学, 健康管理, MPH]
+      - name: 哲学硕士学位（药用食品与营养科学）
+        url: https://fmd.um.edu.mo/zh-hant/
+        keywords: [药用食品, 功能食品, 营养科学]
+    doctoral_programmes:
+      - name: 哲学博士学位（生物医药）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [生物医药博士, 生物医学博士, 肿瘤学, 基因]
+      - name: 公共卫生博士学位（DrPH · 专业博士）
+        code: DrPH
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [公共卫生博士, DrPH]
+
+  - id: FDS
+    name: 设计学院
+    name_en: Faculty of Design
+    group: 科技与设计类学院
+    legacy_names: []
+    campus_note: 2026年全新设立学院，设于澳琴国际教育（大学）城一期，聚焦人工智能与创新设计融合
+    special_rules:
+      - 设计类硕博课程一般须提交个人设计作品集（Portfolio），请按学院课程章程准备。
+    contact:
+      email: fds.enquiry@um.edu.mo
+      phone: "+853 8822 4502"
+      address: 澳琴国际教育（大学）城第一期 13 栋 209 室
+      website: https://fds.um.edu.mo/
+      programmes_url: https://fds.um.edu.mo/zh-hant/
+    master_programmes:
+      - name: 设计学硕士学位（工业设计）
+        url: https://fds.um.edu.mo/zh-hant/
+        keywords: [工业设计, 产品设计, 智能交互设计]
+      - name: 设计学硕士学位（视觉传达设计）
+        url: https://fds.um.edu.mo/zh-hant/
+        keywords: [视觉传达, 平面设计, 数字媒体设计, 视传]
+      - name: 设计学硕士学位（建筑及城市设计）
+        url: https://fds.um.edu.mo/zh-hant/
+        keywords: [建筑设计, 城市设计, 城市规划]
+    doctoral_programmes:
+      - name: 设计学博士学位（工业设计 / 视觉传达设计）
+        url: https://fds.um.edu.mo/zh-hant/
+        keywords: [设计学博士, 工业设计博士, 视传博士]
+
+  # ==================== 人文、商管、教育、法学、社科五大传统优势学院 ====================
+  - id: FBA
+    name: 工商管理学院
+    name_en: Faculty of Business Administration
+    group: 人文社科与商管法教
+    legacy_names: []
+    campus_note: 获 AACSB、AMBA、EQUIS 三重国际认证，位于主校区
+    special_rules:
+      - 报读“工商管理硕士（MBA）”须具备最少 3 年全职工作经验；报读“工商管理博士（DBA）”须具备高级管理经验。
+      - 金融、会计、商业分析等热门商科竞争激烈，建议尽早递交。
+    contact:
+      email: fba.enquiry@um.edu.mo
+      phone: "+853 8822 4736"
+      address: 澳门大学工商管理学院大楼（E22）G031 室
+      website: https://fba.um.edu.mo/
+      programmes_url: https://fba.um.edu.mo/programmes/
+    master_programmes:
+      - name: 理学硕士学位（金融学）
+        url: https://fba.um.edu.mo/
+        keywords: [金融, 金融学, 投资, Finance]
+      - name: 理学硕士学位（会计学）
+        url: https://fba.um.edu.mo/
+        keywords: [会计, 审计, Accounting]
+      - name: 理学硕士学位（商业分析）
+        url: https://fba.um.edu.mo/
+        keywords: [商业分析, BA, Business Analytics, 商业数据]
+      - name: 理学硕士学位（国际综合度假村管理）
+        url: https://fba.um.edu.mo/
+        keywords: [酒店管理, 旅游管理, 度假村, 会展]
+      - name: 工商管理硕士学位（MBA · 需3年工作经验）
+        url: https://fba.um.edu.mo/
+        keywords: [工商管理, MBA, 企业管理]
+      - name: 高级管理人员工商管理硕士学位（EMBA）
+        url: https://fba.um.edu.mo/
+        keywords: [EMBA, 高管商学院]
+    doctoral_programmes:
+      - name: 哲学博士学位（工商管理：金融 / 会计 / 商业分析 / 市场学 / 管理学 / 旅游管理）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [商科博士, 金融博士, 会计博士, 管理学博士, PhD BA]
+      - name: 工商管理博士学位（DBA · 专业博士）
+        code: DBA
+        url: https://fba.um.edu.mo/
+        keywords: [工商管理博士, DBA]
+
+  - id: FAH
+    name: 人文学院
+    name_en: Faculty of Arts and Humanities
+    group: 人文社科与商管法教
+    legacy_names: []
+    campus_note: 位于主校区，涵盖中英葡三语、翻译、历史、哲学及艺术
+    special_rules:
+      - 英语研究、英汉翻译等专业对雅思/托福总分及单项要求高于全校最低线，部分方向不接受仅凭六级申请。
+    contact:
+      email: fah.enquiry@um.edu.mo
+      phone: "+853 8822 8357"
+      address: 澳门大学人文学院大楼（E21A）4092 室
+      website: https://fah.um.edu.mo/
+      programmes_url: https://fah.um.edu.mo/
+    master_programmes:
+      - name: 文学硕士学位（翻译研究 — 英汉 / 葡汉）
+        url: https://fah.um.edu.mo/
+        keywords: [翻译, 口译, 笔译, 英汉翻译, 葡语翻译]
+      - name: 文学硕士学位（英语研究）
+        url: https://fah.um.edu.mo/
+        keywords: [英语研究, 英语文学, 应用语言学, 英文]
+      - name: 文学硕士学位（中国历史与文化）
+        url: https://fah.um.edu.mo/
+        keywords: [中国历史, 历史文化, 国学]
+      - name: 文学硕士学位（哲学）
+        url: https://fah.um.edu.mo/
+        keywords: [哲学, 中西哲学]
+      - name: 美术硕士学位（MFA）
+        url: https://fah.um.edu.mo/
+        keywords: [美术, 艺术设计, 书画, MFA]
+      - name: 哲学硕士学位（中国文学 / 中国语言学 / 历史学 / 葡语语言与跨文化研究）
+        url: https://fah.um.edu.mo/
+        keywords: [中国文学, 语言学, 汉语言, 葡萄牙语, 葡语]
+    doctoral_programmes:
+      - name: 哲学博士学位（语言学 / 文学 / 历史学 / 哲学及宗教学）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [文学博士, 语言学博士, 历史博士, 哲学博士, 葡语博士]
+      - name: 艺术博士学位（DFA · 专业博士）
+        code: DFA
+        url: https://fah.um.edu.mo/
+        keywords: [艺术博士, 美术博士, DFA]
+
+  - id: FLL
+    name: 法学院
+    name_en: Faculty of Law
+    group: 人文社科与商管法教
+    legacy_names: []
+    campus_note: 位于主校区，兼具中文法学、葡文法学与英文国际/欧盟法特色
+    special_rules:
+      - 法学院硕士课程在毕业总平均分规定上不套用全校固定 C+ 限制，依学院入学章程及考核综合评定。
+    contact:
+      email: fll.suggestion@um.edu.mo
+      phone: "+853 8822 4071 / 9358"
+      address: 澳门大学法学院大楼（E32）1003 室
+      website: https://fll.um.edu.mo/
+      programmes_url: https://fll.um.edu.mo/
+    master_programmes:
+      - name: 法学硕士学位（中文：宪法基本法 / 刑法 / 民法与知识产权 / 国际商法）
+        url: https://fll.um.edu.mo/
+        keywords: [法学, 中文法学, 民商法, 刑法, 宪法, 知识产权]
+      - name: 法学硕士学位（英文：欧盟法 / 国际法及比较法 / 国际商法）
+        url: https://fll.um.edu.mo/
+        keywords: [国际商法, 欧盟法, 国际法, 比较法, LLM]
+      - name: 法学硕士学位（葡文：法学 / 政法学）
+        url: https://fll.um.edu.mo/
+        keywords: [葡文法学, 政法学]
+      - name: 法学硕士学位（澳门法实务 / 法律与科技）及学士后法律证书
+        url: https://fll.um.edu.mo/
+        keywords: [澳门法, 法律与科技, 科技法]
+    doctoral_programmes:
+      - name: 哲学博士学位（法学：宪法 / 民商法 / 刑法 / 国际法 / 欧盟法 / 科技法等）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [法学博士, PhD Law]
+      - name: 应用法学博士学位（Doctor of Applied Law · 专业博士）
+        url: https://fll.um.edu.mo/
+        keywords: [应用法学博士, 法学专业博士]
+
+  - id: FSS
+    name: 社会科学学院
+    name_en: Faculty of Social Sciences
+    group: 人文社科与商管法教
+    legacy_names: []
+    campus_note: 位于主校区
+    special_rules:
+      - 绝大多数硕士课程为全英文授课；内地生来澳修读须选择全日制（Full-time）课程。
+    contact:
+      email: fss.enquiry@um.edu.mo
+      phone: "+853 8822 8976"
+      address: 澳门大学人文社科大楼（E21B）4031 室
+      website: https://fss.um.edu.mo/
+      programmes_url: https://fss.um.edu.mo/
+    master_programmes:
+      - name: 文学硕士学位（传播学 — 传播与新媒体）
+        url: https://fss.um.edu.mo/
+        keywords: [传播学, 新闻, 新媒体, 传媒]
+      - name: 社会科学硕士学位（经济学）
+        url: https://fss.um.edu.mo/
+        keywords: [经济学, 应用经济]
+      - name: 社会科学硕士学位（国际关系 / 欧洲事务）
+        url: https://fss.um.edu.mo/
+        keywords: [国际关系, 外交, 欧洲事务, 政治学]
+      - name: 社会科学硕士学位（公共行政）
+        url: https://fss.um.edu.mo/
+        keywords: [公共行政, 公共管理, MPA]
+      - name: 社会科学硕士学位（临床心理学 / 犯罪学与刑事司法）
+        url: https://fss.um.edu.mo/
+        keywords: [心理学, 临床心理, 犯罪学, 社会学]
+      - name: 哲学硕士学位（澳门研究）
+        url: https://fss.um.edu.mo/
+        keywords: [澳门研究]
+    doctoral_programmes:
+      - name: 哲学博士学位（传播学 / 经济学 / 心理学 / 社会学 / 公共行政 / 政治学）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [传播学博士, 经济学博士, 心理学博士, 社会学博士, 政治学博士]
+      - name: 公共行政博士学位（DPA · 专业博士）
+        code: DPA
+        url: https://fss.um.edu.mo/
+        keywords: [公共行政博士, DPA]
+
+  - id: FED
+    name: 教育学院
+    name_en: Faculty of Education
+    group: 人文社科与商管法教
+    legacy_names: []
+    campus_note: 位于主校区
+    special_rules:
+      - 报读 TESOL（英语教学）有较高英语单科门槛；报读教育博士（EdD）须具备相关教育从业及管理经验。
+    contact:
+      email: fed.enquiry@um.edu.mo
+      phone: "+853 8822 8789"
+      address: 澳门大学教育学院大楼（E33）4004 室
+      website: https://fed.um.edu.mo/
+      programmes_url: https://fed.um.edu.mo/
+    master_programmes:
+      - name: 文学硕士学位（英语教学 TESOL）
+        url: https://fed.um.edu.mo/
+        keywords: [英语教学, TESOL, 学科英语, 英语教育]
+      - name: 教育硕士 / 哲学硕士（课程与教学 / 教育行政 / 学前教育 / 教育心理 / 体育运动学）
+        url: https://fed.um.edu.mo/
+        keywords: [教育学, 课程与教学, 学前教育, 幼儿教育, 教育心理, 教育行政, 体育]
+      - name: 学士后教育证书课程（PGCE）
+        url: https://fed.um.edu.mo/
+        keywords: [学士后教育证书, 教师资格, PGCE]
+    doctoral_programmes:
+      - name: 哲学博士学位（教育学）
+        url: https://grs.um.edu.mo/index.php/prospective-students/doctoral-degrees-programmes/
+        keywords: [教育学博士, PhD Education]
+      - name: 教育博士学位（EdD · 专业博士）
+        code: EdD
+        url: https://fed.um.edu.mo/
+        keywords: [教育博士, EdD]
+
+  # ==================== 六大前沿研究院与跨学科平台（含 2026 新设 IAIBS 与 ISCT） ====================
+  - id: IAIBS
+    name: 人工智能与脑科学研究院
+    name_en: Institute of Artificial Intelligence and Brain Sciences
+    group: 前沿研究院与跨学科平台
+    legacy_names: [认知与脑科学研究中心]
+    campus_note: 2026年8月首批正式运作的前沿研究院，下设通用人工智能、机器人、认知与脑科学、数据科学四大研究中心
+    special_rules:
+      - 下设数据科学研究中心（CDS，专页 https://cds.iaibs.um.edu.mo/postgraduate-programme/ ），统筹“理学硕士学位（数据科学）”8 大跨学科范畴，核心基础课及 AI 应用方向与信息学院（FIC）协同授课与招生。
+    contact:
+      email: iaibs.enquiry@um.edu.mo
+      phone: "+853 8822 4600"
+      address: 澳门大学科研大楼（N21）1003 室
+      website: https://iaibs.um.edu.mo/
+      programmes_url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    master_programmes:
+      - name: 理学硕士学位（认知神经科学）
+        url: https://iaibs.um.edu.mo/
+        keywords: [认知神经科学, 脑科学, 神经科学, 心理学交叉]
+    doctoral_programmes:
+      - name: 哲学博士学位（脑与认知科学）
+        url: https://iaibs.um.edu.mo/
+        keywords: [脑与认知科学博士, 脑科学博士, 神经科学博士]
+
+  - id: ISCT
+    name: 智慧城市技术研究院
+    name_en: Institute of Smart City Technologies
+    group: 前沿研究院与跨学科平台
+    legacy_names: [智慧城市物联网国家重点实验室, SKL-IOTSC]
+    campus_note: 2026年8月首批正式运作的前沿研究院，依托智慧城市物联网全国重点实验室
+    special_rules:
+      - 采取“实验室 + 研究院 + 学院”协同机制：网申专业总表中无单独“智慧城市”学位名，填报时直接勾选物联网、智能电网或海岸带安全等对应专业即可，博士套磁可直接联系实验室博导。
+    contact:
+      email: iotsc.enquiry@um.edu.mo
+      phone: "+853 8822 4200"
+      address: 澳门大学科研大楼（N21）
+      website: https://iotsc.um.edu.mo/
+      programmes_url: https://iotsc.um.edu.mo/
+    master_programmes: []
+    doctoral_programmes: []
+
+  - id: ICI
+    name: 协同创新研究院
+    name_en: Institute of Collaborative Innovation
+    group: 前沿研究院与跨学科平台
+    legacy_names: []
+    campus_note: 跨学科科研创新平台（注：原下属“数据科学研究中心 CDS”已划归人工智能与脑科学研究院 IAIBS，数据科学课程请见 cds.iaibs.um.edu.mo）
+    special_rules:
+      - 原挂靠本院的“数据科学（MSABDTS）”现已迁至人工智能与脑科学研究院数据科学研究中心（https://cds.iaibs.um.edu.mo/postgraduate-programme/ ）并与信息学院（FIC）协同培养招生。
+    contact:
+      email: ici.enquiry@um.edu.mo
+      phone: "+853 8822 9143"
+      address: 澳门大学 N1 聚贤楼 1 楼 1021 室
+      website: https://ici.um.edu.mo/
+      programmes_url: https://ici.um.edu.mo/
+    master_programmes: []
+    doctoral_programmes:
+      - name: 哲学博士学位（数据科学 / 跨学科博士项目）
+        url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+        keywords: [数据科学博士]
+
+  - id: IME
+    name: 微电子研究院
+    name_en: Institute of Microelectronics
+    group: 前沿研究院与跨学科平台
+    legacy_names: [模拟与混合信号超大规模集成电路国家重点实验室, AMSV]
+    campus_note: 依托模拟与混合信号集成电路全国重点实验室，与信息学院（FIC）微电子系协同办学（设主校区及横琴科教基地班）
+    special_rules:
+      - 微电子硕士实质由信息学院（FIC）负责招生，网申专业总表中同时列有 2 年制授课型“理学硕士（MSc）”与 3 年制研究型“哲学硕士（MPhil）”，勾选时请仔细核对学制与学位类型！
+    contact:
+      email: amsv.enquiry@um.edu.mo
+      phone: "+853 8822 4700"
+      address: 澳门大学科研大楼（N21）3 楼
+      website: https://ime.um.edu.mo/
+      programmes_url: https://ime.um.edu.mo/
+    master_programmes: []
+    doctoral_programmes: []
+
+  - id: ICMS
+    name: 中华医药研究院
+    name_en: Institute of Chinese Medical Sciences
+    group: 前沿研究院与跨学科平台
+    legacy_names: [中药质量研究国家重点实验室]
+    campus_note: 依托中药质量研究全国重点实验室
+    special_rules:
+      - 区分研究型“哲学硕士（中药学 / 医药管理 / 药物科学）”与授课型“理学硕士（医药管理）”。
+    contact:
+      email: icms.enquiry@um.edu.mo
+      phone: "+853 8822 4685"
+      address: 澳门大学科研大楼（N22）1 楼
+      website: https://sklqrcm.um.edu.mo/
+      programmes_url: https://sklqrcm.um.edu.mo/
+    master_programmes:
+      - name: 理学硕士学位（医药管理）
+        url: https://icms.um.edu.mo/
+        keywords: [医药管理, 药事管理, 医药经济]
+      - name: 哲学硕士学位（中药学 / 医药管理 / 药物科学）
+        url: https://icms.um.edu.mo/
+        keywords: [中药学, 中医药, 药物科学, 药剂学]
+    doctoral_programmes:
+      - name: 哲学博士学位（生物医药 — 中药学 / 药物科学方向）
+        url: https://icms.um.edu.mo/
+        keywords: [中药学博士, 药学博士, 生物医药博士]
+
+  - id: IAPME
+    name: 应用物理及材料工程研究院
+    name_en: Institute of Applied Physics and Materials Engineering
+    group: 前沿研究院与跨学科平台
+    legacy_names: []
+    campus_note: 聚焦前沿物理、新能源与先进材料研究
+    special_rules:
+      - 博士学位由本院独立招收（须提前联系博导套磁）；硕士“创新材料”项目与理学院（FSC）/ 工学院（FEG）协同培养。
+    contact:
+      email: iapme.enquiry@um.edu.mo
+      phone: "+853 8822 4142"
+      address: 澳门大学科研大楼（N23）4021 室
+      website: https://iapme.um.edu.mo/
+      programmes_url: https://iapme.um.edu.mo/
+    master_programmes: []
+    doctoral_programmes:
+      - name: 哲学博士学位（应用物理及材料工程）
+        url: https://iapme.um.edu.mo/
+        keywords: [应用物理博士, 材料工程博士, 新能源博士]
+
+# ==================== 跨院共建与院所联合招生映射库（单一数据源，自动双向挂载） ====================
+joint_programmes:
+  # 1. 数据科学核心及跨院总入口（CDS/IAIBS 统筹 × FIC 核心基础课与 AI 应用实质招生）
+  - id: joint-ds-core
+    degree: master
+    name: 理学硕士学位（数据科学）
+    code: MSABDTS
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [数据科学, 大数据, Data Science, MSABDTS, 人工智能应用, 跨学科数据, CDS]
+    placements:
+      - unit: FIC
+        badge: 跨院共建 · FIC 核心基础课与实质招生 × CDS(IAIBS)
+        note: 2年制（30学分）：由信息学院（FIC）讲授 4 门必修基础课（数据科学编程、实用机器学习、数据库分析、数据可视化），下设 8 大专业范畴（人工智能应用、金融科技、市场营销分析、数据战略与合规、精准医学、计算语言学、教学分析、智慧政务）；本科均分一般须达 GPA 2.8/4.0（或 75/100），点击右上“官网”直达数据科学研究中心（CDS）课程专页
+      - unit: IAIBS
+        badge: 数据科学研究中心（CDS）统筹 · 联合 FIC 招生培养
+        note: 本院下辖数据科学研究中心（cds.iaibs.um.edu.mo）统筹管理，网申系统直接在专业总表中按“数据科学（具体范畴）”勾选
+
+  # 2. 数据科学 6 大文/商/医/法/社/教合作范畴（保留在合作学院“跨院共建”栏）
+  - id: joint-ds-fah
+    degree: master
+    name: 理学硕士学位（数据科学 — 计算语言学 CPG 范畴）
+    code: MSABDTS-CPG
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [计算语言学, CPG, 自然语言处理, 语言大数据, 文科转码]
+    placements:
+      - unit: FAH
+        badge: 跨院共建 · 人文 × FIC/ICI 联培
+        note: 人文学院联合培养方向，实质招生由 FIC 统筹，适合语言/外语/翻译背景跨申；网申在专业总表中直接勾选计算语言学（CPG）范畴
+
+  - id: joint-ds-fba
+    degree: master
+    name: 理学硕士学位（数据科学 — 市场营销分析 / 金融科技范畴）
+    code: MSABDTS
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [市场营销分析, 商业金融数据, 营销数据]
+    placements:
+      - unit: FBA
+        badge: 跨院共建 · 商管 × FIC/ICI 联培
+        note: 工商管理学院联合培养方向，实质招生由 FIC 统筹；网申在专业总表中直接认准对应商科数据范畴勾选
+
+  - id: joint-ds-fmd
+    degree: master
+    name: 理学硕士学位（数据科学 — 精准医学范畴）
+    code: MSABDTS
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [精准医学, 生物信息, 医疗大数据]
+    placements:
+      - unit: FMD
+        badge: 跨院共建 · 医学 × FIC/ICI 联培
+        note: 医学院联合培养医疗大数据与生物信息方向，实质招生由 FIC 统筹；网申在专业总表中直接认准精准医学范畴勾选
+
+  - id: joint-ds-fll
+    degree: master
+    name: 理学硕士学位（数据科学 — 数据战略与合规管理范畴）
+    code: MSABDTS
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [数据合规, 数据战略, 隐私保护, 数据法]
+    placements:
+      - unit: FLL
+        badge: 跨院共建 · 法学 × FIC/ICI 联培
+        note: 法学院联合培养数据合规与科技治理方向，实质招生由 FIC 统筹；网申在专业总表中直接认准该范畴勾选
+
+  - id: joint-ds-fss
+    degree: master
+    name: 理学硕士学位（数据科学 — 智慧政务范畴）
+    code: MSABDTS
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [智慧政务, 政务大数据, 数字治理]
+    placements:
+      - unit: FSS
+        badge: 跨院共建 · 社科 × FIC/ICI 联培
+        note: 社会科学学院联合培养数字治理方向，实质招生由 FIC 统筹；网申在专业总表中直接认准智慧政务范畴勾选
+
+  - id: joint-ds-fed
+    degree: master
+    name: 理学硕士学位（数据科学 — 教学分析范畴）
+    code: MSABDTS
+    apply_unit: FIC
+    url: https://cds.iaibs.um.edu.mo/postgraduate-programme/
+    keywords: [教学分析, 教育大数据, 学习科学]
+    placements:
+      - unit: FED
+        badge: 跨院共建 · 教育 × FIC/ICI 联培
+        note: 教育学院联合培养教育数据挖掘方向，实质招生由 FIC 统筹；网申在专业总表中直接认准教学分析范畴勾选
+
+  # 3. 微电子学硕士与博士（IME 国重实验室 × FIC 微电子系，FIC 实质招生）
+  - id: joint-ime-msc
+    degree: master
+    name: 理学硕士学位（微电子学 · 2年制授课型）
+    apply_unit: FIC
+    url: https://ime.um.edu.mo/
+    keywords: [微电子, 芯片, 集成电路, IC设计, 半导体, 微电子理学硕士]
+    placements:
+      - unit: FIC
+        badge: 院所联招 · FIC 实质招生 × IME 国重实验室
+        note: 依托模拟与混合信号集成电路全国重点实验室（IME）与本院微电子系联合培养；网申在专业总表中请认准 2 年制“理学硕士（微电子学）”
+      - unit: IME
+        badge: 院所联招 · 由信息学院（FIC）实质招生
+        note: 2 年制授课型硕士，设主校区及横琴科教基地班；网申不按学院分类，直接在专业总表中勾选“理学硕士（微电子学）”即可
+
+  - id: joint-ime-mphil
+    degree: master
+    name: 哲学硕士学位（微电子学 · 3年制研究型）
+    apply_unit: FIC
+    url: https://ime.um.edu.mo/
+    keywords: [微电子哲学硕士, 集成电路研究, MPhil微电子]
+    placements:
+      - unit: FIC
+        badge: 院所联招 · FIC 实质招生 × IME 国重实验室
+        note: 3 年制研究型哲学硕士（MPhil），侧重芯片科研训练；网申在专业总表中请认准“哲学硕士（微电子学）”，勿与 2 年制 MSc 混淆
+      - unit: IME
+        badge: 院所联招 · 由信息学院（FIC）实质招生
+        note: 3 年制研究型哲学硕士（MPhil）；网申直接在专业总表中勾选“哲学硕士（微电子学）”即可
+
+  - id: joint-ime-phd
+    degree: phd
+    name: 哲学博士学位（电机及电脑工程 — 微电子 / 集成电路方向）
+    apply_unit: FIC
+    url: https://ime.um.edu.mo/
+    keywords: [微电子博士, 芯片博士, 集成电路博士, IC博士]
+    placements:
+      - unit: FIC
+        badge: 院所联招 · FIC 微电子系 × IME 国重实验室
+        note: 由信息学院微电子系与微电子研究院（全国重点实验室）博导联合招收培养
+      - unit: IME
+        badge: 院所联招 · 依托 FIC / IME 联合招收
+        note: 建议提前联系微电子全国重点实验室导师套磁确认名额
+
+  # 4. 其他跨院/研究院联合项目（创新材料、认知神经科学、智慧城市技术）
+  - id: joint-materials
+    degree: master
+    name: 理学硕士学位（创新材料）
+    apply_unit: FSC
+    url: https://iapme.um.edu.mo/
+    keywords: [创新材料, 新能源材料, 光电材料, 纳米材料, 材料工程]
+    placements:
+      - unit: FSC
+        badge: 院所联招 · 理学院 × IAPME / 工学院
+        note: 由理学院、工学院与应用物理及材料工程研究院（IAPME）协同授课培养
+      - unit: IAPME
+        badge: 院所联招 · 联合理学院（FSC）/ 工学院培养
+        note: 硕士课程与理学院、工学院联合培养，共享本院前沿材料实验平台
+
+  - id: joint-cns-ici
+    degree: master
+    name: 理学硕士学位（认知神经科学）
+    apply_unit: IAIBS
+    url: https://iaibs.um.edu.mo/
+    keywords: [认知神经科学, 脑科学]
+    placements:
+      - unit: ICI
+        badge: 跨院协同 · 依托人工智能与脑科学研究院（IAIBS）
+        note: 聚焦脑认知、神经影像与心理学交叉研究，由 IAIBS 与多学院联合培养
+
+  - id: joint-smartcity-ms
+    degree: master
+    name: 协同培养方向：物联网 / 智能电网 / 海岸带与城市安全
+    apply_unit: FIC
+    url: https://isct.um.edu.mo/
+    keywords: [智慧城市, 智能交通, 城市大数据, 城市安全, SKL-IOTSC]
+    placements:
+      - unit: ISCT
+        badge: 院所协同 · 网申直接选对应专业名称
+        note: 智慧城市技术研究院不单独设立硕士课程名，网申时请直接在专业总表中勾选“物联网”、“智能电网”或“海岸带环境与安全”等专业
+
+  - id: joint-smartcity-phd
+    degree: phd
+    name: 协同培养博士方向：智慧城市物联网 / 智能交通 / 智慧能源 / 城市安全
+    apply_unit: FIC
+    url: https://skliotsc.um.edu.mo/
+    keywords: [智慧城市博士, 物联网国重博士, 智能交通博士]
+    placements:
+      - unit: ISCT
+        badge: 国重实验室联招 · 联合 FIC / FEG 博导
+        note: 可直接联系智慧城市物联网全国重点实验室博导套磁，网申按导师研究学科勾选对应博士专业
+      - unit: FIC
+        badge: 院所联招 · 联合智慧城市技术研究院（ISCT）
+        note: 城市大数据、智能传感通信与边缘智能方向博导联合招收
+      - unit: FEG
+        badge: 院所联招 · 联合智慧城市技术研究院（ISCT）
+        note: 智慧能源电网、智能交通与城市防灾安全方向博导联合招收

@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.26
+pyyaml>=6.0
+python-dotenv>=1.0
+defusedxml>=0.7
+pytest>=8.0

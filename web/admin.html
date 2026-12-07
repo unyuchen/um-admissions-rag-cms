@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>答疑与零代码可视化管理台 · 澳門大學 UNIVERSITY OF MACAU</title>
+<link rel="icon" type="image/png" href="/static/images/um_emblem.png" />
+<style>
+  :root { --primary: #002855; --primary-2: #0a3b72; --crimson: #a6192e; --accent: #c5a059; --bg: #f4f6fa; --card: #fff; --muted: #64748b; --border: #e2e8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: #1e293b; min-height: 100vh; }
+  header {
+    background: linear-gradient(120deg, #001f44 0%, var(--primary) 60%, var(--primary-2) 100%);
+    color: #fff; padding: 13px 22px; position: relative;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 32%, var(--accent) 32%, var(--accent) 100%);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+  .brand h1 { margin: 0; font-size: 16.5px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; opacity: .85; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input, select, button, textarea { padding: 7px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13.5px; font-family: inherit; }
+  button { background: var(--accent); color: #111827; border: none; font-weight: 600; cursor: pointer; transition: .15s; }
+  button:hover { filter: brightness(1.05); }
+  button.sec { background: #fff; color: var(--primary); border: 1px solid #cbd5e1; }
+  button.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  button.primary { background: var(--primary); color: #fff; }
+  button.danger { background: #fee2e2; color: #b91c1c; }
+  main { max-width: 1180px; margin: 18px auto; padding: 0 16px 48px; }
+
+  .visual-cta-banner {
+    background: linear-gradient(135deg, #fffdf7 0%, #f9f1de 100%);
+    border: 1px solid #e2c88d;
+    border-left: 5px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .visual-cta-banner strong { color: var(--primary); font-size: 15px; display: block; margin-bottom: 3px; }
+  .visual-cta-banner span { font-size: 13px; color: #475569; }
+
+  .wb-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .wb-tab {
+    background: #fff; color: #334155; border: 1px solid #cbd5e1;
+    padding: 8px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 650;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .wb-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,40,85,.15); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .card { background: var(--card); border-radius: 12px; padding: 15px 16px; border: 1px solid var(--border); }
+  .card .k { font-size: 12.5px; color: var(--muted); }
+  .card .v { font-size: 25px; font-weight: 700; color: var(--primary); margin-top: 5px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 760px) {
+    .grid2 { grid-template-columns: 1fr; }
+    header { padding: 11px 14px; }
+    input, select, textarea { font-size: 16px; }
+  }
+  section { background: var(--card); border-radius: 12px; padding: 18px; border: 1px solid var(--border); margin-bottom: 18px; }
+  h2 { margin: 0 0 12px; font-size: 16px; color: var(--primary); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid #eef2f7; vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #eef2ff; color: var(--primary); font-weight: 500; }
+  .tag.bad { background: #fee2e2; color: #b91c1c; }
+  .tag.ok { background: #dcfce7; color: #166534; }
+  .tag.priv { background: #fef3c7; color: #92400e; }
+  .tag.gold { background: #fef9c3; color: #854d0e; }
+  .mb-item, .cms-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fcfdff; }
+  .cms-card.disabled { opacity: 0.62; background: #f8fafc; }
+  .mb-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .mb-q { font-size: 14.5px; font-weight: 650; color: #0f172a; margin-bottom: 8px; white-space: pre-wrap; line-height: 1.5; }
+  .cms-ans-preview { font-size: 13px; color: #475569; white-space: pre-wrap; line-height: 1.55; max-height: 110px; overflow: hidden; margin-bottom: 10px; }
+  .mb-reply-box textarea { width: 100%; min-height: 82px; resize: vertical; margin-bottom: 8px; }
+  .mb-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+  .ct-inp { width: 100%; padding: 5px 8px; font-size: 12.5px; }
+  #msg { font-size: 13px; color: #fde68a; font-weight: 500; }
+  .admin-only { display: none; }
+  body.role-admin .admin-only { display: block; }
+  body.role-admin .cards.admin-only { display: grid; }
+  body.role-admin .grid2.admin-only { display: grid; }
+  body.role-admin button.admin-only, body.role-admin select.admin-only { display: inline-flex; }
+
+  #login-view { max-width: 420px; margin: 64px auto; padding: 0 16px; }
+  .login-card {
+    background: #fff; border-radius: 16px; padding: 28px 26px; border: 1px solid #dbe4f0;
+    box-shadow: 0 14px 36px rgba(0, 40, 85, 0.10);
+  }
+  .login-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--primary); }
+  .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .form-row { margin-bottom: 13px; }
+  .form-row label { display: block; font-size: 12.5px; font-weight: 650; color: var(--primary); margin-bottom: 5px; }
+  .form-row input, .form-row textarea, .form-row select { width: 100%; padding: 9px 11px; font-size: 14px; border-radius: 9px; }
+  .form-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .form-grid2 { grid-template-columns: 1fr; } }
+  #login-err { color: #b91c1c; font-size: 13px; margin-bottom: 12px; display: none; }
+
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(7, 20, 40, 0.58); z-index: 90;
+    display: none; place-items: center; padding: 16px; overflow-y: auto;
+  }
+  .modal-mask.open { display: grid; }
+  .modal-box {
+    background: #fff; width: min(680px, 100%); max-height: 90vh; overflow-y: auto;
+    border-radius: 14px; padding: 22px 24px; box-shadow: 0 20px 44px rgba(0,0,0,.25);
+  }
+  .fmt-toolbar { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .fmt-toolbar button { padding: 4px 9px; font-size: 12px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="/static/images/um_emblem.png" alt="UM Emblem" />
+    <div>
+      <h1>澳門大學 · <span id="wb-title">信息学院（FIC）& 工学院（FEG）零代码管理工作台</span></h1>
+      <p id="wb-sub">留言板答疑 · AI 知识库与专业目录图形化编辑 · 历史修改一键撤回</p>
+    </div>
+  </div>
+  <div class="bar" id="top-bar" style="display:none">
+    <span id="user-pill" style="font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(197,160,89,.28);border:1px solid rgba(243,223,178,.55);color:#fff8e7;font-weight:600"></span>
+    <a href="/?edit=1" style="text-decoration:none"><button type="button">🎨 进入主页可视化编辑</button></a>
+    <a href="/share" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="ghost">📣 群分享物料</button></a>
+    <button id="load" type="button" class="ghost">🔄 刷新</button>
+    <button id="reload" type="button" class="ghost admin-only">热更新知识库</button>
+    <button id="open-pw" type="button" class="ghost">🔑 密码管理</button>
+    <button id="logout-btn" type="button" class="ghost">退出</button>
+    <span id="msg"></span>
+  </div>
+</header>
+
+<div id="login-view" style="display:none">
+  <div class="login-card">
+    <h2>🔐 答疑与可视化管理台登录</h2>
+    <p>支持<strong>学院 Staff 账号</strong>与<strong>校园大使管理账号</strong>登录：零代码修改网页细节、维护 AI 问答知识库与回复学生留言。</p>
+    <form id="login-form">
+      <div class="form-row">
+        <label for="lg-user">登录账号</label>
+        <input id="lg-user" type="text" autocomplete="username" placeholder="请输入工作台账号" required />
+      </div>
+      <div class="form-row">
+        <label for="lg-pass">登录密码</label>
+        <input id="lg-pass" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+      </div>
+      <div id="login-err"></div>
+      <button type="submit" class="primary" style="width:100%;padding:10px;font-size:14.5px;border-radius:9px">登录管理工作台</button>
+    </form>
+  </div>
+</div>
+
+<main id="workbench-view" style="display:none">
+  <div class="visual-cta-banner">
+    <div>
+      <strong>🎨 想直接修改网页上的按钮文字、小图标（如 ↗）、副标题、网申日期或更换群二维码？</strong>
+      <span>无需找复杂表单！点击右侧按钮回到问答主页，鼠标指到哪句话、点一下就能在原位置直接打字修改并实时预览手机排版。</span>
+    </div>
+    <a href="/?edit=1" style="text-decoration:none"><button type="button" class="primary" style="padding:10px 16px;font-size:14px">✏️ 打开主页“指哪改哪”模式 →</button></a>
+  </div>
+
+  <div class="wb-tabs">
+    <button type="button" class="wb-tab active" data-pane="pane-board">📬 答疑留言板 <span class="tag bad" id="pending-badge">0</span></button>
+    <button type="button" class="wb-tab" data-pane="pane-faqs">📚 AI 问答知识库（<span id="faq-total-lbl">0</span>）</button>
+    <button type="button" class="wb-tab" data-pane="pane-progs">🎓 专业目录与院系联系方式</button>
+    <button type="button" class="wb-tab" data-pane="pane-revs">🕘 修改历史与一键撤回</button>
+    <button type="button" class="wb-tab admin-only" data-pane="pane-stats">📊 运营与 AI 预算看板</button>
+  </div>
+
+  <!-- Tab 1: 留言板 -->
+  <div class="tab-pane active" id="pane-board">
+    <section>
+      <h2>
+        <span>📬 信息学院（FIC）& 工学院（FEG）留言板审核与回复</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="sec mb-filter" data-st="pending" type="button">只看待回复</button>
+          <button class="sec mb-filter" data-st="answered" type="button">已回复</button>
+          <button class="sec mb-filter primary" data-st="all" type="button">全部</button>
+        </span>
+      </h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">
+        提示：标有 <strong style="color:#a6192e">🆕 学生新留言</strong> 的卡片会自动置顶。若学生提问时勾选了“允许公开”，勾选下方“审核公开到留言板”并点击“保存回复”即可展示在前台；私密提问则仅学生本人凭查询码可见。
+      </p>
+      <div id="board-list"><div style="color:#94a3b8;font-size:13.5px">正在读取留言列表…</div></div>
+    </section>
+  </div>
+
+  <!-- Tab 2: AI 问答知识库 -->
+  <div class="tab-pane" id="pane-faqs">
+    <section>
+      <h2>
+        <span>📚 AI 问答知识库图形化管理（保存后 AI 立即按新内容作答）</span>
+        <button type="button" class="primary" id="btn-new-faq">➕ 新增一条问答</button>
+      </h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <input id="faq-search" type="search" placeholder="🔍 搜索问题标题、回答关键词（如：补交材料、数据科学、六级）…" style="flex:1;min-width:220px" />
+        <select id="faq-filter" style="width:auto">
+          <option value="all">全部条目</option>
+          <option value="custom_mod">✏️ 仅看已修改 / 新增</option>
+          <option value="official">📘 官网政策类</option>
+          <option value="guide">🛠️ 网申指引类</option>
+          <option value="disabled">🚫 已停用条目</option>
+        </select>
+      </div>
+      <div id="faq-list"><div style="color:#94a3b8;font-size:13.5px">加载知识库中…</div></div>
+    </section>
+  </div>
+
+  <!-- Tab 3: 专业目录与院系通讯录 -->
+  <div class="tab-pane" id="pane-progs">
+    <section>
+      <h2>
+        <span>🎓 重点学院专业列表与跳转官网链接（信息学院 FIC & 工学院 FEG）</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="prog-unit-filter" style="width:auto">
+            <option value="">全部两院（FIC + FEG）</option>
+            <option value="FIC">信息科学及计算学院（FIC）</option>
+            <option value="FEG">工学院（FEG）</option>
+          </select>
+          <button type="button" class="primary" id="btn-new-prog">➕ 新增专业</button>
+        </div>
+      </h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">
+        此处修改专业名称、代码、说明标签或跳转链接后，主页左侧“填报导航”与 AI 专业问答库将同步实时更新。
+      </p>
+      <div id="prog-list"><div style="color:#94a3b8;font-size:13.5px">加载专业列表中…</div></div>
+    </section>
+
+    <section>
+      <h2>
+        <span>📒 全校院系官网与官方联系方式库（共 <span id="ct-count">0</span> 个官方单位）</span>
+      </h2>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">
+        修改邮箱、电话或官网网址后点击右侧“保存”，前台院系通讯录弹窗及 AI 兜底联系卡均自动同步。
+      </p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>代码</th><th>单位名称</th><th>官网 URL</th><th>咨询邮箱</th><th>电话</th><th>办公地点</th><th>操作</th></tr>
+          </thead>
+          <tbody id="contacts-tbody"><tr><td colspan="7" style="color:#94a3b8">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tab 4: 修改历史与一键撤回 -->
+  <div class="tab-pane" id="pane-revs">
+    <section>
+      <h2>
+        <span>🕘 最近可视化修改记录与一键撤回（Undo）</span>
+        <button type="button" class="sec" id="btn-refresh-revs">🔄 刷新记录</button>
+      </h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">
+        放心修改任何文案或知识库！每次保存都会在此自动留存快照，如果不小心改错，点右侧“↩️ 撤回此次修改”即可一键恢复到修改前的状态。
+      </p>
+      <div id="rev-list"><div style="color:#94a3b8;font-size:13.5px">暂无修改记录</div></div>
+    </section>
+  </div>
+
+  <!-- Tab 5: 管理员统计看板 -->
+  <div class="tab-pane admin-only" id="pane-stats">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+      <select id="days" style="width:auto"><option value="7">统计范围：近 7 天</option><option value="30">统计范围：近 30 天</option><option value="1">统计范围：近 24 小时</option></select>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="grid2">
+      <section><h2>命中分布（按回答模式 / 渠道）</h2><div id="dist">-</div></section>
+      <section><h2>Top 10 高频 FAQ</h2><div id="topfaq">-</div></section>
+    </div>
+    <section>
+      <h2>待补充问题池（知识库未命中 + 用户点踩 👎）</h2>
+      <table>
+        <thead><tr><th>时间</th><th>渠道</th><th>学生原问题</th><th>状态</th><th>最高分</th><th>点踩备注</th></tr></thead>
+        <tbody id="unans"><tr><td colspan="6" style="color:#94a3b8">暂无数据</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<!-- 问答知识库新增/编辑图形弹窗 -->
+<div class="modal-mask" id="faq-modal">
+  <div class="modal-box">
+    <h2 id="faq-modal-title" style="margin-bottom:12px">✏️ 编辑问答卡片</h2>
+    <input type="hidden" id="fm-id" />
+    <div class="form-row">
+      <label for="fm-q">1. 标准问题标题（必填）</label>
+      <input id="fm-q" type="text" placeholder="例如：提交网申后想补交或修改错误材料怎么处理？" />
+    </div>
+    <div class="form-row">
+      <label for="fm-ans">2. 标准回答内容（必填 · AI 将严格依据此内容解答学生）</label>
+      <div class="fmt-toolbar">
+        <button type="button" data-ins="**重点文字**">B 加粗文字</button>
+        <button type="button" data-ins="\n1. **小标题**：\n   - 具体说明">📋 插入分点模板</button>
+        <button type="button" data-ins="“引用内容”">“” 插入双引号</button>
+      </div>
+      <textarea id="fm-ans" rows="7" placeholder="直接输入自然中文说明即可，支持换行分点…"></textarea>
+    </div>
+    <div class="form-row">
+      <label for="fm-sim">3. 学生常见的其他相似问法（选填 · 每行写一句，能大幅提高检索准确度）</label>
+      <textarea id="fm-sim" rows="3" placeholder="材料传错了能发邮件补交吗&#10;给研究生院发邮件为什么没回复"></textarea>
+    </div>
+    <div class="form-grid2">
+      <div class="form-row">
+        <label for="fm-tier">信息来源层级</label>
+        <select id="fm-tier">
+          <option value="guide">🛠️ 网申指引 / 实操说明</option>
+          <option value="official">📘 官网政策规定</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="fm-deg">适用学位</label>
+        <select id="fm-deg">
+          <option value="all">硕博通用</option>
+          <option value="master">仅硕士 Master</option>
+          <option value="phd">仅博士 Doctoral</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid2">
+      <div class="form-row">
+        <label for="fm-fac">关联学院（可留空代表全校通用）</label>
+        <input id="fm-fac" type="text" placeholder="例如留空，或填 FIC, FEG" />
+      </div>
+      <div class="form-row">
+        <label for="fm-src">官方参考网址 URL（选填）</label>
+        <input id="fm-src" type="url" placeholder="https://grs.um.edu.mo/" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label>配图 / 网申截图（选填 · 支持直接上传本地 PNG/JPG 图片）</label>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input id="fm-img" type="text" placeholder="未设置配图（可点击右侧按钮上传）" style="flex:1" />
+        <label style="margin:0">
+          <input type="file" id="fm-img-file" accept="image/png,image/jpeg,image/webp" style="display:none" />
+          <span style="display:inline-block;padding:8px 12px;border-radius:8px;background:#eef2ff;color:var(--primary);font-weight:600;font-size:13px;cursor:pointer;border:1px solid #c7d2fe">📷 上传图片</span>
+        </label>
+        <button type="button" class="sec" id="fm-img-clear">清除配图</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="sec" id="fm-cancel">取消</button>
+      <button type="button" class="primary" id="fm-save">💾 保存并立即生效</button>
+    </div>
+  </div>
+</div>
+
+<!-- 专业新增/编辑图形弹窗 -->
+<div class="modal-mask" id="prog-modal">
+  <div class="modal-box" style="max-width:560px">
+    <h2 id="prog-modal-title" style="margin-bottom:12px">🎓 编辑学院专业条目</h2>
+    <input type="hidden" id="pm-key" />
+    <div class="form-grid2">
+      <div class="form-row">
+        <label for="pm-unit">所属学院</label>
+        <select id="pm-unit">
+          <option value="FIC">信息科学及计算学院（FIC）</option>
+          <option value="FEG">工学院（FEG）</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="pm-deg">学位层级</label>
+        <select id="pm-deg">
+          <option value="master">硕士 Master</option>
+          <option value="phd">博士 Doctoral</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid2">
+      <div class="form-row">
+        <label for="pm-kind">归属类型</label>
+        <select id="pm-kind">
+          <option value="direct">本院直属专业</option>
+          <option value="joint">跨院共建 / 实质招生项目</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="pm-code">课程代码（选填）</label>
+        <input id="pm-code" type="text" placeholder="例如：MSICAI 或 MSABDTS" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="pm-name">专业显示名称（必填）</label>
+      <input id="pm-name" type="text" placeholder="例如：理学硕士 — 人工智能 (Artificial Intelligence)" />
+    </div>
+    <div class="form-row">
+      <label for="pm-url">专业官方介绍页跳转链接 URL（必填）</label>
+      <input id="pm-url" type="url" placeholder="https://fic.um.edu.mo/..." />
+    </div>
+    <div class="form-grid2">
+      <div class="form-row">
+        <label for="pm-badge">角标标签（跨院共建专业选填）</label>
+        <input id="pm-badge" type="text" placeholder="例如：IAIBS 跨院共建 · FIC 核心授课" />
+      </div>
+      <div class="form-row">
+        <label for="pm-kw">检索别名关键词（逗号分隔，选填）</label>
+        <input id="pm-kw" type="text" placeholder="例如：AI, 人工智能, 深度学习" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="pm-note">补充说明小字（选填）</label>
+      <input id="pm-note" type="text" placeholder="例如：网申报名请选择对应研究院代码…" />
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="sec" id="pm-cancel">取消</button>
+      <button type="button" class="primary" id="pm-save">💾 保存专业设置</button>
+    </div>
+  </div>
+</div>
+
+<!-- 密码管理弹窗 -->
+<div class="modal-mask" id="pw-modal">
+  <div class="modal-box" style="max-width:440px">
+    <h2 style="margin-bottom:8px">🔑 账号与密码管理</h2>
+    <p id="pw-desc" style="font-size:13px;color:var(--muted);margin:0 0 14px"></p>
+    <div class="form-row" id="pw-target-row" style="display:none">
+      <label for="pw-target">选择要修改密码的账号</label>
+      <select id="pw-target" style="width:100%;padding:9px"></select>
+    </div>
+    <div class="form-row">
+      <label for="pw-new">设置新密码（至少 6 位，修改后永久保存在数据库）</label>
+      <input id="pw-new" type="password" placeholder="输入新密码（6 位以上）" />
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="sec" id="pw-cancel">取消</button>
+      <button type="button" class="primary" id="pw-save">确认修改</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const urlTok = new URLSearchParams(location.search).get("token");
+if (urlTok) {
+  localStorage.setItem("umqa_adm", urlTok);
+  history.replaceState(null, "", location.pathname);
+}
+
+let currentStaff = null;
+let staffAccounts = [];
+let boardFilter = "all";
+let defaultBatch = "";
+let allFaqItems = [];
+let allProgItems = [];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = v => v == null ? "-" : (v * 100).toFixed(1) + "%";
+
+async function api(path, method = "GET", body = null) {
+  const headers = {};
+  const legacyTok = localStorage.getItem("umqa_adm") || "";
+  if (legacyTok) headers["X-Admin-Token"] = legacyTok;
+  const opts = { method, headers, credentials: "same-origin" };
+  if (body) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  const r = await fetch(path, opts);
+  if (!r.ok) {
+    const detail = (await r.json().catch(() => ({}))).detail || r.statusText;
+    if (r.status === 401) showLoginView();
+    throw new Error(detail);
+  }
+  return r.json();
+}
+
+function uploadFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const res = await api("/api/cms/upload", "POST", { filename: file.name, data_url: reader.result });
+        resolve(res.url);
+      } catch (err) { reject(err); }
+    };
+    reader.onerror = () => reject(new Error("读取图片文件失败"));
+    reader.readAsDataURL(file);
+  });
+}
+
+// 标签页切换
+document.querySelectorAll(".wb-tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".wb-tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === btn.dataset.pane));
+    if (btn.dataset.pane === "pane-revs") loadRevisions().catch(() => {});
+  };
+});
+
+function showLoginView() {
+  currentStaff = null;
+  document.body.classList.remove("role-admin");
+  $("top-bar").style.display = "none";
+  $("workbench-view").style.display = "none";
+  $("login-view").style.display = "block";
+}
+
+function applyStaffRoleUI(staff, accounts = []) {
+  currentStaff = staff;
+  staffAccounts = accounts || [];
+  const isAdmin = staff.role === "admin";
+  document.body.classList.toggle("role-admin", isAdmin);
+  $("login-view").style.display = "none";
+  $("workbench-view").style.display = "block";
+  $("top-bar").style.display = "flex";
+  $("user-pill").textContent = `👤 ${staff.display_name}`;
+  $("wb-sub").textContent = isAdmin
+    ? "全站可视化编辑 · AI 知识库与专业管理 · 留言板回复审核 · 运营预算看板"
+    : "学院 Staff 零代码管理工作台 · 支持主页指哪改哪、AI 知识库维护与留言板答疑";
+}
+
+// ==================== Tab 1: 留言板 ====================
+async function loadBoard() {
+  const b = await api(`/admin/board?status=${boardFilter}`);
+  defaultBatch = b.default_batch || "";
+  $("pending-badge").textContent = `待回复 ${b.pending_count}`;
+  if (!b.items.length) {
+    $("board-list").innerHTML = `<div style="color:#94a3b8;padding:8px 0">当前筛选条件下暂无留言 🎉</div>`;
+    return;
+  }
+  const isAdmin = currentStaff && currentStaff.role === "admin";
+  const myDefaultBadge = (currentStaff && currentStaff.badge_label) || "🎓 校园大使解答";
+  const badgeChoices = isAdmin
+    ? ["🎓 校园大使解答", "🏛️ 学院 Staff 回复"]
+    : ["🏛️ 学院 Staff 回复"];
+
+  $("board-list").innerHTML = b.items.map(it => {
+    const canPub = Boolean(it.allow_public);
+    const isSeed = String(it.lookup_code || "").startsWith("UM-SEED");
+    const checked = canPub && (it.status === "pending" ? true : Boolean(it.is_published));
+    const curBadge = it.status === "answered" && it.responder_title ? it.responder_title : myDefaultBadge;
+    const allBadges = [...new Set([curBadge, ...badgeChoices])];
+    const newBadge = (!isSeed && it.status === "pending")
+      ? `<span class="tag" style="background:#a6192e;color:#fff;font-weight:700">🆕 学生新留言</span>`
+      : (isSeed ? `<span class="tag" style="background:#f1f5f9;color:#64748b">精选问答条目</span>` : "");
+    const stTag = it.status === "pending"
+      ? `<span class="tag bad">⏳ 待回复</span>`
+      : it.status === "answered"
+        ? `<span class="tag ok">✅ 已回复${it.is_published ? " · 已公开" : " · 仅查询码可见"}</span>`
+        : `<span class="tag">已隐藏</span>`;
+    const privTag = canPub
+      ? `<span class="tag">🌐 允许公开</span>`
+      : `<span class="tag priv">🔒 私密提问（禁止上墙）</span>`;
+    const replierNote = it.replied_by ? `<span>上次回复人：<strong>${esc(it.replied_by)}</strong></span>` : "";
+
+    return `
+      <div class="mb-item" data-id="${it.id}" style="${!isSeed && it.status === 'pending' ? 'border:2px solid #a6192e;background:#fffafa' : ''}">
+        <div class="mb-head">
+          ${newBadge} ${stTag} ${privTag}
+          <span class="tag">${esc(it.degree === "phd" ? "博士" : "硕士")}${it.faculty ? " · " + esc(it.faculty) : " · 通用"}</span>
+          <span>提问者：<strong>${esc(it.author_display)}</strong></span>
+          <span>查询码：<code>${esc(it.lookup_code)}</code></span>
+          <span>时间：${esc(it.created_time)}</span>
+          ${replierNote}
+        </div>
+        <div class="mb-q">${esc(it.question)}</div>
+        <div class="mb-reply-box">
+          <textarea class="ans-input" placeholder="输入回复内容（支持分点换行）…">${esc(it.answer || "")}</textarea>
+          <div class="mb-actions">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" class="pub-chk" ${checked ? "checked" : ""} ${canPub ? "" : "disabled"} />
+              <span>审核并公开到留言板</span>
+            </label>
+            <select class="badge-select" title="前台展示的答疑署名">
+              ${allBadges.map(bg => `<option value="${esc(bg)}" ${bg === curBadge ? "selected" : ""}>署名：${esc(bg)}</option>`).join("")}
+            </select>
+            <input type="text" class="batch-input" value="${esc(it.batch_label || defaultBatch)}" style="width:155px" placeholder="期数标签" />
+            <button type="button" class="primary btn-save">保存回复</button>
+            <button type="button" class="sec btn-to-faq" title="把这条优质问答一键收录进 AI 知识库">➕ 转入 AI 知识库</button>
+            <button type="button" class="danger btn-hide">隐藏</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  $("board-list").querySelectorAll(".mb-item").forEach(box => {
+    const id = box.dataset.id;
+    const qText = box.querySelector(".mb-q").textContent;
+    box.querySelector(".btn-save").onclick = async () => {
+      const answer = box.querySelector(".ans-input").value;
+      const publish = box.querySelector(".pub-chk").checked;
+      const batch_label = box.querySelector(".batch-input").value;
+      const responder_title = box.querySelector(".badge-select").value;
+      try {
+        await api(`/admin/board/${id}/reply`, "POST", { answer, publish, batch_label, responder_title });
+        $("msg").textContent = "✅ 回复已保存";
+        loadBoard();
+      } catch (e) { alert("保存失败：" + e.message); }
+    };
+    box.querySelector(".btn-hide").onclick = async () => {
+      if (!confirm("确定隐藏/下架这条留言吗？")) return;
+      await api(`/admin/board/${id}/reply`, "POST", { hide: true });
+      loadBoard();
+    };
+    box.querySelector(".btn-to-faq").onclick = () => {
+      openFaqEditor({
+        faq_id: "",
+        question: qText.trim(),
+        answer: box.querySelector(".ans-input").value.trim(),
+        similar: [],
+        source_tier: "guide",
+        degree: "all",
+        faculties: [],
+        source: "https://grs.um.edu.mo/",
+        image: "",
+      });
+    };
+  });
+}
+
+// ==================== Tab 2: AI 问答知识库图形管理 ====================
+async function loadFaqs() {
+  const res = await api("/api/cms/faqs");
+  allFaqItems = res.items || [];
+  $("faq-total-lbl").textContent = allFaqItems.filter(x => !x.is_deleted).length;
+  renderFaqList();
+}
+
+function renderFaqList() {
+  const kw = $("faq-search").value.trim().toLowerCase();
+  const flt = $("faq-filter").value;
+  const list = allFaqItems.filter(it => {
+    if (flt === "custom_mod" && !["modified", "custom"].includes(it.status)) return false;
+    if (flt === "official" && (it.source_tier !== "official" || it.is_deleted)) return false;
+    if (flt === "guide" && (it.source_tier !== "guide" || it.is_deleted)) return false;
+    if (flt === "disabled" && !it.is_deleted) return false;
+    if (!kw) return true;
+    return it.question.toLowerCase().includes(kw) || it.answer.toLowerCase().includes(kw) || (it.similar || []).some(s => s.toLowerCase().includes(kw));
+  });
+
+  if (!list.length) {
+    $("faq-list").innerHTML = `<div style="color:#94a3b8;padding:12px 0">没有找到匹配的问答条目，可点击右上角“➕ 新增一条问答”。</div>`;
+    return;
+  }
+
+  $("faq-list").innerHTML = list.map((it, idx) => {
+    const stBadge = it.status === "custom"
+      ? `<span class="tag ok">🆕 自定义新增</span>`
+      : it.status === "modified"
+        ? `<span class="tag gold">✏️ 已可视化修改</span>`
+        : it.status === "disabled"
+          ? `<span class="tag bad">🚫 已停用</span>`
+          : `<span class="tag" style="background:#f1f5f9;color:#475569">内置条目</span>`;
+    const tierBadge = it.source_tier === "official"
+      ? `<span class="tag">📘 官网政策</span>`
+      : `<span class="tag" style="background:#fef3c7;color:#92400e">🛠️ 网申指引</span>`;
+    const facLbl = (it.faculties && it.faculties.length) ? it.faculties.join("/") : "通用";
+    const imgLbl = it.image ? `<span class="tag">🖼️ 含配图</span>` : "";
+    const resetBtn = (it.status === "modified" || it.status === "custom" || (it.status === "disabled" && !it.is_custom))
+      ? `<button type="button" class="sec btn-faq-reset" data-fid="${esc(it.faq_id)}">${it.is_custom ? "🗑️ 删除条目" : "↩️ 恢复出厂默认"}</button>`
+      : "";
+
+    return `
+      <div class="cms-card ${it.is_deleted ? "disabled" : ""}" data-idx="${idx}" data-fid="${esc(it.faq_id)}">
+        <div class="mb-head">
+          ${stBadge} ${tierBadge}
+          <span class="tag">${esc(it.degree === "master" ? "硕士" : it.degree === "phd" ? "博士" : "硕博通用")} · ${esc(facLbl)}</span>
+          ${imgLbl}
+          ${it.updated_by ? `<span>最近编辑：<strong>${esc(it.updated_by)}</strong></span>` : ""}
+        </div>
+        <div class="mb-q">${esc(it.question)}</div>
+        <div class="cms-ans-preview">${esc(it.answer)}</div>
+        <div class="mb-actions">
+          <button type="button" class="primary btn-faq-edit" data-fid="${esc(it.faq_id)}">✏️ 编辑内容</button>
+          <button type="button" class="sec btn-faq-toggle" data-fid="${esc(it.faq_id)}">${it.is_deleted ? "✅ 重新启用" : "🚫 暂停使用"}</button>
+          ${resetBtn}
+        </div>
+      </div>`;
+  }).join("");
+
+  $("faq-list").querySelectorAll(".btn-faq-edit").forEach(btn => {
+    btn.onclick = () => {
+      const it = allFaqItems.find(x => x.faq_id === btn.dataset.fid);
+      if (it) openFaqEditor(it);
+    };
+  });
+  $("faq-list").querySelectorAll(".btn-faq-toggle").forEach(btn => {
+    btn.onclick = async () => {
+      const it = allFaqItems.find(x => x.faq_id === btn.dataset.fid);
+      if (!it) return;
+      try {
+        await api("/api/cms/faqs", "POST", { ...it, is_deleted: !it.is_deleted });
+        $("msg").textContent = it.is_deleted ? "✅ 已启用该问答" : "✅ 已暂停该问答";
+        await loadFaqs();
+      } catch (e) { alert(e.message); }
+    };
+  });
+  $("faq-list").querySelectorAll(".btn-faq-reset").forEach(btn => {
+    btn.onclick = async () => {
+      const it = allFaqItems.find(x => x.faq_id === btn.dataset.fid);
+      if (!it) return;
+      const msg = it.is_custom ? "确定永久删除这条自定义问答吗？（可在修改历史中撤回）" : "确定恢复为系统初始默认内容吗？";
+      if (!confirm(msg)) return;
+      try {
+        await api(`/api/cms/faqs/${encodeURIComponent(it.faq_id)}`, "DELETE");
+        $("msg").textContent = "✅ 已恢复/删除";
+        await loadFaqs();
+      } catch (e) { alert(e.message); }
+    };
+  });
+}
+
+function openFaqEditor(it = null) {
+  const isNew = !it || !it.faq_id;
+  $("faq-modal-title").textContent = isNew ? "➕ 新增 AI 问答知识库卡片" : "✏️ 编辑 AI 问答知识库卡片";
+  $("fm-id").value = (it && it.faq_id) || "";
+  $("fm-q").value = (it && it.question) || "";
+  $("fm-ans").value = (it && it.answer) || "";
+  $("fm-sim").value = ((it && it.similar) || []).join("\n");
+  $("fm-tier").value = (it && it.source_tier) || "guide";
+  $("fm-deg").value = (it && it.degree) || "all";
+  $("fm-fac").value = ((it && it.faculties) || []).join(", ");
+  $("fm-src").value = (it && it.source) || "https://grs.um.edu.mo/";
+  $("fm-img").value = (it && it.image) || "";
+  $("faq-modal").classList.add("open");
+}
+
+$("btn-new-faq").onclick = () => openFaqEditor(null);
+$("fm-cancel").onclick = () => $("faq-modal").classList.remove("open");
+$("faq-search").oninput = renderFaqList;
+$("faq-filter").onchange = renderFaqList;
+$("fm-img-clear").onclick = () => { $("fm-img").value = ""; };
+$("fm-img-file").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    $("msg").textContent = "正在上传图片…";
+    const url = await uploadFileAsDataUrl(f);
+    $("fm-img").value = url;
+    $("msg").textContent = "✅ 图片上传成功";
+  } catch (err) { alert("上传失败：" + err.message); }
+  e.target.value = "";
+};
+document.querySelectorAll(".fmt-toolbar button").forEach(btn => {
+  btn.onclick = () => {
+    const ta = $("fm-ans");
+    const ins = btn.dataset.ins.replace(/\\n/g, "\n");
+    const s = ta.selectionStart || ta.value.length;
+    ta.value = ta.value.slice(0, s) + ins + ta.value.slice(ta.selectionEnd || s);
+    ta.focus();
+  };
+});
+$("fm-save").onclick = async () => {
+  const question = $("fm-q").value.trim();
+  const answer = $("fm-ans").value.trim();
+  if (!question || !answer) { alert("问题标题与标准回答内容不能为空！"); return; }
+  const similar = $("fm-sim").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const faculties = $("fm-fac").value.split(/[,，\s]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+  try {
+    await api("/api/cms/faqs", "POST", {
+      faq_id: $("fm-id").value.trim(),
+      question,
+      answer,
+      similar,
+      source_tier: $("fm-tier").value,
+      degree: $("fm-deg").value,
+      faculties,
+      source: $("fm-src").value.trim(),
+      image: $("fm-img").value.trim(),
+      is_deleted: false,
+    });
+    $("faq-modal").classList.remove("open");
+    $("msg").textContent = "✅ 问答已保存，AI 检索库已完成热更新！";
+    await loadFaqs();
+  } catch (e) { alert("保存失败：" + e.message); }
+};
+
+// ==================== Tab 3: 专业目录与院系联系方式 ====================
+async function loadProgrammes() {
+  const uid = $("prog-unit-filter").value;
+  const res = await api(`/api/cms/programmes${uid ? "?unit_id=" + encodeURIComponent(uid) : ""}`);
+  allProgItems = res.items || [];
+  if (!allProgItems.length) {
+    $("prog-list").innerHTML = `<div style="color:#94a3b8">暂无专业条目</div>`;
+    return;
+  }
+  $("prog-list").innerHTML = allProgItems.map(it => {
+    const stTag = it.status === "custom"
+      ? `<span class="tag ok">🆕 新增专业</span>`
+      : it.status === "modified"
+        ? `<span class="tag gold">✏️ 已修改</span>`
+        : it.status === "disabled"
+          ? `<span class="tag bad">🚫 已隐藏</span>`
+          : `<span class="tag" style="background:#f1f5f9;color:#475569">默认</span>`;
+    const resetBtn = it.status !== "default"
+      ? `<button type="button" class="sec btn-prog-reset" data-pk="${esc(it.prog_key)}">${it.is_custom ? "🗑️ 删除" : "↩️ 恢复默认"}</button>`
+      : "";
+    return `
+      <div class="cms-card ${it.is_deleted ? "disabled" : ""}" style="padding:11px 14px;margin-bottom:9px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+              ${stTag}
+              <span class="tag">${esc(it.unit_id)} · ${esc(it.degree === "phd" ? "博士" : "硕士")} · ${esc(it.prog_kind === "joint" ? "跨院共建" : "本院直属")}</span>
+              ${it.code ? `<code>${esc(it.code)}</code>` : ""}
+              ${it.badge ? `<span class="tag gold">${esc(it.badge)}</span>` : ""}
+            </div>
+            <strong style="font-size:14px;color:var(--primary)">${esc(it.name)}</strong>
+            ${it.url ? `<div style="font-size:12px;margin-top:2px"><a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:#0a3b72">${esc(it.url)} ↗</a></div>` : ""}
+            ${it.note ? `<div style="font-size:12px;color:#64748b;margin-top:2px">${esc(it.note)}</div>` : ""}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="primary btn-prog-edit" data-pk="${esc(it.prog_key)}">✏️ 编辑</button>
+            <button type="button" class="sec btn-prog-toggle" data-pk="${esc(it.prog_key)}">${it.is_deleted ? "✅ 显示" : "🚫 隐藏"}</button>
+            ${resetBtn}
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  $("prog-list").querySelectorAll(".btn-prog-edit").forEach(btn => {
+    btn.onclick = () => {
+      const it = allProgItems.find(x => x.prog_key === btn.dataset.pk);
+      if (it) openProgEditor(it);
+    };
+  });
+  $("prog-list").querySelectorAll(".btn-prog-toggle").forEach(btn => {
+    btn.onclick = async () => {
+      const it = allProgItems.find(x => x.prog_key === btn.dataset.pk);
+      if (!it) return;
+      try {
+        await api("/api/cms/programmes", "POST", { ...it, is_deleted: !it.is_deleted });
+        $("msg").textContent = "✅ 专业显示状态已更新";
+        await loadProgrammes();
+      } catch (e) { alert(e.message); }
+    };
+  });
+  $("prog-list").querySelectorAll(".btn-prog-reset").forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm("确定恢复该专业的默认配置吗？")) return;
+      try {
+        await api(`/api/cms/programmes/${encodeURIComponent(btn.dataset.pk)}`, "DELETE");
+        $("msg").textContent = "✅ 已恢复默认";
+        await loadProgrammes();
+      } catch (e) { alert(e.message); }
+    };
+  });
+}
+
+function openProgEditor(it = null) {
+  const isNew = !it || !it.prog_key;
+  $("prog-modal-title").textContent = isNew ? "➕ 新增学院专业条目" : "🎓 编辑学院专业条目";
+  $("pm-key").value = (it && it.prog_key) || "";
+  $("pm-unit").value = (it && it.unit_id) || ($("prog-unit-filter").value || "FIC");
+  $("pm-deg").value = (it && it.degree) || "master";
+  $("pm-kind").value = (it && it.prog_kind) || "direct";
+  $("pm-unit").disabled = !isNew && !it.is_custom;
+  $("pm-deg").disabled = !isNew && !it.is_custom;
+  $("pm-kind").disabled = !isNew && !it.is_custom;
+  $("pm-code").value = (it && it.code) || "";
+  $("pm-name").value = (it && it.name) || "";
+  $("pm-url").value = (it && it.url) || "";
+  $("pm-badge").value = (it && it.badge) || "";
+  $("pm-note").value = (it && it.note) || "";
+  $("pm-kw").value = ((it && it.keywords) || []).join(", ");
+  $("prog-modal").classList.add("open");
+}
+
+$("prog-unit-filter").onchange = () => loadProgrammes().catch(() => {});
+$("btn-new-prog").onclick = () => openProgEditor(null);
+$("pm-cancel").onclick = () => $("prog-modal").classList.remove("open");
+$("pm-save").onclick = async () => {
+  const name = $("pm-name").value.trim();
+  if (!name) { alert("专业显示名称不能为空！"); return; }
+  const keywords = $("pm-kw").value.split(/[,，]+/).map(s => s.trim()).filter(Boolean);
+  try {
+    await api("/api/cms/programmes", "POST", {
+      prog_key: $("pm-key").value.trim(),
+      unit_id: $("pm-unit").value,
+      degree: $("pm-deg").value,
+      prog_kind: $("pm-kind").value,
+      name,
+      code: $("pm-code").value.trim(),
+      url: $("pm-url").value.trim(),
+      badge: $("pm-badge").value.trim(),
+      note: $("pm-note").value.trim(),
+      keywords,
+      is_deleted: false,
+    });
+    $("prog-modal").classList.remove("open");
+    $("msg").textContent = "✅ 专业设置已保存并实时同步！";
+    await loadProgrammes();
+  } catch (e) { alert("保存失败：" + e.message); }
+};
+
+async function loadContacts() {
+  const d = await fetch("/api/contacts").then(r => r.json());
+  const items = d.items || [];
+  $("ct-count").textContent = items.length;
+  $("contacts-tbody").innerHTML = items.map(r => `
+    <tr data-uid="${esc(r.unit_id)}" data-prog="${esc(r.programmes_url || "")}">
+      <td><strong>${esc(r.unit_id)}</strong></td>
+      <td style="min-width:140px"><strong>${esc(r.name_zh)}</strong><div style="font-size:11px;color:#64748b">${esc(r.category)}</div></td>
+      <td style="min-width:190px"><input class="ct-inp f-web" value="${esc(r.website)}" /></td>
+      <td style="min-width:170px"><input class="ct-inp f-mail" value="${esc(r.email)}" /></td>
+      <td style="min-width:130px"><input class="ct-inp f-tel" value="${esc(r.phone)}" /></td>
+      <td style="min-width:170px"><input class="ct-inp f-addr" value="${esc(r.address)}" /></td>
+      <td><button type="button" class="sec btn-ct-save" style="white-space:nowrap">保存</button></td>
+    </tr>
+  `).join("");
+  $("contacts-tbody").querySelectorAll(".btn-ct-save").forEach(btn => {
+    btn.onclick = async () => {
+      const tr = btn.closest("tr");
+      const uid = tr.dataset.uid;
+      try {
+        await api(`/admin/contacts/${uid}`, "PUT", {
+          website: tr.querySelector(".f-web").value,
+          programmes_url: tr.dataset.prog,
+          email: tr.querySelector(".f-mail").value,
+          phone: tr.querySelector(".f-tel").value,
+          address: tr.querySelector(".f-addr").value,
+        });
+        $("msg").textContent = `✅ 已保存 ${uid} 联系方式`;
+      } catch (e) { alert("保存失败：" + e.message); }
+    };
+  });
+}
+
+// ==================== Tab 4: 修改历史与一键撤回 ====================
+async function loadRevisions() {
+  const res = await api("/api/cms/revisions?limit=40");
+  const items = res.items || [];
+  if (!items.length) {
+    $("rev-list").innerHTML = `<div style="color:#94a3b8;padding:12px 0">目前还没有可视化修改记录。</div>`;
+    return;
+  }
+  $("rev-list").innerHTML = items.map(it => `
+    <div class="cms-card ${it.is_reverted ? "disabled" : ""}" style="padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:3px">
+          <span>#${it.id} · ${esc(it.created_time)}</span> ·
+          <span>操作人：<strong>${esc(it.actor)}</strong></span>
+          ${it.is_reverted ? `<span class="tag bad" style="margin-left:6px">已撤回</span>` : `<span class="tag ok" style="margin-left:6px">生效中</span>`}
+        </div>
+        <strong style="font-size:13.5px;color:#0f172a">${esc(it.summary)}</strong>
+      </div>
+      ${it.is_reverted ? "" : `<button type="button" class="sec btn-rev-undo" data-rid="${it.id}">↩️ 撤回此次修改</button>`}
+    </div>
+  `).join("");
+
+  $("rev-list").querySelectorAll(".btn-rev-undo").forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm("确定撤回这次修改并恢复到修改前的状态吗？")) return;
+      try {
+        await api(`/api/cms/revisions/${btn.dataset.rid}/revert`, "POST");
+        $("msg").textContent = "✅ 已成功撤回修改！";
+        await Promise.all([loadRevisions(), loadFaqs(), loadProgrammes()]);
+      } catch (e) { alert("撤回失败：" + e.message); }
+    };
+  });
+}
+$("btn-refresh-revs").onclick = () => loadRevisions().catch(() => {});
+
+// ==================== 全量刷新 ====================
+async function refresh() {
+  $("msg").textContent = "加载中…";
+  try {
+    await Promise.all([loadBoard(), loadFaqs(), loadProgrammes(), loadContacts(), loadRevisions()]);
+    if (currentStaff && currentStaff.role === "admin") {
+      const [st, un] = await Promise.all([
+        api(`/admin/stats?days=${$("days").value}`),
+        api("/admin/unanswered?limit=60"),
+      ]);
+      const fb = st.feedback || {};
+      const lm = st.llm_month || {};
+      const costStr = `¥${Number(lm.cost_cny || 0).toFixed(3)} / ¥${Number(st.monthly_llm_budget_cny || 20).toFixed(1)}`;
+      $("cards").innerHTML = [
+        ["总提问量", st.total_questions ?? 0],
+        ["自动解答率", pct(st.auto_resolve_rate)],
+        ["本月 AI 消耗 / 上限", costStr],
+        ["平均响应耗时", `${st.avg_latency_ms ?? 0} ms`],
+        ["好评率 👍/(👍+👎)", pct(fb.satisfaction)],
+        ["院系通讯录单位数", st.contacts_total ?? 0],
+      ].map(([k, v]) => `<div class="card"><div class="k">${k}</div><div class="v" style="font-size:${String(v).length > 10 ? '19px' : '25px'}">${v}</div></div>`).join("");
+
+      const kv = obj => Object.entries(obj || {}).map(([k, v]) => `<span class="tag">${esc(k)}: ${v}</span>`).join(" ") || "暂无";
+      $("dist").innerHTML = `<p>模式：${kv(st.by_mode)}</p><p>渠道：${kv(st.by_channel)}</p>`;
+      $("topfaq").innerHTML = (st.top_faq || []).length
+        ? `<table><tr><th>FAQ ID</th><th>次数</th></tr>` + st.top_faq.map(r => `<tr><td><code>${esc(r.faq_id)}</code></td><td>${r.count}</td></tr>`).join("") + `</table>`
+        : "暂无";
+      $("unans").innerHTML = un.length ? un.map(r => `<tr>
+        <td style="white-space:nowrap">${esc(r.time)}</td><td><span class="tag">${esc(r.channel)}</span></td>
+        <td>${esc(r.question)}</td>
+        <td><span class="tag ${r.rating === -1 ? 'bad' : ''}">${r.rating === -1 ? '点踩 👎' : esc(r.mode)}</span></td>
+        <td>${r.top_score ?? "-"}</td><td>${esc(r.comment || "")}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="color:#94a3b8">目前没有未命中或被点踩的问题 🎉</td></tr>`;
+    }
+    $("msg").textContent = "✅ 已同步";
+  } catch (e) { $("msg").textContent = "❌ " + e.message; }
+}
+
+async function checkSessionAndInit() {
+  try {
+    const me = await api("/api/staff/me");
+    applyStaffRoleUI(me.staff, me.accounts || []);
+    await refresh();
+  } catch {
+    showLoginView();
+  }
+}
+
+$("login-form").onsubmit = async e => {
+  e.preventDefault();
+  $("login-err").style.display = "none";
+  try {
+    const r = await fetch("/api/staff/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ username: $("lg-user").value.trim(), password: $("lg-pass").value }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.detail || "登录失败");
+    $("lg-pass").value = "";
+    await checkSessionAndInit();
+  } catch (err) {
+    $("login-err").textContent = "❌ " + err.message;
+    $("login-err").style.display = "block";
+  }
+};
+
+$("logout-btn").onclick = async () => {
+  localStorage.removeItem("umqa_adm");
+  await fetch("/api/staff/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
+  showLoginView();
+};
+
+$("open-pw").onclick = () => {
+  if (!currentStaff) return;
+  const isAdmin = currentStaff.role === "admin" && staffAccounts.length > 0;
+  $("pw-target-row").style.display = isAdmin ? "block" : "none";
+  $("pw-desc").textContent = isAdmin
+    ? "作为主管理员，你可以修改自己的密码，也可为学院 Staff 账号重置密码。"
+    : `当前登录：${currentStaff.display_name}（可修改本人登录密码）`;
+  if (isAdmin) {
+    $("pw-target").innerHTML = staffAccounts.map(a =>
+      `<option value="${esc(a.username)}">${esc(a.display_name)}（账号：${esc(a.username)}）</option>`
+    ).join("");
+  }
+  $("pw-new").value = "";
+  $("pw-modal").classList.add("open");
+};
+$("pw-cancel").onclick = () => $("pw-modal").classList.remove("open");
+$("pw-save").onclick = async () => {
+  const new_password = $("pw-new").value.trim();
+  const target_username = (currentStaff && currentStaff.role === "admin" && $("pw-target").value) ? $("pw-target").value : "";
+  try {
+    const res = await api("/api/staff/password", "POST", { new_password, target_username });
+    $("pw-modal").classList.remove("open");
+    $("msg").textContent = `✅ 账号 ${res.username} 密码已更新`;
+  } catch (e) { alert(e.message); }
+};
+
+document.querySelectorAll(".mb-filter").forEach(btn => btn.onclick = () => {
+  boardFilter = btn.dataset.st;
+  document.querySelectorAll(".mb-filter").forEach(b => b.classList.toggle("primary", b === btn));
+  loadBoard().catch(e => { $("msg").textContent = "❌ " + e.message; });
+});
+$("load").onclick = refresh;
+$("days").onchange = refresh;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && currentStaff) loadBoard().catch(() => {});
+});
+window.addEventListener("focus", () => { if (currentStaff) loadBoard().catch(() => {}); });
+$("reload").onclick = async () => {
+  try {
+    const r = await api("/admin/reload", "POST");
+    await refresh();
+    $("msg").textContent = `✅ 热更新成功：目录 ${r.catalog} 条，通讯录 ${r.contacts} 单位`;
+  } catch (e) { $("msg").textContent = "❌ " + e.message; }
+};
+
+checkSessionAndInit();
+</script>
+</body>
+</html>

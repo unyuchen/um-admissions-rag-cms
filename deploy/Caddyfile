@@ -1,0 +1,20 @@
+# 自动 HTTPS 反向代理配置（Caddy 2）
+# - 当 .env 中设置 DOMAIN=qa.你的域名.top 时，Caddy 会自动申请并永久自动续期免费 HTTPS 证书；
+# - 当还未绑域名、想先用服务器 IP 测试时，保持 DOMAIN=:80 即可通过 http://服务器IP 直接访问。
+
+{$DOMAIN} {
+    encode zstd gzip
+
+    @static path /static/*
+    header @static Cache-Control "public, max-age=86400"
+
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    reverse_proxy um-qa:8000 {
+        header_up X-Real-IP {remote_host}
+        flush_interval -1
+    }
+}

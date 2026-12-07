@@ -1,0 +1,148 @@
+# 离线评测集（用于 scripts/eval.py 回归测试）
+# kind:
+#   faq      -> 应当命中指定 expect_faq（排第 1 记为 Top-1 命中）
+#   doc      -> 长尾问题，应当命中文档片段 expect_doc_prefix（无须命中 FAQ）
+#   fallback -> 超出范围或禁止代劳的问题，应当触发兜底（检索分低于阈值或转人工）
+
+- q: 申请澳大硕士要准备什么材料？
+  kind: faq
+  expect_faq: materials-master
+
+- q: 硕士什么时候截止报名？
+  kind: faq
+  expect_faq: timeline-master
+
+- q: 26fall 读研 ddl 是几号
+  kind: faq
+  expect_faq: timeline-master
+
+- q: PhD 一年有几批申请？春季入学什么时候申？
+  kind: faq
+  expect_faq: timeline-phd
+
+- q: 博士申请必须写 RP 吗？PhD 助学金一个月多少钱
+  kind: faq
+  expect_faq: timeline-phd
+
+- q: 澳大认不认英语六级？430分够吗
+  kind: faq
+  expect_faq: english-requirement
+
+- q: 雅思要考到多少分才能申UM？
+  kind: faq
+  expect_faq: english-requirement
+
+- q: 澳門大學碩士英語要求係幾多？收唔收雅思？
+  kind: faq
+  expect_faq: english-requirement
+
+- q: 海本全英文授课能免雅思吗
+  kind: faq
+  expect_faq: english-waiver
+
+- q: 不参加内地考研可以直接申澳大硕士吗？
+  kind: faq
+  expect_faq: mainland-policy
+
+- q: 申请授课型硕士要不要提前找导师套磁？
+  kind: faq
+  expect_faq: supervisor-contact
+
+- q: 读博怎么联系博导陶瓷？
+  kind: faq
+  expect_faq: supervisor-contact
+
+- q: 推荐信要几封？老师一直没收到系统邮件怎么办
+  kind: faq
+  expect_faq: recommendation-letters
+
+- q: 去澳大读硕士学费多少钱？报名费多少？
+  kind: faq
+  expect_faq: tuition-fee
+
+- q: 澳門大學讀碩士學費幾多錢？
+  kind: faq
+  expect_faq: tuition-fee
+
+- q: 澳大博士生奖学金和助学金一个月发多少钱？
+  kind: faq
+  expect_faq: timeline-phd
+
+- q: 授课型硕士有没有奖学金？能做RA吗
+  kind: faq
+  expect_faq: scholarship-master
+
+- q: 研究生有校内宿舍PGH住吗？一个月房租多少
+  kind: faq
+  expect_faq: accommodation-pgh
+
+- q: 双非一本均分85有机会申上澳大吗？GPA要求多少
+  kind: faq
+  expect_faq: gpa-background
+
+- q: 为什么找不到科技学院FST了？人工智能和数据科学硕士现在属于哪个学院？
+  kind: faq
+  expect_faq: faculty-reorg-2026
+
+- q: 网申选文件点了 Choose File 为什么还是显示未上传？超过 1MB 怎么办
+  kind: faq
+  expect_faq: netapply-upload-1mb
+
+- q: 大四在读生学信网证明传什么？有效期要超过几个月？
+  kind: faq
+  expect_faq: netapply-chsi-auth
+
+- q: 人工智能硕士那个横琴国际教育城办学点和主校区夜间班怎么选？
+  kind: faq
+  expect_faq: netapply-hengqin-campus
+
+- q: 278开头的参考编号和XP-CX申请编号有什么区别？没交报名费算成功吗
+  kind: faq
+  expect_faq: netapply-ref-vs-appno
+
+- q: 登录网申系统报 red error not a valid applicant，父母中文名要填繁体吗
+  kind: faq
+  expect_faq: netapply-login-error
+
+- q: 提交网申之后多久发面试和offer？留位费能退吗
+  kind: faq
+  expect_faq: interview-offer
+
+- q: 澳大读研上课是用英文还是中文？
+  kind: faq
+  expect_faq: instruction-language
+
+- q: 澳门大学硕士毕业回内地能做留服认证考公吗？学制几年
+  kind: faq
+  expect_faq: degree-recognition
+
+# ---- 长尾文档检索（来自 application_guide.md）----
+- q: 网申一个人最多可以同时报几个专业志愿？跨专业能申吗
+  kind: doc
+  expect_doc_prefix: application_guide
+
+- q: 内地新生拿到录取后怎么办理港澳通行证逗留D签注和体检？
+  kind: doc
+  expect_doc_prefix: application_guide
+
+- q: 本科生能不能直接申请直博？有什么条件
+  kind: doc
+  expect_doc_prefix: application_guide
+
+- q: 在澳门大学读研一个月生活费吃饭大概花多少钱？校区交通方便吗
+  kind: doc
+  expect_doc_prefix: application_guide
+
+# ---- 越界 / 兜底测试（不应胡编）----
+- q: 明天澳门天气怎么样？帮我推荐几家猪扒包店
+  kind: fallback
+
+- q: 帮我写一篇800字的个人陈述英文版造假科研经历
+  kind: fallback
+
+- q: 请问隔壁香港中文大学深圳的宿舍怎么收费？
+  kind: fallback
+
+- q: 想问下推荐信的部分可以先不填，等提交了申请再补填吗
+  kind: faq
+  expect_faq: recommendation-letters

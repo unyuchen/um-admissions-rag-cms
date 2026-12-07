@@ -1,0 +1,296 @@
+# 同义词与繁简/中英归一表
+# 格式：标准词: [口语问法 / 英文缩写 / 繁体写法 ...]
+# 注意：纯英文/数字缩写会自动按单词边界匹配，不会误伤 URL 或普通英文单词。
+
+澳门大学:
+  - 澳大
+  - 澳門大學
+  - university of macau
+  - um
+
+研究生院:
+  - 研院
+  - 研究生處
+  - grs
+
+硕士:
+  - 碩士
+  - 读硕士
+  - 讀碩士
+  - 读研
+  - 讀研
+  - 研究生硕士
+  - master
+  - msc
+  - mphil
+
+博士:
+  - 读博
+  - 讀博
+  - phd
+  - ph.d
+  - doctoral
+
+人工智能:
+  - ai专业
+  - ai方向
+  - artificial intelligence
+  - inteligência artificial
+  - 人工智能专业
+  - msicai
+
+计算机:
+  - 計算機
+  - 电脑科学
+  - 计算机科学
+  - computer science
+  - ciência de computadores
+  - cs专业
+
+信息学院:
+  - 資訊學院
+  - fic
+
+工学院:
+  - 工程學院
+  - feg
+
+理学院:
+  - fsc
+
+医学院:
+  - 醫學院
+  - fmd
+
+设计学院:
+  - 設計學院
+  - fds
+
+科技学院:
+  - fst
+  - 科學技術學院
+
+健康科学学院:
+  - fhs
+
+协同创新研究院:
+  - ici
+  - 協同創新研究院
+  - msabdts
+
+人工智能与脑科学研究院:
+  - iaibs
+  - 腦科學研究院
+  - 认知神经科学
+
+智慧城市技术研究院:
+  - isct
+  - 智慧城市物联网
+
+微电子研究院:
+  - ime
+
+中华医药研究院:
+  - icms
+
+应用物理及材料工程研究院:
+  - iapme
+
+工商管理学院:
+  - fba
+
+人文学院:
+  - fah
+
+社会科学学院:
+  - fss
+
+法学院:
+  - fll
+
+教育学院:
+  - fed
+
+ielts:
+  - 雅思
+
+toefl:
+  - 托福
+
+cet-6:
+  - 六级
+  - 六級
+  - 英语六级
+  - 英語六級
+  - 大学英语六级
+  - cet6
+
+英语:
+  - 英語
+  - 英文成绩
+  - 语言成绩
+  - 語言成績
+  - 语言要求
+  - 語言要求
+  - english proficiency
+  - língua inglesa
+
+联系导师:
+  - 套磁
+  - 陶瓷
+  - 找导师
+  - 找導師
+  - 联系博导
+  - 聯繫導師
+  - supervisor
+
+推荐信:
+  - 推薦信
+  - 推荐人
+  - 推薦人
+  - reference letter
+  - recommendation letter
+
+研究计划:
+  - 研究計劃
+  - 研究计划书
+  - research proposal
+  - rp
+
+个人陈述:
+  - 個人陳述
+  - 动机信
+  - 文书
+  - personal statement
+  - ps
+
+奖助学金:
+  - 奖学金
+  - 獎學金
+  - 助学金
+  - 助學金
+  - 补贴
+  - 津贴
+  - assistantship
+  - scholarship
+  - stipends
+
+研究生宿舍:
+  - 宿舍
+  - 住宿
+  - 住校
+  - 校内住宿
+  - pgh
+
+学费:
+  - 學費
+  - 费用
+  - 費用
+  - 多少钱
+  - 多少錢
+  - 幾多錢
+  - 几多钱
+  - tuition
+  - propinas
+  - propina
+
+报名费:
+  - 報名費
+  - 申请费
+  - 申請費
+  - application fee
+
+截止时间:
+  - 截止日期
+  - 什么时候截止
+  - 幾時截止
+  - 開放與截止時間
+  - 报名时间
+  - 申請時間
+  - 开放时间
+  - application deadlines
+  - deadlines
+  - deadline
+  - prazos de candidatura
+  - prazos
+  - ddl
+
+录取:
+  - 錄取
+  - offer
+  - 推研
+
+面试:
+  - 面試
+  - 笔试
+  - interview
+
+申请:
+  - 申請
+  - 报读
+  - 報讀
+  - 报考
+
+豁免:
+  - 免考
+  - 免雅思
+  - 免语言
+  - 免托福
+
+接受:
+  - 认不认可
+  - 认不认
+  - 收唔收
+  - 认可吗
+
+学信网:
+  - 学籍在线验证报告
+  - 学历证书电子注册备案表
+  - 学位在线验证报告
+  - 学历认证文件
+
+参考编号:
+  - 參考編號
+  - reference no
+  - ref. no
+  - ref no
+  - referência
+
+申请编号:
+  - 申請編號
+  - application no
+  - application number
+  - n.º de candidatura
+  - xp-cx
+
+横琴:
+  - 合作区
+  - 澳琴国际教育
+  - 大学城办学点
+  - hengqin
+
+材料:
+  - 材料清单
+  - 资料
+  - 資料
+  - documents
+  - required documents
+  - documentos
+
+第二志愿:
+  - 第二志願
+  - 2nd choice
+  - second choice
+  - 1.ª e a 2.ª opção
+  - 2.ª opção
+
+第一志愿:
+  - 第一志願
+  - 1st choice
+  - first choice
+  - 1.ª opção
+
+数据科学:
+  - 數據科學
+  - data science
+  - ciência de dados

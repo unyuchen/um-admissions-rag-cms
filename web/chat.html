@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="description" content="澳门大学（UM）信息科学及计算学院（FIC）与工学院（FEG）硕博招生智能问答：两院专业官网直达、22步网申排障与专属答疑留言板。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="澳门大学 FIC & FEG 硕博招生问答" />
+<meta property="og:title" content="澳门大学 · 信息学院（FIC）& 工学院（FEG）硕博招生智能问答" />
+<meta property="og:description" content="信息科学及计算学院与工学院硕博专业直达、22步网申图文排障与专属答疑留言板（校园大使纯公益参考）。" />
+<meta property="og:image" content="/static/images/um_emblem.png" />
+<meta itemprop="name" content="澳门大学 · 信息学院（FIC）& 工学院（FEG）硕博招生智能问答" />
+<meta itemprop="description" content="信息科学及计算学院与工学院硕博专业直达、22步网申图文排障与专属答疑留言板（校园大使纯公益参考）。" />
+<meta itemprop="image" content="/static/images/um_emblem.png" />
+<link rel="icon" type="image/png" href="/static/images/um_emblem.png" />
+<link rel="apple-touch-icon" href="/static/images/um_emblem.png" />
+<title>澳門大學 UNIVERSITY OF MACAU · 研究生招生智能问答</title>
+<style>
+  :root {
+    --um-navy: #002855;
+    --um-navy-2: #0a3b72;
+    --um-crimson: #a6192e;
+    --um-gold: #c5a059;
+    --um-gold-soft: #f9f4e8;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --border: #e3e8f0;
+    --text: #162235;
+    --muted: #5f6c80;
+    --shadow-sm: 0 2px 8px rgba(0, 40, 85, 0.05);
+    --shadow-md: 0 10px 28px rgba(0, 40, 85, 0.09);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; height: 100dvh; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== Top Institutional Header ===== */
+  header {
+    background: linear-gradient(120deg, #001d40 0%, var(--um-navy) 55%, var(--um-navy-2) 100%);
+    color: #fff;
+    padding: 10px 22px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0, 22, 50, 0.24);
+    z-index: 20;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--um-crimson) 0%, var(--um-crimson) 32%, var(--um-gold) 32%, var(--um-gold) 100%);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .crest-img {
+    width: 60px; height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    display: block;
+  }
+  .brand-titles { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .uni-lockup {
+    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    line-height: 1.2;
+  }
+  .uni-zh {
+    font-size: 18px; font-weight: 700; letter-spacing: 1.5px; color: #ffffff;
+  }
+  .uni-en {
+    font-size: 13.5px; font-weight: 650; letter-spacing: 0.9px; color: #f3dfb2;
+  }
+  .uni-pt {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.72);
+  }
+  .app-sub-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+  }
+  .app-sub {
+    font-size: 13px; margin: 0; color: rgba(255, 255, 255, 0.9); font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nonprofit-pill {
+    display: inline-flex; align-items: center; padding: 1.5px 8px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 650; letter-spacing: 0.2px;
+    background: rgba(197, 160, 89, 0.24); border: 1px solid rgba(243, 223, 178, 0.58);
+    color: #ffeab6; white-space: nowrap;
+  }
+  .quick-bar {
+    display: flex; flex-wrap: wrap; gap: 7px; margin: -6px 0 14px 49px;
+  }
+  .q-act {
+    border: 1px solid #cbd8ea; background: #fff; color: var(--um-navy);
+    border-radius: 999px; padding: 5.5px 12px; font-size: 12.5px; font-weight: 650;
+    cursor: pointer; box-shadow: var(--shadow-sm); transition: .15s;
+  }
+  .q-act:hover { background: var(--um-navy); color: #fff; border-color: var(--um-navy); }
+  .q-act.gold { background: #fffbf0; border-color: #e2c88b; color: #78350f; }
+  .q-act.gold:hover { background: var(--um-gold); color: #0f172a; border-color: var(--um-gold); }
+  .reset-pill {
+    margin-left: auto; border: 1px solid #cbd5e1; background: #fff; color: #475569;
+    border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .reset-pill:hover { border-color: var(--um-navy); color: var(--um-navy); background: #f1f5f9; }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .reset-top-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: .18s;
+    white-space: nowrap;
+  }
+  .reset-top-btn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .board-top-btn {
+    background: rgba(197, 160, 89, 0.22);
+    border: 1px solid rgba(243, 223, 178, 0.5);
+    color: #fff8e7;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .18s;
+    white-space: nowrap;
+  }
+  .board-top-btn:hover { background: var(--um-gold); color: #0f172a; border-color: var(--um-gold); }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: rgba(255, 255, 255, 0.85);
+    font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 999px;
+    cursor: pointer; transition: all .18s ease;
+  }
+  .lang-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+  .lang-btn.active { background: #fff; color: var(--um-navy); font-weight: 650; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+
+  .drawer-btn, .close-btn {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+    color: #fff; border-radius: 8px; padding: 5px 10px; font-size: 13px; cursor: pointer; display: none;
+  }
+  body.embed .close-btn { display: inline-block; font-size: 18px; line-height: 1; padding: 4px 9px; }
+
+  /* ===== Main Workspace Layout ===== */
+  .workspace { flex: 1; display: flex; min-height: 0; position: relative; }
+
+  aside.sidebar {
+    width: 320px; flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow-y: auto; padding: 15px; gap: 13px;
+  }
+  body.embed aside.sidebar { display: none; }
+
+  .side-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    background: #fcfdff;
+  }
+  .side-label {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+    color: var(--um-navy); margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .seg-degree {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: #edf1f7; padding: 3px; border-radius: 9px;
+  }
+  .seg-degree button {
+    border: none; background: transparent; padding: 7px 8px; border-radius: 7px;
+    font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: .15s;
+  }
+  .seg-degree button.active { background: #fff; color: var(--um-navy); box-shadow: var(--shadow-sm); }
+
+  .seg-fac {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: #edf1f7; padding: 3px; border-radius: 9px;
+  }
+  .seg-fac button {
+    border: none; background: transparent; padding: 7px 6px; border-radius: 7px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: .15s;
+  }
+  .seg-fac button:hover { color: var(--um-navy); }
+  .seg-fac button.active { background: #fff; color: var(--um-navy); box-shadow: var(--shadow-sm); }
+  .fac-detail {
+    margin-top: 10px; padding: 11px 12px; border-radius: 10px;
+    background: var(--um-gold-soft); border: 1px solid #e6d5b0; font-size: 12.5px; line-height: 1.55; display: none;
+  }
+  .fac-detail.show { display: block; }
+  .fac-detail strong { color: var(--um-navy); }
+  .prog-sec-title {
+    margin: 8px 0 6px; font-size: 11.5px; font-weight: 700; color: var(--um-navy);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .prog-cards { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+  .prog-item {
+    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+    background: #fff; border: 1px solid #dfd3b8; border-radius: 8px; padding: 7px 9px;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .prog-item.joint { border-style: dashed; border-color: #c5a059; background: #fffdf8; }
+  .prog-item:hover { border-color: var(--um-navy); background: #f8fbff; }
+  .prog-item.active { border-color: var(--um-navy); border-style: solid; background: #eaf2fc; box-shadow: 0 1px 4px rgba(0,40,85,.08); }
+  .prog-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .prog-name { font-size: 12.5px; color: #1e293b; font-weight: 500; line-height: 1.4; flex: 1; min-width: 0; }
+  .prog-item.active .prog-name { color: var(--um-navy); font-weight: 650; }
+  .prog-code {
+    display: inline-block; font-size: 10.5px; padding: 1px 5px; border-radius: 4px;
+    background: #eef2f7; color: var(--um-navy-2); font-weight: 650; margin-left: 4px;
+  }
+  .prog-badge {
+    display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 650;
+    padding: 1.5px 6px; border-radius: 5px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+  }
+  .prog-note { font-size: 11.5px; color: #64748b; line-height: 1.45; }
+  .nav-head-title {
+    font-size: 13px; font-weight: 750; color: var(--um-navy); letter-spacing: 0.3px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 2px 2px;
+  }
+  .wall-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .wall-flt {
+    border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 999px;
+    padding: 4px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .wall-flt.active { background: var(--um-navy); color: #fff; border-color: var(--um-navy); }
+  .dir-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .dir-toolbar input { flex: 1; min-width: 180px; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .dir-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; background: #fcfdff;
+    display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; line-height: 1.5;
+  }
+  .dir-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .dir-card h4 { margin: 0; font-size: 13.5px; color: var(--um-navy); }
+  .dir-en { font-size: 11.5px; color: #64748b; }
+  .dir-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+  .prog-url {
+    flex-shrink: 0; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+    background: #f0f5ff; color: var(--um-navy-2) !important; border: 1px solid #c7d7f0;
+    text-decoration: none; white-space: nowrap; transition: .15s;
+  }
+  .prog-url:hover { background: var(--um-navy); color: #fff !important; border-color: var(--um-navy); }
+  .fac-detail .contact-line { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #d8c394; font-size: 12px; }
+  .fac-detail a { color: var(--um-navy-2); text-decoration: none; font-weight: 500; }
+  .search-hint { font-size: 11.5px; color: #64748b; margin: -4px 0 6px; display: none; }
+  .search-hint.show { display: block; }
+
+  .board-cta-card {
+    border: 1px solid #e3cfa3; background: linear-gradient(135deg, #fffdf7 0%, #f8f1df 100%);
+    border-radius: 11px; padding: 10px 12px; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .board-cta-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .board-cta-card h3 { margin: 0 0 2px; font-size: 13px; color: var(--um-navy); }
+  .board-cta-card p { margin: 0; font-size: 11.5px; color: #64748b; line-height: 1.42; }
+
+  .timeline-inline {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed #e2e8f0;
+    font-size: 12px; line-height: 1.55; color: #475569;
+  }
+  .timeline-inline-head { font-size: 11px; font-weight: 650; color: #64748b; margin-bottom: 2px; }
+  .timeline-box { font-size: 12px; line-height: 1.55; color: #334155; }
+  .timeline-box .round { display: flex; justify-content: space-between; padding: 2.5px 0; }
+  #llm-status { display: none !important; }
+
+  /* ===== Chat Stage ===== */
+  .stage { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+  #messages { flex: 1; overflow-y: auto; padding: 22px 18px 12px; scroll-behavior: smooth; }
+  .chat-inner { max-width: 820px; margin: 0 auto; width: 100%; }
+
+  .row { display: flex; gap: 11px; margin-bottom: 18px; align-items: flex-start; }
+  .row.user { justify-content: flex-end; }
+  .avatar { width: 38px; height: 38px; flex-shrink: 0; }
+  .avatar img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,40,85,.18)); }
+  .bubble {
+    max-width: min(84%, 680px);
+    padding: 13px 17px;
+    border-radius: 16px;
+    line-height: 1.68;
+    font-size: 14.5px;
+    word-break: break-word;
+  }
+  .bot .bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .user .bubble {
+    background: linear-gradient(135deg, var(--um-navy) 0%, var(--um-navy-2) 100%);
+    color: #fff;
+    border-top-right-radius: 4px;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 14px rgba(0, 40, 85, 0.18);
+  }
+  .bubble a { color: #0d5bd7; text-decoration: none; border-bottom: 1px solid rgba(13,91,215,.3); }
+  .bubble a:hover { border-bottom-color: #0d5bd7; }
+  .bubble p { margin: 0 0 9px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .md-sec {
+    display: flex; align-items: flex-start; gap: 9px;
+    margin: 10px 0; padding: 2px 0;
+  }
+  .md-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 26px; height: 23px; padding: 0 6px;
+    border-radius: 6px; background: #e6eef9; color: var(--um-navy);
+    font-weight: 750; font-size: 13px; line-height: 1; flex-shrink: 0; margin-top: 2px;
+  }
+  .md-sec-body { flex: 1; min-width: 0; }
+  .md-sec-cont { margin-top: 4px; color: #27364b; }
+  .md-sublist {
+    margin-top: 6px; padding-left: 11px; border-left: 2px solid #d8e2f0;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .md-sub, .md-top-li {
+    display: flex; align-items: flex-start; gap: 7px; line-height: 1.62;
+  }
+  .md-top-ul { margin: 7px 0 10px; display: flex; flex-direction: column; gap: 5px; }
+  .md-dot { color: var(--um-crimson); font-size: 12px; line-height: 1.8; flex-shrink: 0; }
+  .bubble blockquote {
+    margin: 0 0 10px; padding: 8px 12px; background: #fffbeb; border-left: 3px solid var(--um-gold);
+    font-size: 13px; color: #78350f; border-radius: 4px;
+  }
+  .bubble code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; color: #0f172a; }
+
+  .fallback-actions {
+    margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .fallback-board-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--um-gold-soft); border: 1px solid #dec692; color: var(--um-navy);
+    padding: 6.5px 13px; border-radius: 999px; font-size: 13px; font-weight: 650; cursor: pointer;
+    transition: .15s;
+  }
+  .fallback-board-btn:hover { background: var(--um-gold); color: #0f172a; border-color: var(--um-gold); }
+  .fallback-dir-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1px solid #cbd5e1; color: var(--um-navy);
+    padding: 6.5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: .15s;
+  }
+  .fallback-dir-btn:hover { border-color: var(--um-navy); background: #f1f5f9; }
+  .dept-fallback-box {
+    margin-top: 10px; border: 1px solid #dbe4f0; border-radius: 11px; background: #f8fafd;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .dept-fallback-title {
+    font-size: 12px; font-weight: 700; color: var(--um-navy); display: flex; align-items: center; gap: 5px;
+  }
+  .dept-item {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px;
+    font-size: 12.5px; line-height: 1.5; color: #334155;
+  }
+  .dept-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .dept-item-head strong { color: var(--um-navy); font-size: 13px; }
+  .dept-role { font-size: 11.5px; color: #64748b; margin: 2px 0 4px; }
+  .tier-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 650; padding: 0.5px 5px; border-radius: 4px;
+    margin-right: 3px; vertical-align: 1px;
+  }
+  .tier-tag.official { background: #e8eef7; color: var(--um-navy); }
+  .tier-tag.guide { background: #fef3c7; color: #92400e; }
+
+  .step-img-box {
+    margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: #f8fafc; cursor: zoom-in;
+  }
+  .step-img-box img { display: block; width: 100%; max-height: 260px; object-fit: contain; background: #fff; }
+  .step-img-cap { padding: 5px 10px; font-size: 12px; color: var(--muted); text-align: right; background: #f8fafc; }
+
+  .contact-strip {
+    margin-top: 10px; padding: 8px 11px; border-radius: 9px; background: #f8fafc;
+    border: 1px solid #e2e8f0; font-size: 12px; color: #475569;
+  }
+  .sources {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
+    font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px;
+  }
+  .sources a { color: var(--um-navy-2); border-bottom: none; }
+  .meta { display: flex; gap: 8px; margin-top: 9px; align-items: center; font-size: 12px; color: var(--muted); }
+  .meta button {
+    border: 1px solid var(--border); background: #fff; border-radius: 999px;
+    padding: 2px 10px; cursor: pointer; font-size: 12.5px; transition: .15s;
+  }
+  .meta button:hover:not(:disabled) { border-color: var(--um-navy); background: #f0f5ff; }
+  .meta button.on { background: #e8f0fe; border-color: var(--um-navy); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: -4px 0 18px 49px; }
+  .chip {
+    border: 1px solid #d4deec; color: var(--um-navy); background: #fff;
+    border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer;
+    transition: all .16s ease; box-shadow: 0 1px 3px rgba(0,40,85,.04); text-align: left;
+  }
+  .chip:hover { background: var(--um-navy); color: #fff; border-color: var(--um-navy); transform: translateY(-1px); }
+
+  .typing span {
+    display: inline-block; width: 6px; height: 6px; margin: 0 2px;
+    background: var(--um-navy-2); border-radius: 50%; animation: blink 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
+
+  /* ===== Composer Footer ===== */
+  footer {
+    padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(244,246,250,0) 0%, var(--bg) 30%);
+    flex-shrink: 0;
+  }
+  .composer-wrap { max-width: 820px; margin: 0 auto; }
+  .context-pill-bar { display: none; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
+  .ctx-tag {
+    font-size: 11.5px; padding: 2px 9px; border-radius: 999px;
+    background: #e6eef8; color: var(--um-navy); font-weight: 600;
+  }
+  form#form {
+    display: flex; align-items: flex-end; gap: 10px;
+    background: var(--surface); border: 1.5px solid #cfd8e6; border-radius: 20px;
+    padding: 7px 8px 7px 16px; box-shadow: var(--shadow-md); transition: border-color .18s;
+  }
+  form#form:focus-within { border-color: var(--um-navy); }
+  textarea#input {
+    flex: 1; resize: none; border: none; background: transparent; padding: 6px 0;
+    font-size: 14.5px; font-family: inherit; max-height: 110px; outline: none; color: var(--text); line-height: 1.5;
+  }
+  button#send {
+    background: linear-gradient(135deg, var(--um-navy) 0%, var(--um-navy-2) 100%);
+    color: #fff; border: none; border-radius: 14px; padding: 9px 18px;
+    font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0; transition: .15s;
+  }
+  button#send:hover:not(:disabled) { filter: brightness(1.1); }
+  button#send:disabled { opacity: 0.45; cursor: default; }
+  .disclaimer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 7px; }
+
+  /* ===== Message Board & Directory Modals ===== */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(7, 20, 40, 0.62); backdrop-filter: blur(2px);
+    z-index: 90; display: none; place-items: center; padding: 16px;
+  }
+  .modal-mask.open { display: grid; }
+  .modal {
+    background: #fff; width: min(760px, 100%); max-height: 88vh; border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 20, 50, 0.32); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    background: var(--um-navy); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid var(--um-gold);
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; }
+  .modal-close { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; line-height: 1; }
+  .modal-tabs { display: flex; border-bottom: 1px solid var(--border); background: #f8fafc; padding: 0 14px; gap: 6px; }
+  .m-tab {
+    border: none; background: none; padding: 11px 14px; font-size: 13.5px; font-weight: 600;
+    color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent;
+  }
+  .m-tab.active { color: var(--um-navy); border-bottom-color: var(--um-crimson); }
+  .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+  .qa-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; margin-bottom: 12px; background: #fcfdff;
+  }
+  .qa-card-top { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .pill { padding: 2px 8px; border-radius: 999px; background: #e8eef7; color: var(--um-navy); font-weight: 600; font-size: 11.5px; }
+  .pill.gold { background: var(--um-gold-soft); color: #7c5816; }
+  .qa-card-q { font-weight: 650; color: #0f172a; font-size: 14.5px; margin-bottom: 8px; line-height: 1.5; white-space: pre-wrap; }
+  .qa-card-a {
+    background: #f4f7fc; border-left: 3px solid var(--um-navy); padding: 9px 12px; border-radius: 6px;
+    font-size: 13.5px; line-height: 1.65; color: #1e293b; white-space: pre-wrap;
+  }
+  .qa-card-a.official-reply {
+    background: #fdfaf2; border-left: 3.5px solid var(--um-crimson);
+  }
+
+  .mb-form-row { margin-bottom: 13px; }
+  .mb-form-row label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--um-navy); }
+  .mb-form-row textarea, .mb-form-row input[type="text"] {
+    width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-family: inherit;
+  }
+  .switch-group { display: flex; flex-direction: column; gap: 8px; background: #f8fafc; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border); }
+  .switch-line { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; cursor: pointer; }
+  .switch-line input { margin-top: 3px; }
+  .ticket-ok {
+    margin-top: 12px; padding: 13px 15px; border-radius: 10px; background: #ecfdf5; border: 1px solid #6ee7b7;
+    color: #065f46; font-size: 13.5px; line-height: 1.6; display: none;
+  }
+  .ticket-ok.show { display: block; }
+  .lookup-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+  .lookup-bar input { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; }
+  .btn-navy {
+    background: var(--um-navy); color: #fff; border: none; border-radius: 9px; padding: 9px 18px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+
+  /* Lightbox Modal */
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(8, 18, 35, 0.86); z-index: 110;
+    display: none; place-items: center; padding: 24px; cursor: zoom-out;
+  }
+  #lightbox.open { display: grid; }
+  #lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.5); background: #fff; }
+
+  .sidebar-backdrop, .sidebar-close { display: none; }
+
+  /* Mobile Responsive (<= 820px ONLY — Desktop > 820px remains 100% untouched) */
+  @media (max-width: 820px) {
+    header {
+      padding: 8px 12px 9px;
+      gap: 6px 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .brand { gap: 9px; flex: 1 1 100%; min-width: 0; }
+    .crest-img { width: 36px; height: 36px; }
+    .brand-titles { flex: 1 1 0; min-width: 0; gap: 2px; }
+    .uni-lockup { gap: 6px; flex-wrap: nowrap; align-items: center; }
+    .uni-zh { font-size: 16px; letter-spacing: 1px; white-space: nowrap; }
+    .uni-en, .uni-pt { display: none; }
+    .app-sub-row { flex-direction: row; align-items: center; gap: 6px; flex-wrap: nowrap; margin-top: 1px; min-width: 0; }
+    .app-sub { font-size: 11.5px; flex: 1 1 0; min-width: 0; }
+    .nonprofit-pill {
+      font-size: 10px; padding: 1px 6.5px; flex-shrink: 0;
+      max-width: 62%; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      width: 100%; justify-content: flex-start; gap: 5px;
+      padding-top: 5px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .reset-top-btn { padding: 4.5px 9px; font-size: 11.5px; }
+    .board-top-btn {
+      display: inline-flex; align-items: center; padding: 4.5px 9px; font-size: 11.5px;
+      max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .lang-switch { margin-left: auto; padding: 2px; gap: 1px; flex-shrink: 0; }
+    .lang-btn { padding: 3.5px 7px; font-size: 11px; }
+    .drawer-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(197, 160, 89, 0.28); border: 1px solid rgba(243, 223, 178, 0.62);
+      color: #fff8e7; border-radius: 999px; padding: 4.5px 9px; font-size: 11.5px; font-weight: 650;
+      max-width: 32vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Full-height slide-over drawer + dark backdrop + close button */
+    .sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 20, 40, 0.54);
+      backdrop-filter: blur(1.5px); z-index: 75; display: none;
+    }
+    .sidebar-backdrop.open { display: block; }
+    aside.sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; height: 100%; height: 100dvh; z-index: 80;
+      transform: translateX(-105%); transition: transform .22s cubic-bezier(.22,1,.36,1);
+      box-shadow: 10px 0 32px rgba(0,0,0,.26); width: min(88vw, 340px);
+      padding: 0 13px calc(20px + env(safe-area-inset-bottom)); gap: 11px;
+    }
+    aside.sidebar.open { transform: translateX(0); }
+    .nav-head-title {
+      position: sticky; top: 0; z-index: 5;
+      background: var(--um-navy); color: #fff;
+      margin: 0 -13px 2px; padding: 12px 14px;
+      border-bottom: 3px solid var(--um-gold); font-size: 14px;
+    }
+    .sidebar-close {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Chat area: wider bubbles, symmetrical 2x2 quick action grid, non-overflowing chips */
+    #messages { padding: 11px 11px 8px; -webkit-overflow-scrolling: touch; }
+    .row { gap: 8px; margin-bottom: 11px; }
+    .row.bot .avatar { display: none; }
+    .bubble { max-width: 100%; padding: 10px 13px; font-size: 13.8px; line-height: 1.58; border-radius: 14px; }
+    .user .bubble { max-width: 88%; }
+    .quick-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+      margin: -2px 0 10px 0;
+    }
+    .q-act { text-align: center; padding: 7px 8px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chips { margin: 0 0 10px 0; gap: 5.5px; flex-direction: column; }
+    .chip { width: 100%; text-align: left; border-radius: 11px; padding: 7.5px 12px; font-size: 12.8px; line-height: 1.36; white-space: normal; }
+    .meta { flex-wrap: wrap; gap: 6px; }
+
+    /* Slim footer + 16px inputs to prevent iOS Safari/WeChat forced page zoom */
+    footer { padding: 6px 10px calc(8px + env(safe-area-inset-bottom)); }
+    .context-pill-bar {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      align-items: center; gap: 5px; margin-bottom: 5px;
+    }
+    .context-pill-bar::-webkit-scrollbar { display: none; }
+    .ctx-tag {
+      font-size: 11px; padding: 2px 8px; white-space: nowrap; flex-shrink: 0;
+      max-width: 150px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .reset-pill { white-space: nowrap; flex-shrink: 0; font-size: 11px; padding: 2px 8px; }
+    form#form { border-radius: 16px; padding: 5px 6px 5px 12px; gap: 7px; }
+    textarea#input, .mb-form-row textarea, .mb-form-row input[type="text"],
+    .lookup-bar input, .dir-toolbar input, #dir-cat {
+      font-size: 16px !important;
+    }
+    textarea#input { line-height: 1.45; }
+    textarea#input::placeholder, .lookup-bar input::placeholder {
+      font-size: 13.5px;
+    }
+    button#send { padding: 8px 14px; font-size: 13.5px; border-radius: 12px; }
+    .disclaimer { font-size: 10.5px; line-height: 1.35; margin-top: 5px; }
+
+    /* Bottom-sheet modals on mobile */
+    .modal-mask { padding: 0; align-items: end; }
+    .modal {
+      width: 100% !important; max-width: 100% !important;
+      max-height: 90vh; max-height: 90dvh;
+      border-radius: 18px 18px 0 0;
+    }
+    .modal-head { padding: 12px 15px; flex-shrink: 0; }
+    .modal-head h2 { font-size: 15px; }
+    .modal-tabs {
+      padding: 0 6px; gap: 2px; flex-shrink: 0;
+      overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+    }
+    .modal-tabs::-webkit-scrollbar { display: none; }
+    .m-tab { flex: 1; text-align: center; white-space: nowrap; padding: 10px 6px; font-size: 12.5px; }
+    .modal-body { padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); }
+    .dir-toolbar { flex-direction: column; gap: 7px; }
+    .dir-toolbar input, #dir-cat { width: 100%; min-width: 0; }
+    .dir-grid { grid-template-columns: 1fr; }
+    #grp-grid { grid-template-columns: 1fr !important; }
+    .lookup-bar { gap: 6px; }
+    .lookup-bar input { min-width: 0; }
+    .btn-navy { white-space: nowrap; padding: 9px 14px; }
+  }
+
+  /* ===== 零代码可视化点选编辑模式（仅从 /staff 显式进入 ?edit=1 且已登录时激活） ===== */
+  #cms-toolbar {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: #142238; color: #fff8e7; padding: 8px 16px; font-size: 12.5px;
+    border-bottom: 2px solid #c5a059; flex-shrink: 0; z-index: 85;
+  }
+  body.cms-editing #cms-toolbar { display: flex; }
+  #cms-toolbar .cms-tb-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .cms-tb-btn {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .cms-tb-btn.active, .cms-tb-btn.gold { background: #c5a059; color: #111827; border-color: #c5a059; }
+  body.cms-editing [data-cms-key] {
+    outline: 1.5px dashed rgba(197, 160, 89, 0.85);
+    outline-offset: 2px;
+    cursor: pointer !important;
+    transition: outline .12s, background-color .12s;
+  }
+  body.cms-editing [data-cms-key]:hover {
+    outline: 2px solid #c5a059;
+    background-color: rgba(254, 243, 199, 0.28);
+  }
+  /* 桌面端一键仿真 390px 手机排版 */
+  body.cms-sim-mobile { background: #1e293b; }
+  body.cms-sim-mobile > header,
+  body.cms-sim-mobile > .workspace {
+    width: 390px; max-width: 100%; margin: 0 auto;
+    border-left: 2px solid #c5a059; border-right: 2px solid #c5a059;
+  }
+  body.cms-sim-mobile > header { flex-wrap: wrap; padding: 9px 12px 11px; gap: 7px; }
+  body.cms-sim-mobile .uni-pt, body.cms-sim-mobile .app-sub { display: none; }
+  body.cms-sim-mobile .header-actions { width: 100%; justify-content: flex-start; gap: 5px; flex-wrap: nowrap; }
+  body.cms-sim-mobile .drawer-btn,
+  body.cms-sim-mobile .reset-top-btn,
+  body.cms-sim-mobile .board-top-btn {
+    display: inline-flex; align-items: center; padding: 4.5px 8px; font-size: 11.5px;
+    border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  body.cms-sim-mobile .drawer-btn {
+    background: rgba(197, 160, 89, 0.28); border: 1px solid rgba(243, 223, 178, 0.62); color: #fff8e7; font-weight: 650;
+  }
+  body.cms-sim-mobile .lang-switch { margin-left: auto; padding: 2px; gap: 1px; flex-shrink: 0; }
+  body.cms-sim-mobile .lang-btn { padding: 3.5px 6.5px; font-size: 11px; }
+  body.cms-sim-mobile .workspace { position: relative; overflow: hidden; background: var(--bg); }
+  body.cms-sim-mobile .sidebar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 45;
+    transform: translateX(-104%); transition: transform .22s ease;
+  }
+  body.cms-sim-mobile .sidebar.open { transform: translateX(0); }
+  body.cms-sim-mobile .nav-head-title { display: flex; }
+  body.cms-sim-mobile .quick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+  .cms-form-row { margin-bottom: 12px; }
+  .cms-form-row label { display: block; font-size: 12.5px; font-weight: 650; color: var(--um-navy); margin-bottom: 5px; }
+  .cms-form-row input, .cms-form-row textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 14px; font-family: inherit;
+  }
+  .cms-subcard {
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc;
+  }
+</style>
+</head>
+<body>
+<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none">
+  <img src="/static/images/um_emblem.png" width="320" height="320" alt="澳门大学研究生招生智能问答" />
+</div>
+<div id="cms-toolbar">
+  <div>🎨 <strong>可视化编辑模式</strong>：直接点击页面任意虚线框文字、日程或群码即可原地修改（实时保存生效）</div>
+  <div class="cms-tb-btns">
+    <button type="button" class="cms-tb-btn active" id="cms-vp-desk">💻 电脑视图</button>
+    <button type="button" class="cms-tb-btn" id="cms-vp-mob">📱 手机仿真 (390px)</button>
+    <button type="button" class="cms-tb-btn" id="cms-edit-group-btn">💬 编辑群弹窗与二维码</button>
+    <button type="button" class="cms-tb-btn" id="cms-open-revs-btn">🕘 撤回历史</button>
+    <a href="/staff" class="cms-tb-btn">📚 问答库与专业后台</a>
+    <button type="button" class="cms-tb-btn gold" id="cms-exit-btn">✓ 退出编辑返回学生视图</button>
+  </div>
+</div>
+<header>
+  <div class="brand">
+    <img class="crest-img" src="/static/images/um_emblem.png" alt="University of Macau Emblem" />
+    <div class="brand-titles">
+      <div class="uni-lockup">
+        <span class="uni-zh" id="ui-uni-zh" data-cms-key="i18n.uniZh" data-cms-label="顶部大学中文名称">澳門大學</span>
+        <span class="uni-en">UNIVERSITY OF MACAU</span>
+        <span class="uni-pt">UNIVERSIDADE DE MACAU</span>
+      </div>
+      <div class="app-sub-row">
+        <p class="app-sub" id="ui-subtitle" data-cms-key="i18n.subtitle" data-cms-label="顶部系统副标题">研究生招生智能问答 · Graduate Admissions Intelligent Advisor</p>
+        <span class="nonprofit-pill" id="ui-community-badge" data-cms-key="i18n.nonprofitBadge" data-cms-label="顶部公益提示标签">校园大使纯公益网站 · 仅供参考</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="drawer-btn" id="drawer-toggle" type="button" data-cms-key="i18n.drawer" data-cms-label="填报导航按钮文字">🧭 填报导航</button>
+    <button class="reset-top-btn" id="reset-chat-top" type="button" data-cms-key="i18n.newChatBtn" data-cms-label="顶部新对话按钮文字">🔄 新对话</button>
+    <button class="board-top-btn" id="open-board-top" type="button" data-cms-key="i18n.boardBtn" data-cms-label="顶部留言板按钮文字">📬 留言板</button>
+    <div class="lang-switch" role="tablist" aria-label="Language">
+      <button class="lang-btn" data-lang="zh-CN" type="button">简</button>
+      <button class="lang-btn" data-lang="zh-HK" type="button">繁</button>
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="pt" type="button">PT</button>
+    </div>
+    <button class="close-btn" id="close" type="button" aria-label="Close">×</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-head-title">
+      <span id="lbl-nav-title" data-cms-key="i18n.drawer" data-cms-label="导航抽屉标题">🧭 填报导航</span>
+      <button type="button" class="sidebar-close" id="sidebar-close">✕ 收起</button>
+    </div>
+    <div class="side-card">
+      <div class="side-label" id="lbl-degree" data-cms-key="i18n.lblDegree" data-cms-label="报考学位与日程小标题">报考学位与日程</div>
+      <div class="seg-degree">
+        <button type="button" data-deg="master" class="active" id="btn-deg-master" data-cms-key="i18n.degMaster" data-cms-label="硕士切换按钮文字">硕士 Master</button>
+        <button type="button" data-deg="phd" id="btn-deg-phd" data-cms-key="i18n.degPhd" data-cms-label="博士切换按钮文字">博士 Doctoral</button>
+      </div>
+      <div class="timeline-inline">
+        <div class="timeline-inline-head" id="lbl-timeline" data-cms-key="i18n.lblTimelineMaster" data-cms-label="网申日程标题">2027/2028 硕士网申日程</div>
+        <div class="timeline-box" id="timeline-box" data-cms-key="timelines" data-cms-type="timelines" data-cms-label="硕博网申各期起止日期">
+          <div class="round"><span>第一期</span><strong>2026.08.03 – 12.03</strong></div>
+          <div class="round"><span>第二期</span><strong>2026.12.04 – 2027.04.30</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card" id="fac-nav-card">
+      <div class="side-label"><span id="lbl-faculty" data-cms-key="i18n.lblFacMaster" data-cms-label="重点学院专业区块标题">重点学院专业（点选查看）</span></div>
+      <div class="seg-fac" id="seg-fac"></div>
+      <div class="fac-detail" id="fac-detail"></div>
+    </div>
+
+    <div class="board-cta-card" id="open-group-side" style="border-color:#b8cfe8;background:linear-gradient(135deg,#f6faff 0%,#eaf2fc 100%)">
+      <h3 id="lbl-group-card" data-cms-key="i18n.groupCard" data-cms-extra="group_modal" data-cms-label="官方招生群卡片标题（可在此增删 ↗ 等符号）">💬 FIC / FEG 官方硕士招生群 ↗</h3>
+      <p id="lbl-group-desc" data-cms-key="i18n.groupDesc" data-cms-extra="group_modal" data-cms-label="官方招生群卡片副标题简介">信息学院（含数据科学/微电子）与工学院实时群码</p>
+    </div>
+
+    <div class="board-cta-card" id="open-board-side">
+      <h3 id="lbl-board-card" data-cms-key="i18n.boardCard" data-cms-label="答疑留言板卡片标题">📬 答疑留言板 ↗</h3>
+      <p id="lbl-board-desc" data-cms-key="i18n.boardDesc" data-cms-label="答疑留言板卡片下方简介">高频申请问答精选 · 支持匿名或私密向校园大使提问</p>
+    </div>
+
+    <div class="side-card" style="font-size:12px;line-height:1.6;color:#334155">
+      <div class="side-label" id="lbl-grs" data-cms-key="i18n.lblGrs" data-cms-label="官方联络区块小标题">官方联络与全校院系通讯录</div>
+      <div>📧 <a href="mailto:gradschool@um.edu.mo" style="color:var(--um-navy-2)">gradschool@um.edu.mo</a></div>
+      <div>📞 +853 8822 4898 · <a href="https://grs.um.edu.mo/" target="_blank" rel="noopener" style="color:var(--um-navy-2)">grs.um.edu.mo ↗</a></div>
+      <button type="button" id="open-contacts-btn" data-cms-key="i18n.dirBtn" data-cms-label="全校17院系通讯录按钮文字" class="prog-url" style="margin-top:8px;width:100%;text-align:center;padding:6px 10px;cursor:pointer;font-size:12px">📒 全校 17 个院系官网与联系方式库 ↗</button>
+    </div>
+
+    <div id="llm-status" class="badge-dot off"></div>
+  </aside>
+
+  <section class="stage">
+    <main id="messages" aria-live="polite">
+      <div class="chat-inner" id="chat-inner"></div>
+    </main>
+
+    <footer>
+      <div class="composer-wrap">
+        <div class="context-pill-bar" id="ctx-bar"></div>
+        <form id="form">
+          <textarea id="input" rows="1" maxlength="400" placeholder="输入你的申请问题…" data-cms-key="i18n.inputPh" data-cms-label="底部提问输入框占位提示语"></textarea>
+          <button id="send" type="submit" data-cms-key="i18n.send" data-cms-label="发送按钮文字">发送</button>
+        </form>
+        <div class="disclaimer" id="ui-disclaimer" data-cms-key="i18n.disclaimerCommunity" data-cms-label="底部免责提示语"></div>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<!-- ===== 答疑留言板弹窗 ===== -->
+<div class="modal-mask" id="board-modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="mb-title">📬 留言板</h2>
+      <button class="modal-close" id="mb-close" type="button">×</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="m-tab active" data-tab="wall" id="tab-wall" type="button">高频公开问答</button>
+      <button class="m-tab" data-tab="ask" id="tab-ask" type="button">我要留言提问</button>
+      <button class="m-tab" data-tab="mine" id="tab-mine" type="button">我的提问 / 查询码</button>
+    </div>
+    <div class="modal-body">
+      <div id="pane-wall">
+        <div class="wall-filters" id="wall-filters">
+          <button type="button" class="wall-flt active" data-wst="all" id="wflt-all">全部精选</button>
+          <button type="button" class="wall-flt" data-wst="answered" id="wflt-ans">✅ 已解答</button>
+          <button type="button" class="wall-flt" data-wst="pending" id="wflt-pend">⏳ 待解答热问</button>
+        </div>
+        <div id="wall-items"></div>
+      </div>
+
+      <div id="pane-ask" style="display:none">
+        <div class="mb-form-row">
+          <label id="lbl-mb-q">你的申请问题（校园大使定期人工回复）</label>
+          <textarea id="mb-q-input" rows="4" maxlength="800" placeholder="请尽量写清你的本科专业背景、报读硕士/博士及具体卡点…"></textarea>
+        </div>
+        <div class="mb-form-row">
+          <div class="switch-group">
+            <label class="switch-line">
+              <input type="checkbox" id="mb-anon" checked />
+              <span id="lbl-mb-anon"><strong>匿名提问</strong>（勾选后不展示昵称，统一显示为“匿名同学”）</span>
+            </label>
+            <div id="nick-wrap" style="display:none;padding-left:22px">
+              <input type="text" id="mb-nick" maxlength="25" placeholder="输入你想展示的称呼（如：大四计算机同学）" />
+            </div>
+            <label class="switch-line">
+              <input type="checkbox" id="mb-pub" checked />
+              <span id="lbl-mb-pub"><strong>允许解答后公开展示</strong>（经校园大使回复审核后展示在留言板，帮助其他同学；取消勾选则为<strong>私密提问</strong>，仅凭专属查询码可见）</span>
+            </label>
+          </div>
+        </div>
+        <button class="btn-navy" id="mb-submit" type="button">提交留言</button>
+        <div class="ticket-ok" id="mb-ticket"></div>
+      </div>
+
+      <div id="pane-mine" style="display:none">
+        <div class="lookup-bar">
+          <input type="text" id="mb-code-input" placeholder="输入查询码（如 UM-SEED01）跨设备查询回复" />
+          <button class="btn-navy" id="mb-code-btn" type="button">查询</button>
+        </div>
+        <div id="mine-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 全校院系官网与联系方式数据库弹窗 ===== -->
+<div class="modal-mask" id="contacts-modal">
+  <div class="modal" style="max-width:820px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="dir-title">📒 澳门大学全校院系官网与联系方式库</h2>
+      <button class="modal-close" id="dir-close" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="dir-toolbar">
+        <input type="search" id="dir-search" placeholder="搜索学院 / 研究院 / 邮箱 / 原科技学院 FST / 健康科学 FHS…" />
+        <select id="dir-cat" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff">
+          <option value="">全部类别（17个官方单位）</option>
+          <option value="总院统筹与网申系统">研究生院总院（GRS）</option>
+          <option value="科技与设计类学院">科技与设计类学院（5院）</option>
+          <option value="人文社科与商管法教">人文社科与商管法教（5院）</option>
+          <option value="前沿研究院与跨学科平台">前沿研究院与跨学科平台（6院）</option>
+        </select>
+      </div>
+      <div class="dir-grid" id="dir-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 官方硕士招生咨询群弹窗（FIC & FEG） ===== -->
+<div class="modal-mask" id="group-modal">
+  <div class="modal" style="max-width:680px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="grp-title">💬 信息学院（FIC）& 工学院（FEG）官方硕士招生咨询群</h2>
+      <button class="modal-close" id="grp-close" type="button">×</button>
+    </div>
+    <div class="modal-body" style="padding:20px 22px">
+      <p id="grp-desc" style="margin:0 0 14px;font-size:13.5px;color:#334155;line-height:1.6"></p>
+      <div id="grp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px"></div>
+      <div id="grp-note" style="margin-top:14px;padding:11px 13px;border-radius:9px;background:#f8fafc;border:1px dashed #cbd5e1;color:#475569;font-size:12.5px;line-height:1.55"></div>
+      <a id="grp-link-btn" href="#" target="_blank" rel="noopener" class="btn-navy" style="display:none;text-decoration:none;margin-top:12px">点击打开群文档链接 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox"><img id="lightbox-img" alt="Guide preview" /></div>
+
+<!-- ===== 零代码原地可视化编辑弹窗 & 撤回历史弹窗 ===== -->
+<div class="modal-mask" id="cms-modal">
+  <div class="modal" style="max-width:620px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="cms-modal-title">✏️ 修改页面内容</h2>
+      <button class="modal-close" id="cms-modal-close" type="button">×</button>
+    </div>
+    <div class="modal-body" id="cms-modal-body" style="padding:18px 22px"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="cms-rev-modal">
+  <div class="modal" style="max-width:640px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2>🕘 最近修改记录与一键撤回</h2>
+      <button class="modal-close" id="cms-rev-close" type="button">×</button>
+    </div>
+    <div class="modal-body" id="cms-rev-body" style="padding:18px 22px"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const I18N = {
+    "zh-CN": {
+      uniZh: "澳门大学",
+      subtitle: "信息学院 (FIC) & 工学院 (FEG) 硕博招生智能问答",
+      drawer: "🧭 填报导航",
+      boardBtn: "📬 留言板",
+      boardCard: "📬 答疑留言板 ↗",
+      boardDesc: "高频问答精选 · 支持匿名或私密提问",
+      groupCard: "💬 FIC / FEG 官方硕士招生群 ↗",
+      groupDesc: "学院官方招生群 · 信息与工学院实时群码",
+      groupCtaBtn: "💬 扫码进 FIC / FEG 官方硕士招生群",
+      lblDegree: "报考学位与日程",
+      degMaster: "硕士 Master",
+      degPhd: "博士 Doctoral",
+      lblFacMaster: "重点学院专业（点选查看）",
+      lblFacPhd: "重点学院博士专业（点选查看）",
+      facTabFIC: "信息学院 FIC",
+      facTabFEG: "工学院 FEG",
+      progPickLabel: "本院直属专业（点选可带入提问）",
+      progJointLabel: "🔗 实质招生 / 跨院共建与联招",
+      officialJump: "官网 ↗",
+      unitCountSuffix: "个专业",
+      lblTimelineMaster: "2027/2028 硕士网申日程",
+      lblTimelinePhd: "2027/2028 博士网申日程",
+      lblGrs: "官方联络与全校院系通讯录",
+      dirBtn: "📒 全校 17 个院系官网与联系方式库 ↗",
+      dirTitle: "📒 澳门大学全校院系官网与联系方式库",
+      inputPh: "输入问题查询官网招生规定或网申操作步骤（如：报名日期、英语门槛、文件大小）…",
+      inputPhMobile: "输入问题查官网规定或网申指引…",
+      newChatMobile: "🔄 新对话",
+      send: "发送",
+      helpful: "这个回答有帮助吗？",
+      thanksFb: "感谢反馈！",
+      downPrompt: "可以告诉我们哪里不够准确吗？（选填）",
+      copyBtn: "📋 复制",
+      copiedBtn: "✓ 已复制",
+      newChatBtn: "🔄 新对话",
+      nonprofitBadge: "校园大使纯公益网站 · 仅供参考",
+      qaNav: "🧭 FIC/FEG 专业",
+      qaGroup: "💬 官方招生群",
+      qaDir: "📒 17院系通讯录",
+      qaBoard: "📬 答疑留言板",
+      sources: "参考出处：",
+      zoomHint: "🔍 点击放大查看网申红框指引图",
+      disclaimerCommunity: "校园大使纯公益网站，仅供参考 · 所有招生政策请以澳门大学研究生院（GRS）官网最新公布为准",
+      disclaimerOfficial: "回答结合澳门大学招生资料生成，仅供参考，具体规定请以研究生院官网最新公布为准",
+      llmOn: "🟢 AI 深度顾问已连接（支持开放性问答与四语实时对话）",
+      llmOff: "🟡 当前为知识卡片模式（在 .env 填入 LLM_API_KEY 即可解锁开放性深度推理与英/葡自动互译）",
+      facContact: "学院官方咨询：",
+      fbDeptTitle: "🏛️ 澳大对应部门官方联系方式",
+      fbBoardCta: "📬 一键带入问题去留言板提问",
+      fbDirCta: "📒 全校 17 院系通讯录",
+      tierOfficial: "官网政策",
+      tierGuide: "网申指引",
+      mbTitle: "📬 留言板",
+      tabWall: "高频公开问答", tabAsk: "我要留言提问", tabMine: "我的提问 / 查询码",
+      lblMbQ: "你的申请问题（校园大使定期人工回复）",
+      mbSubmit: "提交留言",
+      mbCodePh: "输入查询码（如 UM-SEED01）查询私密或待答回复",
+      mbLookupBtn: "查询",
+    },
+    "zh-HK": {
+      uniZh: "澳門大學",
+      subtitle: "信息學院 (FIC) & 工學院 (FEG) 碩博招生智能問答",
+      drawer: "🧭 填報導航",
+      boardBtn: "📬 留言板",
+      boardCard: "📬 答疑留言板 ↗",
+      boardDesc: "高頻問答精選 · 支援匿名或私密提問",
+      groupCard: "💬 FIC / FEG 官方碩士招生群 ↗",
+      groupDesc: "學院官方招生群 · 信息與工學院即時群碼",
+      groupCtaBtn: "💬 掃碼進 FIC / FEG 官方碩士招生群",
+      lblDegree: "報考學位與日程",
+      degMaster: "碩士 Master",
+      degPhd: "博士 Doctoral",
+      lblFacMaster: "重點學院專業（點選查看）",
+      lblFacPhd: "重點學院博士專業（點選查看）",
+      facTabFIC: "信息學院 FIC",
+      facTabFEG: "工學院 FEG",
+      progPickLabel: "本院直屬專業（點選可帶入提問）",
+      progJointLabel: "🔗 實質招生 / 跨院共建與聯招",
+      officialJump: "官網 ↗",
+      unitCountSuffix: "個專業",
+      lblTimelineMaster: "2027/2028 碩士網申日程",
+      lblTimelinePhd: "2027/2028 博士網申日程",
+      lblGrs: "官方聯絡與全校院系通訊錄",
+      dirBtn: "📒 全校 17 個院系官網與聯絡方式庫 ↗",
+      dirTitle: "📒 澳門大學全校院系官網與聯絡方式庫",
+      inputPh: "輸入問題查詢官網招生規定或網申操作步驟（如：報名日期、英語門檻、文件大小）…",
+      inputPhMobile: "輸入問題查官網規定或網申指引…",
+      newChatMobile: "🔄 新對話",
+      send: "發送",
+      helpful: "呢個回答有冇幫助？",
+      thanksFb: "多謝反饋！",
+      downPrompt: "可以話畀我哋知邊度唔夠準確嗎？（選填）",
+      copyBtn: "📋 複製",
+      copiedBtn: "✓ 已複製",
+      newChatBtn: "🔄 新對話",
+      nonprofitBadge: "校園大使純公益網站 · 僅供參考",
+      qaNav: "🧭 FIC/FEG 專業",
+      qaGroup: "💬 官方招生群",
+      qaDir: "📒 17院系通訊錄",
+      qaBoard: "📬 答疑留言板",
+      sources: "參考出處：",
+      zoomHint: "🔍 點擊放大查看網申紅框指引圖",
+      disclaimerCommunity: "校園大使純公益網站，僅供參考 · 一切招生政策請以澳門大學研究生院（GRS）官網最新公佈為準",
+      disclaimerOfficial: "回答結合澳門大學招生資料生成，僅供參考，具體規定請以研究生院官網最新公佈為準",
+      llmOn: "🟢 AI 深度顧問已連接（支援開放性問答與四語即時對話）",
+      llmOff: "🟡 當前為知識卡片模式（喺 .env 填入 LLM_API_KEY 即可解鎖開放性深度推理與英/葡自動互譯）",
+      facContact: "學院官方諮詢：",
+      fbDeptTitle: "🏛️ 澳大對應部門官方聯絡方式",
+      fbBoardCta: "📬 一鍵帶入問題去留言板提問",
+      fbDirCta: "📒 全校 17 院系通訊錄",
+      tierOfficial: "官網政策",
+      tierGuide: "網申指引",
+      mbTitle: "📬 留言板",
+      tabWall: "高頻公開問答", tabAsk: "我要留言提問", tabMine: "我的提問 / 查詢碼",
+      lblMbQ: "你嘅申請問題（校園大使定期人工回覆）",
+      mbSubmit: "提交留言",
+      mbCodePh: "輸入查詢碼（如 UM-SEED01）查詢私密或待答回覆",
+      mbLookupBtn: "查詢",
+    },
+    "en": {
+      uniZh: "澳門大學",
+      subtitle: "FIC & FEG Graduate Admissions Intelligent Q&A",
+      drawer: "🧭 Guide",
+      boardBtn: "📬 Board",
+      boardCard: "📬 Message Board ↗",
+      boardDesc: "Top Q&As · Anonymous or private inquiries",
+      groupCard: "💬 FIC & FEG Official Master's Groups ↗",
+      groupDesc: "Created by Faculty Outreach Coordinators (QR codes)",
+      groupCtaBtn: "💬 FIC & FEG Official Master's Groups",
+      lblDegree: "Degree & Deadlines",
+      degMaster: "Master's",
+      degPhd: "Doctoral (PhD)",
+      lblFacMaster: "FIC & FEG Master's Programmes",
+      lblFacPhd: "FIC & FEG Doctoral Programmes",
+      facTabFIC: "FIC (Info & Comp)",
+      facTabFEG: "FEG (Engineering)",
+      progPickLabel: "Direct Faculty Programmes",
+      progJointLabel: "🔗 Joint / Cross-Faculty Programmes",
+      officialJump: "Official ↗",
+      unitCountSuffix: " progs",
+      lblTimelineMaster: "2027/2028 Master's Deadlines",
+      lblTimelinePhd: "2027/2028 Doctoral Deadlines",
+      lblGrs: "GRS & All Faculties Contacts",
+      dirBtn: "📒 All 17 Faculties & Institutes Directory ↗",
+      dirTitle: "📒 UM Official Faculties & Institutes Contacts Directory",
+      inputPh: "Query official UM admission rules or portal steps (e.g. deadlines, CET-6/IELTS, file limits)...",
+      inputPhMobile: "Query UM official rules or portal guide...",
+      newChatMobile: "🔄 Reset",
+      send: "Send",
+      helpful: "Was this helpful?",
+      thanksFb: "Thank you for your feedback!",
+      downPrompt: "How could this answer be improved? (optional)",
+      copyBtn: "📋 Copy",
+      copiedBtn: "✓ Copied",
+      newChatBtn: "🔄 New Chat",
+      nonprofitBadge: "Campus Ambassador Non-Profit · For Reference Only",
+      nonprofitBadgeMobile: "Ambassador Non-Profit · Reference Only",
+      drawerMobile: "🧭 Guide",
+      boardBtnMobile: "📬 Board",
+      qaNav: "🧭 FIC/FEG Progs",
+      qaGroup: "💬 FIC/FEG Groups",
+      qaDir: "📒 17-Unit Contacts",
+      qaBoard: "📬 Message Board",
+      sources: "Official Sources:",
+      zoomHint: "🔍 Click to enlarge step-by-step screenshot",
+      disclaimerCommunity: "Campus Ambassador non-profit website for reference only. Official UM Graduate School announcements prevail.",
+      disclaimerOfficial: "Generated from UM admissions resources for reference. Official UM Graduate School announcements prevail.",
+      llmOn: "🟢 AI Advisor Connected (Open-ended reasoning & 4-language live support)",
+      llmOff: "🟡 Reference Card Mode (Set LLM_API_KEY in .env to unlock full English/Portuguese AI reasoning)",
+      facContact: "Faculty Office:",
+      fbDeptTitle: "🏛️ Relevant UM Official Contacts",
+      fbBoardCta: "📬 Prefill & Ask on Message Board",
+      fbDirCta: "📒 All 17 Units Directory",
+      tierOfficial: "Official",
+      tierGuide: "Guide",
+      mbTitle: "📬 Message Board",
+      tabWall: "Top Public Q&A", tabAsk: "Ask a Question", tabMine: "My Questions / Lookup Code",
+      lblMbQ: "Your Question (Answered by UM Campus Ambassadors)",
+      mbSubmit: "Submit Question",
+      mbCodePh: "Enter lookup code (e.g. UM-SEED01)",
+      mbLookupBtn: "Check",
+    },
+    "pt": {
+      uniZh: "澳門大學",
+      subtitle: "Admissão de Pós-Graduação · Foco FIC & FEG",
+      drawer: "🧭 Guia",
+      boardBtn: "📬 Mural",
+      boardCard: "📬 Mural de Mensagens ↗",
+      boardDesc: "Perguntas frequentes · Opção anónima ou privada",
+      groupCard: "💬 Grupos Oficiais de Mestrado (FIC / FEG) ↗",
+      groupDesc: "Criados pelos Coordenadores de Extensão da FIC e FEG",
+      groupCtaBtn: "💬 Grupos Oficiais de Mestrado (FIC / FEG)",
+      lblDegree: "Grau e Prazos",
+      degMaster: "Mestrado",
+      degPhd: "Doutoramento",
+      lblFacMaster: "Cursos da FIC e FEG",
+      lblFacPhd: "Doutoramentos da FIC e FEG",
+      facTabFIC: "FIC (Informática)",
+      facTabFEG: "FEG (Engenharia)",
+      progPickLabel: "Cursos Diretos da Unidade",
+      progJointLabel: "🔗 Cursos Conjuntos / Interfaculdades",
+      officialJump: "Site ↗",
+      unitCountSuffix: " cursos",
+      lblTimelineMaster: "Prazos de Mestrado 2027/2028",
+      lblTimelinePhd: "Prazos de Doutoramento 2027/2028",
+      lblGrs: "GRS e Contactos das Unidades",
+      dirBtn: "📒 Diretório Oficial das 17 Unidades ↗",
+      dirTitle: "📒 Diretório Oficial de Sites e Contactos da UM",
+      inputPh: "Consulte normas oficiais da UM ou passos do portal (prazos, requisitos de inglês, documentos)...",
+      inputPhMobile: "Consultar normas oficiais da UM...",
+      newChatMobile: "🔄 Limpar",
+      send: "Enviar",
+      helpful: "Esta resposta foi útil?",
+      thanksFb: "Obrigado pelo seu comentário!",
+      downPrompt: "Como podemos melhorar esta resposta? (opcional)",
+      copyBtn: "📋 Copiar",
+      copiedBtn: "✓ Copiado",
+      newChatBtn: "🔄 Nova",
+      nonprofitBadge: "Website Voluntário · Apenas para Referência",
+      nonprofitBadgeMobile: "Site Voluntário · Só Referência",
+      drawerMobile: "🧭 Guia",
+      boardBtnMobile: "📬 Mural",
+      qaNav: "🧭 Cursos FIC/FEG",
+      qaGroup: "💬 Grupos FIC/FEG",
+      qaDir: "📒 Contactos (17)",
+      qaBoard: "📬 Mural",
+      sources: "Fontes Oficiais:",
+      zoomHint: "🔍 Clique para ampliar a captura de ecrã",
+      disclaimerCommunity: "Website voluntário sem fins lucrativos, apenas para referência. Prevalecem os anúncios oficiais da GRS da UM.",
+      disclaimerOfficial: "Informação de referência baseada nos guias de admissão da UM. Prevalecem os anúncios oficiais da GRS.",
+      llmOn: "🟢 Consultor IA Ativo (Raciocínio aberto e suporte em 4 idiomas)",
+      llmOff: "🟡 Modo de Cartões (Configure LLM_API_KEY no .env para ativar respostas completas em Português)",
+      facContact: "Contacto da Unidade:",
+      fbDeptTitle: "🏛️ Contactos Oficiais Relevantes da UM",
+      fbBoardCta: "📬 Enviar Questão ao Mural",
+      fbDirCta: "📒 Diretório das 17 Unidades",
+      tierOfficial: "Oficial",
+      tierGuide: "Guia",
+      mbTitle: "📬 Mural de Mensagens",
+      tabWall: "Perguntas Frequentes", tabAsk: "Colocar Questão", tabMine: "Minhas Questões / Código",
+      lblMbQ: "A sua questão (Respondida pelos Embaixadores da UM)",
+      mbSubmit: "Submeter",
+      mbCodePh: "Introduza o código (ex.: UM-SEED01)",
+      mbLookupBtn: "Consultar",
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const API = params.get("api") || "";
+  const CHANNEL = params.get("channel") || (/MicroMessenger/i.test(navigator.userAgent) ? "wechat_h5" : "web");
+  if (params.get("embed") === "1") document.body.classList.add("embed");
+
+  let lang = localStorage.getItem("umqa_lang") || "zh-CN";
+  if (!I18N[lang]) lang = "zh-CN";
+  let degree = "master";
+  let faculty = "";
+  let programme = "";
+  let allUnits = [];
+  let allTimelines = {};
+  let siteMode = "community";
+  let groupInfo = { name: "", desc: "", url: "", qr: "/static/images/group_qr.png" };
+  let uiOverrides = {};
+  let rawUiConfigs = {};
+  let editorStaff = null;
+  let visualEditActive = params.get("edit") === "1";
+  let currentWelcomeRaw = "";
+  let currentHotQuestions = [];
+
+  const $msgs = document.getElementById("messages");
+  const $inner = document.getElementById("chat-inner");
+  const $form = document.getElementById("form");
+  const $input = document.getElementById("input");
+  const $send = document.getElementById("send");
+  const $sidebar = document.getElementById("sidebar");
+  const $sidebarBackdrop = document.getElementById("sidebar-backdrop");
+  function setDrawer(open) {
+    $sidebar.classList.toggle("open", open);
+    if ($sidebarBackdrop) $sidebarBackdrop.classList.toggle("open", open);
+  }
+  const $segFac = document.getElementById("seg-fac");
+  const $facDetail = document.getElementById("fac-detail");
+  const $ctxBar = document.getElementById("ctx-bar");
+  const $lightbox = document.getElementById("lightbox");
+  const $lightboxImg = document.getElementById("lightbox-img");
+  const $boardModal = document.getElementById("board-modal");
+
+  document.getElementById("close").onclick = () => parent.postMessage("umqa:close", "*");
+  document.getElementById("drawer-toggle").onclick = () => setDrawer(!$sidebar.classList.contains("open"));
+  document.getElementById("sidebar-close").onclick = () => setDrawer(false);
+  document.getElementById("reset-chat-top").onclick = () => { if (!busy) { history.length = 0; loadWelcome(true); } };
+  $sidebarBackdrop.onclick = () => setDrawer(false);
+  $lightbox.onclick = () => $lightbox.classList.remove("open");
+
+  const sid = localStorage.getItem("umqa_sid") || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+  localStorage.setItem("umqa_sid", sid);
+  const history = [];
+  let busy = false;
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function inline(s) {
+    return s
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[^"=>])(https?:\/\/[^\s<)），。]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/\[(\d+)\]/g, '<sup>[$1]</sup>');
+  }
+  function md(text) {
+    const cleaned = String(text ?? "").replace(/「/g, "“").replace(/」/g, "”");
+    const lines = esc(cleaned).split(/\n/);
+    let html = "";
+    let curSec = null;
+    let topBullets = [];
+    let sawBlank = false;
+
+    function flushBullets() {
+      if (!topBullets.length) return;
+      html += `<div class="md-top-ul">` +
+        topBullets.map(b => `<div class="md-top-li"><span class="md-dot">▪</span><div>${b}</div></div>`).join("") +
+        `</div>`;
+      topBullets = [];
+    }
+    function flushSec() {
+      if (!curSec) return;
+      let inner = `<div class="md-sec-title">${curSec.head}</div>`;
+      for (const s of curSec.conts) inner += `<div class="md-sec-cont">${s}</div>`;
+      if (curSec.subs.length) {
+        inner += `<div class="md-sublist">` +
+          curSec.subs.map(b => `<div class="md-sub"><span class="md-dot">▪</span><div>${b}</div></div>`).join("") +
+          `</div>`;
+      }
+      html += `<div class="md-sec"><span class="md-num">${curSec.num}.</span><div class="md-sec-body">${inner}</div></div>`;
+      curSec = null;
+    }
+
+    for (const raw of lines) {
+      const indent = (raw.match(/^(\s*)/)[1] || "").length;
+      const line = raw.trim();
+      if (!line) { sawBlank = true; continue; }
+
+      if (line.startsWith("&gt;")) {
+        flushSec(); flushBullets();
+        html += `<blockquote>${inline(line.replace(/^&gt;\s*/, ""))}</blockquote>`;
+        sawBlank = false;
+        continue;
+      }
+
+      const ol = indent < 2 ? line.match(/^(\d+)[.、)]\s*(.*)/) : null;
+      const ul = line.match(/^[-*•]\s+(.*)/);
+
+      if (ol) {
+        flushBullets(); flushSec();
+        curSec = { num: ol[1], head: inline(ol[2]), conts: [], subs: [] };
+      } else if (ul) {
+        if (curSec && (!sawBlank || indent >= 2)) {
+          curSec.subs.push(inline(ul[1]));
+        } else {
+          flushSec();
+          topBullets.push(inline(ul[1]));
+        }
+      } else if (curSec && indent >= 2 && !sawBlank) {
+        curSec.conts.push(inline(line));
+      } else {
+        flushSec(); flushBullets();
+        html += `<p>${inline(line.replace(/^#+\s*/, ""))}</p>`;
+      }
+      sawBlank = false;
+    }
+    flushSec(); flushBullets();
+    return html;
+  }
+
+  function t(key) {
+    if (uiOverrides && Object.prototype.hasOwnProperty.call(uiOverrides, key) && uiOverrides[key] !== "") {
+      return uiOverrides[key];
+    }
+    return (I18N[lang] || I18N["zh-CN"])[key];
+  }
+
+  function unitDirectProgs(u, deg = degree) {
+    if (!u) return [];
+    return deg === "phd" ? (u.doctoral_programmes || []) : (u.master_programmes || []);
+  }
+  function unitJointProgs(u, deg = degree) {
+    if (!u) return [];
+    return deg === "phd" ? (u.joint_doctoral_programmes || []) : (u.joint_master_programmes || []);
+  }
+  function unitProgs(u, deg = degree) {
+    return [...unitDirectProgs(u, deg), ...unitJointProgs(u, deg)];
+  }
+
+  function renderTimeline() {
+    const lbl = document.getElementById("lbl-timeline");
+    const box = document.getElementById("timeline-box");
+    const tlKey = degree === "phd" ? "lblTimelinePhd" : "lblTimelineMaster";
+    lbl.textContent = t(tlKey);
+    lbl.setAttribute("data-cms-key", "i18n." + tlKey);
+    lbl.setAttribute("data-cms-label", degree === "phd" ? "博士网申日程标题" : "硕士网申日程标题");
+    const tl = allTimelines[degree];
+    if (tl && tl.rounds && tl.rounds.length) {
+      box.innerHTML = tl.rounds.map(r =>
+        `<div class="round"><span>${esc(r.label)}</span><strong>${esc(r.date)}</strong></div>`
+      ).join("");
+    }
+  }
+
+  function renderContextPills() {
+    if (!programme) {
+      $ctxBar.style.display = "none";
+      $ctxBar.innerHTML = "";
+      return;
+    }
+    $ctxBar.style.display = "flex";
+    $ctxBar.innerHTML = `<span class="ctx-tag" style="background:#fef3c7;color:#78350f;cursor:pointer" id="clear-prog-pill" title="点击取消限定专业">📘 ${esc(programme)} ×</span>`;
+    const clr = document.getElementById("clear-prog-pill");
+    if (clr) clr.onclick = () => { programme = ""; renderFacultyDetail(); renderContextPills(); };
+  }
+
+  function renderFacultyOptions() {
+    const facHeadEl = document.getElementById("lbl-faculty");
+    const facKey = degree === "phd" ? "lblFacPhd" : "lblFacMaster";
+    facHeadEl.textContent = t(facKey);
+    facHeadEl.setAttribute("data-cms-key", "i18n." + facKey);
+    facHeadEl.setAttribute("data-cms-label", "重点学院专业区块标题");
+
+    const degreePool = allUnits.filter(u => unitProgs(u, degree).length > 0);
+    if (faculty && !degreePool.some(u => u.id === faculty)) {
+      faculty = "";
+      programme = "";
+    }
+
+    $segFac.innerHTML = degreePool.map(u => {
+      const i18nKey = u.id === "FIC" ? "facTabFIC" : (u.id === "FEG" ? "facTabFEG" : "");
+      const label = i18nKey ? (t(i18nKey) || u.name) : `${u.name} (${u.id})`;
+      const cmsAttr = i18nKey ? `data-cms-key="i18n.${i18nKey}" data-cms-label="${esc(u.id)} 学院切换按钮文字"` : "";
+      return `<button type="button" data-fid="${esc(u.id)}" ${cmsAttr} class="${u.id === faculty ? "active" : ""}">${esc(label)}</button>`;
+    }).join("");
+
+    $segFac.querySelectorAll("button").forEach(btn => {
+      btn.onclick = () => {
+        const fid = btn.dataset.fid;
+        faculty = (faculty === fid) ? "" : fid;
+        programme = "";
+        renderFacultyOptions();
+      };
+    });
+
+    renderFacultyDetail();
+    renderContextPills();
+  }
+
+  function renderProgRow(p, idx, fallbackUrl) {
+    const isAct = programme === p.name;
+    const isJoint = p.kind === "joint";
+    const pUrl = p.url || fallbackUrl;
+    return `
+      <div class="prog-item ${isJoint ? "joint" : ""} ${isAct ? "active" : ""}" data-idx="${idx}">
+        <div class="prog-top">
+          <div class="prog-name">
+            <span>${isAct ? "✓ " : ""}${esc(p.name)}</span>
+            ${p.code ? `<span class="prog-code">${esc(p.code)}</span>` : ""}
+          </div>
+          <a class="prog-url" href="${esc(pUrl)}" target="_blank" rel="noopener">${esc(t("officialJump"))}</a>
+        </div>
+        ${p.badge ? `<span class="prog-badge">${esc(p.badge)}</span>` : ""}
+        ${p.note ? `<div class="prog-note">${esc(p.note)}</div>` : ""}
+      </div>`;
+  }
+
+  function renderFacultyDetail() {
+    const u = allUnits.find(x => x.id === faculty);
+    if (!u) { $facDetail.className = "fac-detail"; $facDetail.innerHTML = ""; return; }
+    const directProgs = unitDirectProgs(u, degree);
+    const jointProgs = unitJointProgs(u, degree);
+    const progs = [...directProgs, ...jointProgs];
+    if (programme && !progs.some(p => p.name === programme)) programme = "";
+    const c = u.contact || {};
+    const fallbackUrl = c.programmes_url || c.website || "https://grs.um.edu.mo/";
+
+    let sectionsHtml = "";
+    if (directProgs.length) {
+      sectionsHtml += `
+        <div class="prog-sec-title"><span>${esc(t("progPickLabel"))}</span></div>
+        <div class="prog-cards">${directProgs.map((p, i) => renderProgRow(p, i, fallbackUrl)).join("")}</div>`;
+    }
+    if (jointProgs.length) {
+      const offset = directProgs.length;
+      sectionsHtml += `
+        <div class="prog-sec-title" style="margin-top:${directProgs.length ? 10 : 6}px"><span>${esc(t("progJointLabel"))}</span></div>
+        <div class="prog-cards">${jointProgs.map((p, i) => renderProgRow(p, offset + i, fallbackUrl)).join("")}</div>`;
+    }
+
+    $facDetail.className = "fac-detail show";
+    $facDetail.innerHTML = `
+      <div><strong>${esc(u.name)} (${esc(u.id)})</strong></div>
+      <div style="color:#57534e;margin-top:2px;font-size:12px">${esc(u.campus_note || "")}</div>
+      ${sectionsHtml}
+      <div class="contact-line">
+        📧 <a href="mailto:${esc(c.email || "")}">${esc(c.email || "")}</a><br/>
+        📞 ${esc(c.phone || "")} · <a href="${esc(c.website || "#")}" target="_blank" rel="noopener">官网主页 ↗</a>
+        ${c.address ? `<div style="color:#64748b;margin-top:2px">📍 ${esc(c.address)}</div>` : ""}
+      </div>
+    `;
+    $facDetail.querySelectorAll(".prog-url").forEach(a => {
+      a.onclick = e => e.stopPropagation();
+    });
+    $facDetail.querySelectorAll(".prog-item").forEach(row => {
+      row.onclick = () => {
+        const picked = progs[Number(row.dataset.idx)];
+        if (!picked) return;
+        programme = (programme === picked.name) ? "" : picked.name;
+        renderFacultyDetail();
+        renderContextPills();
+      };
+    });
+  }
+
+  function applyLangUI() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    document.getElementById("ui-uni-zh").textContent = t("uniZh");
+    document.getElementById("ui-subtitle").textContent = t("subtitle");
+    const npBadge = document.getElementById("ui-community-badge");
+    if (npBadge) {
+      npBadge.textContent = t("nonprofitBadge");
+      npBadge.style.display = siteMode === "official" ? "none" : "inline-flex";
+    }
+    document.getElementById("drawer-toggle").textContent = t("drawer");
+    document.getElementById("lbl-nav-title").textContent = t("drawer");
+    document.getElementById("open-board-top").textContent = t("boardBtn");
+    document.getElementById("lbl-board-card").textContent = t("boardCard");
+    document.getElementById("lbl-board-desc").textContent = t("boardDesc");
+    document.getElementById("lbl-group-card").textContent = t("groupCard");
+    document.getElementById("lbl-group-desc").textContent = t("groupDesc");
+    document.getElementById("lbl-degree").textContent = t("lblDegree");
+    document.getElementById("btn-deg-master").textContent = t("degMaster");
+    document.getElementById("btn-deg-phd").textContent = t("degPhd");
+    document.getElementById("lbl-grs").textContent = t("lblGrs");
+    document.getElementById("open-contacts-btn").textContent = t("dirBtn");
+    document.getElementById("dir-title").textContent = t("dirTitle");
+    const syncResponsiveLabels = () => {
+      const isMob = window.innerWidth <= 820 || document.body.classList.contains("cms-sim-mobile");
+      $input.placeholder = (isMob && !uiOverrides.inputPh && t("inputPhMobile")) ? t("inputPhMobile") : t("inputPh");
+      if (npBadge) npBadge.textContent = (isMob && !uiOverrides.nonprofitBadge && t("nonprofitBadgeMobile")) ? t("nonprofitBadgeMobile") : t("nonprofitBadge");
+      document.getElementById("drawer-toggle").textContent = (isMob && !uiOverrides.drawer && t("drawerMobile")) ? t("drawerMobile") : t("drawer");
+      document.getElementById("open-board-top").textContent = (isMob && !uiOverrides.boardBtn && t("boardBtnMobile")) ? t("boardBtnMobile") : t("boardBtn");
+      document.getElementById("reset-chat-top").textContent = (isMob && !uiOverrides.newChatBtn && t("newChatMobile")) ? t("newChatMobile") : t("newChatBtn");
+      renderContextPills();
+    };
+    syncResponsiveLabels();
+    window.onresize = syncResponsiveLabels;
+    $send.textContent = t("send");
+    document.getElementById("ui-disclaimer").textContent = siteMode === "official" ? t("disclaimerOfficial") : t("disclaimerCommunity");
+    document.getElementById("mb-title").textContent = t("mbTitle");
+    document.getElementById("tab-wall").textContent = t("tabWall");
+    document.getElementById("tab-ask").textContent = t("tabAsk");
+    document.getElementById("tab-mine").textContent = t("tabMine");
+    document.getElementById("lbl-mb-q").textContent = t("lblMbQ");
+    document.getElementById("mb-submit").textContent = t("mbSubmit");
+    document.getElementById("mb-code-input").placeholder = t("mbCodePh");
+    document.getElementById("mb-code-btn").textContent = t("mbLookupBtn");
+    renderTimeline();
+    renderFacultyOptions();
+  }
+
+  function updateLLMStatus(enabled) {
+    const el = document.getElementById("llm-status");
+    el.className = "badge-dot " + (enabled ? "on" : "off");
+    el.textContent = enabled ? t("llmOn") : t("llmOff");
+  }
+
+  // ---------- Message Board & Contacts Directory Logic ----------
+  let wallStatusFilter = "all";
+  function getSavedCodes() {
+    try { return JSON.parse(localStorage.getItem("umqa_mb_codes") || "[]"); } catch { return []; }
+  }
+  function saveCode(code) {
+    const arr = [code, ...getSavedCodes().filter(c => c !== code)].slice(0, 20);
+    localStorage.setItem("umqa_mb_codes", JSON.stringify(arr));
+  }
+
+  function switchBoardTab(tab) {
+    document.querySelectorAll(".m-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.getElementById("pane-wall").style.display = tab === "wall" ? "block" : "none";
+    document.getElementById("pane-ask").style.display = tab === "ask" ? "block" : "none";
+    document.getElementById("pane-mine").style.display = tab === "mine" ? "block" : "none";
+    if (tab === "wall") loadPublicWall();
+    if (tab === "mine") loadMyQuestions();
+  }
+
+  function openBoard(tab = "wall", prefillQuestion = "") {
+    setDrawer(false);
+    $boardModal.classList.add("open");
+    const $qIn = document.getElementById("mb-q-input");
+    if (prefillQuestion) $qIn.value = prefillQuestion;
+    document.getElementById("mb-ticket").className = "ticket-ok";
+    switchBoardTab(tab);
+    if (tab === "ask" && prefillQuestion) {
+      setTimeout(() => $qIn.focus(), 60);
+    }
+  }
+
+  async function loadPublicWall() {
+    const box = document.getElementById("wall-items");
+    box.innerHTML = `<div style="color:#94a3b8;font-size:13.5px">Loading...</div>`;
+    try {
+      const url = `${API}/api/board?faculty=${encodeURIComponent(faculty)}&status=${encodeURIComponent(wallStatusFilter)}`;
+      const d = await fetch(url).then(r => r.json());
+      const counts = d.counts || { all: 0, answered: 0, pending: 0 };
+      document.getElementById("wflt-all").textContent = `全部高频问题 (${counts.all})`;
+      document.getElementById("wflt-ans").textContent = `✅ 已解答 (${counts.answered})`;
+      document.getElementById("wflt-pend").textContent = `⏳ 待解答热问 (${counts.pending})`;
+      if (!d.items || !d.items.length) {
+        box.innerHTML = `<div style="color:#64748b;font-size:13.5px;padding:12px 0">当前筛选条件下暂无记录，欢迎点击上方“我要留言提问”留言！</div>`;
+        return;
+      }
+      box.innerHTML = d.items.map(it => {
+        const isAns = it.status === "answered" && it.answer;
+        const respTitle = it.responder_title || "🎓 校园大使解答";
+        const isOfficialResp = /staff|学院/i.test(respTitle);
+        return `
+        <div class="qa-card">
+          <div class="qa-card-top">
+            <span class="pill ${isAns ? "gold" : ""}">${isAns ? "✅ " + esc(it.batch_label || "精选解答") : "⏳ 待补充解答"}</span>
+            <span class="pill">${esc(it.degree === "phd" ? "博士 PhD" : "硕士 Master")}${it.faculty ? " · " + esc(it.faculty) : ""}</span>
+            <span>🙋 ${esc(it.author)}</span>
+            <span>· ${esc(isAns ? (it.answered_time || "") : (it.created_time || ""))}</span>
+          </div>
+          <div class="qa-card-q">Q：${esc(it.question)}</div>
+          ${isAns
+            ? `<div class="qa-card-a ${isOfficialResp ? "official-reply" : ""}" style="white-space:normal"><strong>${esc(respTitle)}：</strong>${md(it.answer)}</div>`
+            : `<div style="font-size:12.5px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px 11px">📌 该问题为近期高频咨询，正在整理回复；你也可以直接在聊天框输入相关问题查询官方规定，或进官方招生群交流。</div>`}
+        </div>`;
+      }).join("");
+    } catch {
+      box.innerHTML = `<div style="color:#ef4444">加载失败，请稍后重试</div>`;
+    }
+  }
+
+  document.querySelectorAll(".wall-flt").forEach(btn => {
+    btn.onclick = () => {
+      wallStatusFilter = btn.dataset.wst;
+      document.querySelectorAll(".wall-flt").forEach(b => b.classList.toggle("active", b === btn));
+      loadPublicWall();
+    };
+  });
+
+  async function loadMyQuestions(extraCode = "") {
+    const codes = [...new Set([extraCode.trim().toUpperCase(), ...getSavedCodes()].filter(Boolean))];
+    const box = document.getElementById("mine-list");
+    if (!codes.length) {
+      box.innerHTML = `<div style="color:#64748b;font-size:13.5px">本机暂无提问记录；如在其他设备提过问，请在上方输入查询码（如 <code>UM-SEED01</code>）。</div>`;
+      return;
+    }
+    const d = await fetch(`${API}/api/board/lookup?codes=${encodeURIComponent(codes.join(","))}`).then(r => r.json());
+    if (extraCode && d.items && d.items.some(x => x.lookup_code === extraCode.trim().toUpperCase())) {
+      saveCode(extraCode.trim().toUpperCase());
+    }
+    if (!d.items || !d.items.length) {
+      box.innerHTML = `<div style="color:#b91c1c;font-size:13.5px">未查到该查询码对应的留言，请核对拼写。</div>`;
+      return;
+    }
+    box.innerHTML = d.items.map(it => `
+      <div class="qa-card">
+        <div class="qa-card-top">
+          <span class="pill">查询码：${esc(it.lookup_code)}</span>
+          <span class="pill ${it.status === "answered" ? "gold" : ""}">${it.status === "answered" ? "✅ 已回复" : "⏳ 待人工回复"}</span>
+          <span>${it.allow_public ? "🌐 允许解答后公开" : "🔒 私密提问（仅凭查询码可见）"}</span>
+          <span>· ${esc(it.created_time)}</span>
+        </div>
+        <div class="qa-card-q">Q：${esc(it.question)}</div>
+        ${it.answer
+          ? `<div class="qa-card-a ${/staff|学院/i.test(it.responder_title || "") ? "official-reply" : ""}" style="white-space:normal"><strong>${esc(it.responder_title || "🎓 校园大使解答")}（${esc(it.answered_time)}）：</strong>${md(it.answer)}</div>`
+          : `<div style="font-size:13px;color:#64748b">工作人员定期集中处理留言，请保存好你的查询码 <code>${esc(it.lookup_code)}</code> 稍后回看。</div>`}
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("open-board-top").onclick = () => openBoard("wall");
+  document.getElementById("open-board-side").onclick = () => openBoard("wall");
+  document.getElementById("mb-close").onclick = () => $boardModal.classList.remove("open");
+  $boardModal.onclick = e => { if (e.target === $boardModal) $boardModal.classList.remove("open"); };
+
+  // ---------- All Faculties & Institutes Contacts Database Modal ----------
+  const $contactsModal = document.getElementById("contacts-modal");
+  const $dirSearch = document.getElementById("dir-search");
+  const $dirCat = document.getElementById("dir-cat");
+  let cachedContacts = [];
+
+  function renderContactsGrid() {
+    const q = $dirSearch.value.trim().toLowerCase();
+    const cat = $dirCat.value;
+    const rows = cachedContacts.filter(r => {
+      if (cat && r.category !== cat) return false;
+      if (!q) return true;
+      return [r.unit_id, r.name_zh, r.name_en, r.email, r.phone, r.address, r.legacy_note].join(" ").toLowerCase().includes(q);
+    });
+    const grid = document.getElementById("dir-grid");
+    if (!rows.length) {
+      grid.innerHTML = `<div style="color:#64748b;font-size:13.5px;padding:12px 0">未找到匹配单位，请尝试其他关键词。</div>`;
+      return;
+    }
+    grid.innerHTML = rows.map(r => `
+      <div class="dir-card">
+        <div class="dir-card-top">
+          <div>
+            <h4>${esc(r.name_zh)} <span class="prog-code">${esc(r.unit_id)}</span></h4>
+            <div class="dir-en">${esc(r.name_en)}</div>
+          </div>
+          <span class="pill">${esc(r.category)}</span>
+        </div>
+        ${r.email ? `<div>📧 <a href="mailto:${esc(r.email)}" style="color:var(--um-navy-2);font-weight:600">${esc(r.email)}</a></div>` : ""}
+        ${r.phone ? `<div>📞 ${esc(r.phone)}</div>` : ""}
+        ${r.address ? `<div style="color:#475569">📍 ${esc(r.address)}</div>` : ""}
+        ${r.legacy_note ? `<div style="color:#64748b;font-size:11.5px">${esc(r.legacy_note)}</div>` : ""}
+        <div class="dir-links">
+          ${r.website ? `<a class="prog-url" href="${esc(r.website)}" target="_blank" rel="noopener">官方网站 ↗</a>` : ""}
+          ${r.unit_id === "GRS" && r.programmes_url ? `<a class="prog-url" href="${esc(r.programmes_url)}" target="_blank" rel="noopener">网申系统 ↗</a>` : ""}
+          ${(r.unit_id === "FIC" || r.unit_id === "FEG") && r.programmes_url && r.programmes_url !== r.website ? `<a class="prog-url" href="${esc(r.programmes_url)}" target="_blank" rel="noopener">课程目录 ↗</a>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function openContactsModal() {
+    setDrawer(false);
+    $contactsModal.classList.add("open");
+    if (!cachedContacts.length) {
+      document.getElementById("dir-grid").innerHTML = `<div style="color:#94a3b8;font-size:13.5px">正在读取院系通讯录数据库…</div>`;
+      try {
+        const d = await fetch(`${API}/api/contacts`).then(r => r.json());
+        cachedContacts = d.items || [];
+      } catch {
+        cachedContacts = [];
+      }
+    }
+    renderContactsGrid();
+  }
+  document.getElementById("open-contacts-btn").onclick = openContactsModal;
+  document.getElementById("dir-close").onclick = () => $contactsModal.classList.remove("open");
+  $contactsModal.onclick = e => { if (e.target === $contactsModal) $contactsModal.classList.remove("open"); };
+  $dirSearch.oninput = renderContactsGrid;
+  $dirCat.onchange = renderContactsGrid;
+
+  const $groupModal = document.getElementById("group-modal");
+  function openGroupModal() {
+    setDrawer(false);
+    document.getElementById("grp-title").textContent = "💬 " + (groupInfo.name || t("groupCard"));
+    document.getElementById("grp-desc").textContent = groupInfo.desc || t("groupDesc");
+    const items = (groupInfo && groupInfo.items && groupInfo.items.length) ? groupInfo.items : [
+      {
+        id: "FIC",
+        units: ["FIC", "IAIBS", "ICI", "IME", "ISCT"],
+        title: "信息学院（FIC）硕士官方招生群",
+        badge: "学院官方招生群 · 实时群码",
+        scope: "含人工智能、计算机、金融科技、物联网、机器人、电商，以及实质由 FIC 招生的数据科学、微电子学硕士",
+        qr: "/static/images/group_qr_fic.png"
+      },
+      {
+        id: "FEG",
+        units: ["FEG"],
+        title: "工学院（FEG）硕士官方招生群",
+        badge: "学院官方招生群 · 实时群码",
+        scope: "含电机及电脑工程、机电、土木、建造管理、海岸带安全、智慧海洋、智能电网、智能医学工程硕士",
+        qr: "/static/images/group_qr_feg.png"
+      }
+    ];
+    const grid = document.getElementById("grp-grid");
+    grid.innerHTML = items.map(it => {
+      const matched = faculty && (it.units || []).includes(faculty);
+      return `
+        <div style="border:${matched ? "2px solid var(--um-navy)" : "1px solid var(--border)"};border-radius:12px;padding:14px;background:${matched ? "#f4f8ff" : "#fff"};text-align:center;display:flex;flex-direction:column;gap:8px">
+          <div>
+            ${matched ? `<span class="pill gold" style="margin-bottom:4px;display:inline-block">🌟 当前所选单位匹配</span><br/>` : ""}
+            <strong style="font-size:14px;color:var(--um-navy)">${esc(it.title)}</strong>
+            <div style="margin-top:3px"><span class="pill">${esc(it.badge || "")}</span></div>
+          </div>
+          <div class="qr-zoom-box" data-qr="${esc(it.qr)}" style="cursor:zoom-in;margin:2px auto;max-width:215px;padding:8px;border:1px solid #e2e8f0;border-radius:10px;background:#fff" title="点击放大二维码">
+            <img src="${esc(it.qr)}" alt="${esc(it.title)}" style="width:100%;display:block;border-radius:6px" />
+          </div>
+          <div style="font-size:12px;color:#475569;line-height:1.45;text-align:left">${esc(it.scope || "")}</div>
+          <div style="font-size:11.5px;color:#64748b">🔍 微信扫码打开腾讯文档获取群码（点击图片可放大）</div>
+        </div>
+      `;
+    }).join("");
+    grid.querySelectorAll(".qr-zoom-box").forEach(box => {
+      box.onclick = () => { $lightboxImg.src = box.dataset.qr; $lightbox.classList.add("open"); };
+    });
+    const noteEl = document.getElementById("grp-note");
+    noteEl.textContent = groupInfo.note || "说明：本站目前重点收录信息学院（FIC）与工学院（FEG）官方硕士招生咨询群；报读其他学院或博士课程的同学，欢迎通过“留言板”或“院系官网与联系方式库”咨询。";
+    const linkBtn = document.getElementById("grp-link-btn");
+    if (groupInfo.url) {
+      linkBtn.href = groupInfo.url;
+      linkBtn.style.display = "inline-block";
+    } else {
+      linkBtn.style.display = "none";
+    }
+    $groupModal.classList.add("open");
+  }
+  document.getElementById("open-group-side").onclick = openGroupModal;
+  document.getElementById("grp-close").onclick = () => $groupModal.classList.remove("open");
+  $groupModal.onclick = e => { if (e.target === $groupModal) $groupModal.classList.remove("open"); };
+
+  document.querySelectorAll(".m-tab").forEach(b => b.onclick = () => switchBoardTab(b.dataset.tab));
+  document.getElementById("mb-anon").onchange = e => {
+    document.getElementById("nick-wrap").style.display = e.target.checked ? "none" : "block";
+  };
+  document.getElementById("mb-code-btn").onclick = () => loadMyQuestions(document.getElementById("mb-code-input").value);
+
+  document.getElementById("mb-submit").onclick = async () => {
+    const q = document.getElementById("mb-q-input").value.trim();
+    if (q.length < 2) { alert("请先输入你的具体问题"); return; }
+    const is_anonymous = document.getElementById("mb-anon").checked;
+    const nickname = document.getElementById("mb-nick").value.trim();
+    const allow_public = document.getElementById("mb-pub").checked;
+    const btn = document.getElementById("mb-submit");
+    btn.disabled = true;
+    try {
+      const r = await fetch(`${API}/api/board`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q, nickname, is_anonymous, allow_public, degree, faculty }),
+      });
+      if (!r.ok) {
+        const errObj = await r.json().catch(() => ({}));
+        throw new Error(errObj.detail || "提交失败，请稍后重试");
+      }
+      const res = await r.json();
+      saveCode(res.lookup_code);
+      document.getElementById("mb-q-input").value = "";
+      const tk = document.getElementById("mb-ticket");
+      tk.className = "ticket-ok show";
+      tk.innerHTML = `✅ <strong>留言提交成功！</strong><br/>你的专属回看查询码为：<code style="font-size:15px;font-weight:700">${esc(res.lookup_code)}</code>（已自动保存在本机“我的提问”，建议截图留存以便跨设备查询）。`;
+    } catch (e) {
+      alert(e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  // ---------- Chat UI ----------
+  function scroll() { $msgs.scrollTop = $msgs.scrollHeight; }
+  function addUser(text) {
+    const row = document.createElement("div");
+    row.className = "row user";
+    row.innerHTML = `<div class="bubble"></div>`;
+    row.firstChild.textContent = text;
+    $inner.appendChild(row); scroll();
+  }
+  function addBot(html, autoScroll = true) {
+    const row = document.createElement("div");
+    row.className = "row bot";
+    row.innerHTML = `<div class="avatar"><img src="/static/images/um_emblem.png" alt="UM" /></div><div class="bubble">${html}</div>`;
+    $inner.appendChild(row);
+    if (autoScroll) scroll();
+    return row.querySelector(".bubble");
+  }
+  function addChips(list, autoScroll = true, isWelcomeChips = false) {
+    if (!list || !list.length) return;
+    const box = document.createElement("div");
+    box.className = "chips";
+    if (isWelcomeChips) {
+      box.setAttribute("data-cms-key", "hot_questions");
+      box.setAttribute("data-cms-type", "hot_questions");
+      box.setAttribute("data-cms-label", "首页预设热门提问气泡列表");
+    }
+    for (const q of list) {
+      const b = document.createElement("button");
+      b.className = "chip"; b.type = "button"; b.textContent = q;
+      b.onclick = () => ask(q, true);
+      box.appendChild(b);
+    }
+    $inner.appendChild(box);
+    if (autoScroll) scroll();
+  }
+  function addQuickActions(autoScroll = true) {
+    const bar = document.createElement("div");
+    bar.className = "quick-bar";
+    const items = [
+      { key: "qaNav", label: t("qaNav"), desc: "快捷按钮1：专业导航", cls: "", fn: () => {
+        if (!faculty) { faculty = "FIC"; renderFacultyOptions(); }
+        if (window.innerWidth <= 820 || document.body.classList.contains("cms-sim-mobile")) setDrawer(true);
+        else document.getElementById("fac-nav-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }},
+      { key: "qaGroup", label: t("qaGroup"), desc: "快捷按钮2：官方招生群", cls: "gold", fn: () => openGroupModal() },
+      { key: "qaDir", label: t("qaDir"), desc: "快捷按钮3：院系通讯录", cls: "", fn: () => openContactsModal() },
+      { key: "qaBoard", label: t("qaBoard"), desc: "快捷按钮4：答疑留言板", cls: "gold", fn: () => openBoard("wall") },
+    ];
+    for (const it of items) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "q-act " + it.cls;
+      b.textContent = it.label;
+      b.setAttribute("data-cms-key", "i18n." + it.key);
+      b.setAttribute("data-cms-label", it.desc);
+      b.onclick = it.fn;
+      bar.appendChild(b);
+    }
+    $inner.appendChild(bar);
+    if (autoScroll) scroll();
+  }
+
+  function copyPlainText(str) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(str);
+    }
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        resolve();
+      } catch (err) { reject(err); }
+    });
+  }
+
+  function addFeedback(bubble, qaId, rawText = "") {
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.innerHTML = `<span class="fb-lbl">${esc(t("helpful"))}</span>` +
+      `<button class="fb-btn" data-r="1" type="button">👍</button>` +
+      `<button class="fb-btn" data-r="-1" type="button">👎</button>` +
+      (rawText ? `<button class="cp-btn" type="button" style="margin-left:auto">${esc(t("copyBtn"))}</button>` : "");
+    meta.querySelectorAll(".fb-btn").forEach(btn => btn.onclick = () => {
+      meta.querySelectorAll(".fb-btn").forEach(b => b.disabled = true);
+      btn.classList.add("on");
+      const rating = Number(btn.dataset.r);
+      const comment = rating < 0 ? (prompt(t("downPrompt")) || "") : "";
+      fetch(`${API}/api/feedback`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ qa_id: qaId, rating, comment })
+      }).catch(() => {});
+      meta.querySelector(".fb-lbl").textContent = t("thanksFb");
+    });
+    const cp = meta.querySelector(".cp-btn");
+    if (cp) {
+      cp.onclick = () => {
+        copyPlainText(rawText).then(() => {
+          cp.textContent = t("copiedBtn");
+          setTimeout(() => { cp.textContent = t("copyBtn"); }, 1800);
+        }).catch(() => {});
+      };
+    }
+    bubble.appendChild(meta);
+  }
+
+  function decorateFinishedBubble(bubble, question, fullAnswer, data) {
+    let html = md(fullAnswer);
+    const depts = (data.contact_card && data.contact_card.departments) || [];
+    const unitCard = data.contact_card && data.contact_card.unit;
+
+    if (data.mode === "fallback" && depts.length) {
+      html += `<div class="dept-fallback-box"><div class="dept-fallback-title">${esc(t("fbDeptTitle") || "🏛️ 澳大对应部门官方联系方式")}</div>` +
+        depts.map(d => `
+          <div class="dept-item">
+            <div class="dept-item-head">
+              <strong>${esc(d.name)}</strong>
+              ${d.website ? `<a class="prog-url" href="${esc(d.website)}" target="_blank" rel="noopener">${esc(t("officialJump"))}</a>` : ""}
+            </div>
+            ${d.role ? `<div class="dept-role">${esc(d.role)}</div>` : ""}
+            <div>📧 <a href="mailto:${esc(d.email || "")}">${esc(d.email || "")}</a>${d.phone ? ` · 📞 ${esc(d.phone)}` : ""}</div>
+          </div>
+        `).join("") + `</div>`;
+    } else if (unitCard && unitCard.email) {
+      html += `<div class="contact-strip">🏛️ <strong>${esc(unitCard.name)} (${esc(unitCard.id)})</strong> ${esc(t("facContact"))} ` +
+        `<a href="mailto:${esc(unitCard.email)}">${esc(unitCard.email)}</a> · ${esc(unitCard.phone || "")}` +
+        (unitCard.website ? ` · <a href="${esc(unitCard.website)}" target="_blank" rel="noopener">官方网站 ↗</a>` : "") +
+        `</div>`;
+    }
+
+    const src = (data.sources || []).filter(s => s.url);
+    if (src.length) {
+      html += `<div class="sources"><span>${esc(t("sources"))}</span>` + src.map((s, i) => {
+        const isGuide = s.tier === "guide";
+        const badge = `<span class="tier-tag ${isGuide ? "guide" : "official"}">${esc(isGuide ? (t("tierGuide") || "网申指引") : (t("tierOfficial") || "官网政策"))}</span>`;
+        return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${badge}[${i + 1}] ${esc(s.title)}</a>`;
+      }).join("") + `</div>`;
+    }
+    bubble.innerHTML = html;
+
+    if (data.mode === "fallback") {
+      const actWrap = document.createElement("div");
+      actWrap.className = "fallback-actions";
+      const mbBtn = document.createElement("button");
+      mbBtn.type = "button";
+      mbBtn.className = "fallback-board-btn";
+      mbBtn.textContent = t("fbBoardCta");
+      mbBtn.onclick = () => openBoard("ask", question);
+      const dirBtn = document.createElement("button");
+      dirBtn.type = "button";
+      dirBtn.className = "fallback-dir-btn";
+      dirBtn.textContent = t("fbDirCta") || "📒 全校 17 院系通讯录";
+      dirBtn.onclick = openContactsModal;
+      actWrap.appendChild(mbBtn);
+      actWrap.appendChild(dirBtn);
+      bubble.insertBefore(actWrap, bubble.querySelector(".meta") || null);
+    } else if (fullAnswer && /留言板|Message Board|Mural de Mensagens/i.test(fullAnswer)) {
+      const mbBtn = document.createElement("button");
+      mbBtn.type = "button";
+      mbBtn.className = "fallback-board-btn";
+      mbBtn.style.marginTop = "10px";
+      mbBtn.textContent = t("fbBoardCta");
+      mbBtn.onclick = () => openBoard("ask", question);
+      bubble.insertBefore(mbBtn, bubble.querySelector(".sources") || bubble.querySelector(".meta") || null);
+    }
+
+    if (fullAnswer && (fullAnswer.includes("招生咨询群") || /offer|招生群|微信群/i.test(question))) {
+      const grpBtn = document.createElement("button");
+      grpBtn.type = "button";
+      grpBtn.className = "fallback-board-btn";
+      grpBtn.style.marginTop = "10px";
+      grpBtn.style.background = "#eaf2fc";
+      grpBtn.style.borderColor = "#b8cfe8";
+      grpBtn.textContent = t("groupCtaBtn");
+      grpBtn.onclick = openGroupModal;
+      bubble.insertBefore(grpBtn, bubble.querySelector(".sources") || bubble.querySelector(".meta") || null);
+    }
+
+    if (data.image) {
+      const box = document.createElement("div");
+      box.className = "step-img-box";
+      box.style.display = "none";
+      const img = document.createElement("img");
+      img.src = data.image;
+      img.alt = "Step guide";
+      img.onload = () => { box.style.display = "block"; scroll(); };
+      img.onerror = () => box.remove();
+      box.onclick = () => { $lightboxImg.src = data.image; $lightbox.classList.add("open"); };
+      const cap = document.createElement("div");
+      cap.className = "step-img-cap";
+      cap.textContent = t("zoomHint");
+      box.appendChild(img); box.appendChild(cap);
+      bubble.insertBefore(box, bubble.querySelector(".sources") || bubble.querySelector(".meta") || null);
+    }
+
+    if (data.mode !== "smalltalk") addFeedback(bubble, data.qa_id, fullAnswer);
+    addChips(data.suggestions);
+    scroll();
+  }
+
+  async function ask(question, quickPick = false) {
+    question = question.trim();
+    if (!question || busy) return;
+    busy = true; $send.disabled = true;
+    setDrawer(false);
+    addUser(question);
+    $input.value = ""; autoGrow();
+    const bubble = addBot(`<span class="typing"><span></span><span></span><span></span></span>`);
+    const payload = {
+      question, session_id: sid, channel: CHANNEL,
+      lang, degree, faculty, programme, quick_pick: Boolean(quickPick), history: history.slice(-6)
+    };
+    try {
+      const r = await fetch(`${API}/api/ask/stream`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (r.status === 429) throw new Error("提问太频繁了，请稍后再试。");
+      if (!r.ok || !r.body) throw new Error("服务暂时不可用，请稍后重试。");
+
+      const reader = r.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let sseBuf = "";
+      let accText = "";
+      let doneMeta = null;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        sseBuf += decoder.decode(value, { stream: true });
+        let sepIdx;
+        while ((sepIdx = sseBuf.indexOf("\n\n")) !== -1) {
+          const frame = sseBuf.slice(0, sepIdx);
+          sseBuf = sseBuf.slice(sepIdx + 2);
+          let evType = "message";
+          let dataLine = "";
+          for (const ln of frame.split("\n")) {
+            if (ln.startsWith("event:")) evType = ln.slice(6).trim();
+            else if (ln.startsWith("data:")) dataLine += ln.slice(5).trim();
+          }
+          if (!dataLine) continue;
+          const pkt = JSON.parse(dataLine);
+          if (evType === "delta" && pkt.delta) {
+            accText += pkt.delta;
+            bubble.innerHTML = md(accText);
+            scroll();
+          } else if (evType === "done") {
+            doneMeta = pkt;
+          } else if (evType === "error") {
+            throw new Error(pkt.detail || "Stream error");
+          }
+        }
+      }
+
+      if (doneMeta) {
+        updateLLMStatus(Boolean(doneMeta.llm_enabled));
+        decorateFinishedBubble(bubble, question, accText, doneMeta);
+        history.push({ role: "user", content: question }, { role: "assistant", content: accText });
+      }
+    } catch (e) {
+      bubble.innerHTML = esc(e.message || "Network error.");
+    } finally {
+      busy = false; $send.disabled = false; $input.focus();
+    }
+  }
+
+  function syncVisualEditModeUI() {
+    if (!editorStaff || !visualEditActive) {
+      document.body.classList.remove("cms-editing", "cms-sim-mobile");
+      if (params.get("edit") === "1" && !editorStaff) {
+        // 未登录直接手输 /?edit=1 时自动跳往 /staff 登录页，绝不暴露编辑态
+        location.replace("/staff");
+      }
+      return;
+    }
+    document.body.classList.add("cms-editing");
+  }
+
+  async function refreshFacultiesData() {
+    try {
+      const d = await fetch(`${API}/api/faculties`).then(r => r.json());
+      allUnits = d.units || [];
+      allTimelines = d.timelines || {};
+      renderTimeline();
+      renderFacultyOptions();
+    } catch {}
+  }
+
+  async function loadWelcome(clearChat = false) {
+    if (clearChat) $inner.innerHTML = "";
+    try {
+      const editFlag = visualEditActive ? "&edit=1" : "";
+      const d = await fetch(`${API}/api/hot?lang=${encodeURIComponent(lang)}${editFlag}`, { credentials: "same-origin" }).then(r => r.json());
+      siteMode = d.site_mode || "community";
+      uiOverrides = d.ui_overrides || {};
+      rawUiConfigs = d.raw_ui_configs || {};
+      editorStaff = d.editor_staff || null;
+      currentWelcomeRaw = d.welcome || "";
+      currentHotQuestions = d.questions || [];
+      if (d.group) groupInfo = d.group;
+      syncVisualEditModeUI();
+      applyLangUI();
+      updateLLMStatus(Boolean(d.llm_enabled));
+      const wBubble = addBot(md(d.welcome), false);
+      wBubble.setAttribute("data-cms-key", "welcome");
+      wBubble.setAttribute("data-cms-type", "welcome");
+      wBubble.setAttribute("data-cms-label", "首屏欢迎语");
+      addQuickActions(false);
+      addChips(d.questions, false, true);
+      $msgs.scrollTop = 0;
+      requestAnimationFrame(() => { $msgs.scrollTop = 0; });
+    } catch {
+      applyLangUI();
+      addBot("Welcome to UM Graduate Admissions Assistant.", false);
+      $msgs.scrollTop = 0;
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => btn.onclick = () => {
+    if (btn.dataset.lang === lang) return;
+    lang = btn.dataset.lang;
+    localStorage.setItem("umqa_lang", lang);
+    loadWelcome(true);
+  });
+  document.querySelectorAll(".seg-degree button").forEach(btn => btn.onclick = () => {
+    if (degree === btn.dataset.deg) return;
+    degree = btn.dataset.deg;
+    programme = "";
+    document.querySelectorAll(".seg-degree button").forEach(b => b.classList.toggle("active", b === btn));
+    renderTimeline();
+    renderFacultyOptions();
+  });
+
+  function autoGrow() { $input.style.height = "auto"; $input.style.height = Math.min($input.scrollHeight, 110) + "px"; }
+  $input.addEventListener("input", autoGrow);
+  $input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask($input.value); }
+  });
+  $form.addEventListener("submit", e => { e.preventDefault(); ask($input.value); });
+
+  fetch(`${API}/api/faculties`).then(r => r.json()).then(d => {
+    allUnits = d.units || [];
+    allTimelines = d.timelines || {};
+    renderTimeline();
+    renderFacultyOptions();
+  }).catch(() => {});
+  loadWelcome(false);
+
+  // ==================== 零代码“指哪改哪”内联可视化编辑器 ====================
+  const $cmsModal = document.getElementById("cms-modal");
+  const $cmsBody = document.getElementById("cms-modal-body");
+  const $cmsTitle = document.getElementById("cms-modal-title");
+  const $cmsRevModal = document.getElementById("cms-rev-modal");
+
+  async function cmsApi(path, method = "GET", body = null) {
+    const opts = { method, credentials: "same-origin", headers: {} };
+    const legacyTok = localStorage.getItem("umqa_adm") || "";
+    if (legacyTok) opts.headers["X-Admin-Token"] = legacyTok;
+    if (body) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+    const r = await fetch(`${API}${path}`, opts);
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      throw new Error(d.detail || r.statusText);
+    }
+    return r.json();
+  }
+
+  function cmsUploadFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const res = await cmsApi("/api/cms/upload", "POST", { filename: file.name, data_url: reader.result });
+          resolve(res.url);
+        } catch (err) { reject(err); }
+      };
+      reader.onerror = () => reject(new Error("读取图片失败"));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("cms-exit-btn").onclick = () => {
+    visualEditActive = false;
+    editorStaff = null;
+    history.replaceState(null, "", location.pathname);
+    document.body.classList.remove("cms-editing", "cms-sim-mobile");
+    document.getElementById("cms-vp-desk").classList.add("active");
+    document.getElementById("cms-vp-mob").classList.remove("active");
+    applyLangUI();
+  };
+  document.getElementById("cms-vp-desk").onclick = () => {
+    document.body.classList.remove("cms-sim-mobile");
+    document.getElementById("cms-vp-desk").classList.add("active");
+    document.getElementById("cms-vp-mob").classList.remove("active");
+    applyLangUI();
+  };
+  document.getElementById("cms-vp-mob").onclick = () => {
+    document.body.classList.add("cms-sim-mobile");
+    document.getElementById("cms-vp-mob").classList.add("active");
+    document.getElementById("cms-vp-desk").classList.remove("active");
+    applyLangUI();
+  };
+  document.getElementById("cms-edit-group-btn").onclick = () => openCmsEditor("group_modal", "group_modal", "官方招生群弹窗内容与群二维码图片");
+  document.getElementById("cms-modal-close").onclick = () => $cmsModal.classList.remove("open");
+  $cmsModal.onclick = e => { if (e.target === $cmsModal) $cmsModal.classList.remove("open"); };
+  document.getElementById("cms-rev-close").onclick = () => $cmsRevModal.classList.remove("open");
+  $cmsRevModal.onclick = e => { if (e.target === $cmsRevModal) $cmsRevModal.classList.remove("open"); };
+
+  document.getElementById("cms-open-revs-btn").onclick = async () => {
+    $cmsRevModal.classList.add("open");
+    const box = document.getElementById("cms-rev-body");
+    box.innerHTML = `<div style="color:#64748b;font-size:13.5px">正在读取最近修改记录…</div>`;
+    try {
+      const res = await cmsApi("/api/cms/revisions?limit=30");
+      const items = res.items || [];
+      if (!items.length) {
+        box.innerHTML = `<div style="color:#64748b;font-size:13.5px">暂无可视化修改记录。</div>`;
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="cms-subcard" style="display:flex;justify-content:space-between;align-items:center;gap:10px;opacity:${it.is_reverted ? 0.6 : 1}">
+          <div>
+            <div style="font-size:12px;color:#64748b">#${it.id} · ${esc(it.created_time)} · ${esc(it.actor)}</div>
+            <strong style="font-size:13.5px;color:#0f172a">${esc(it.summary)}</strong>
+          </div>
+          ${it.is_reverted ? `<span class="pill">已撤回</span>` : `<button type="button" class="btn-navy cms-undo-one" data-rid="${it.id}" style="padding:6px 11px;font-size:12.5px">↩️ 撤回</button>`}
+        </div>
+      `).join("");
+      box.querySelectorAll(".cms-undo-one").forEach(btn => {
+        btn.onclick = async () => {
+          await cmsApi(`/api/cms/revisions/${btn.dataset.rid}/revert`, "POST");
+          $cmsRevModal.classList.remove("open");
+          await Promise.all([loadWelcome(true), refreshFacultiesData()]);
+        };
+      });
+    } catch (e) {
+      box.innerHTML = `<div style="color:#dc2626">${esc(e.message)}</div>`;
+    }
+  };
+
+  // 捕获阶段拦截点击：编辑态下点击任何带 data-cms-key 的元素均直接打开图形编辑框
+  document.addEventListener("click", (e) => {
+    if (!visualEditActive || !editorStaff) return;
+    if (e.target.closest("#cms-toolbar") || e.target.closest("#cms-modal") || e.target.closest("#cms-rev-modal") || e.target.closest(".lang-switch") || e.target.closest("#sidebar-close")) {
+      return;
+    }
+    if (document.body.classList.contains("cms-sim-mobile") && e.target.closest("#drawer-toggle") && !$sidebar.classList.contains("open")) {
+      // 手机仿真模式下点左上角“填报导航”先拉开抽屉方便编辑侧栏，抽屉内再点标题可改字
+      return;
+    }
+    const target = e.target.closest("[data-cms-key]");
+    if (!target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const key = target.getAttribute("data-cms-key");
+    const type = target.getAttribute("data-cms-type") || "i18n";
+    const label = target.getAttribute("data-cms-label") || key;
+    const extra = target.getAttribute("data-cms-extra") || "";
+    openCmsEditor(key, type, label, extra);
+  }, true);
+
+  async function saveCmsKey(configKey, value, label) {
+    await cmsApi("/api/cms/ui", "PUT", { config_key: configKey, value, label });
+    $cmsModal.classList.remove("open");
+    await Promise.all([loadWelcome(true), refreshFacultiesData()]);
+  }
+
+  async function resetCmsKey(configKey, label) {
+    if (!confirm(`确定将“${label}”恢复为系统初始默认内容吗？`)) return;
+    await cmsApi(`/api/cms/ui/${encodeURIComponent(configKey)}?label=${encodeURIComponent(label)}`, "DELETE");
+    $cmsModal.classList.remove("open");
+    await Promise.all([loadWelcome(true), refreshFacultiesData()]);
+  }
+
+  function openCmsEditor(key, type, label, extra = "") {
+    $cmsTitle.textContent = `✏️ ${label}`;
+    const hasCustom = Object.prototype.hasOwnProperty.call(rawUiConfigs, key);
+
+    if (type === "i18n" && key.startsWith("i18n.")) {
+      const shortK = key.slice(5);
+      const saved = rawUiConfigs[key] || {};
+      const zhVal = saved["zh-CN"] ?? I18N["zh-CN"][shortK] ?? "";
+      const hkVal = saved["zh-HK"] ?? "";
+      const enVal = saved["en"] ?? "";
+      const ptVal = saved["pt"] ?? "";
+      $cmsBody.innerHTML = `
+        <div class="cms-form-row">
+          <label>简体中文显示文字（必填 · 修改后繁体会自动同步转换）</label>
+          <input id="ce-zh" type="text" value="${esc(zhVal)}" />
+        </div>
+        <details style="margin-bottom:14px;font-size:12.5px;color:#475569">
+          <summary style="cursor:pointer;font-weight:600;color:var(--um-navy);margin-bottom:8px">▸ 按需单独微调 繁体中文 / English / Português（选填）</summary>
+          <div class="cms-form-row"><label>繁體中文（留空则自动按简体转换）</label><input id="ce-hk" type="text" value="${esc(hkVal)}" placeholder="${esc(I18N["zh-HK"][shortK] || "")}" /></div>
+          <div class="cms-form-row"><label>English（留空则保持默认英文）</label><input id="ce-en" type="text" value="${esc(enVal)}" placeholder="${esc(I18N["en"][shortK] || "")}" /></div>
+          <div class="cms-form-row"><label>Português（留空则保持默认葡文）</label><input id="ce-pt" type="text" value="${esc(ptVal)}" placeholder="${esc(I18N["pt"][shortK] || "")}" /></div>
+        </details>
+        ${extra === "group_modal" ? `<div style="margin-bottom:12px"><button type="button" id="ce-jump-grp" style="width:100%;padding:8px;border-radius:8px;background:#eaf2fc;color:#002855;border:1px solid #b8cfe8;font-weight:600;cursor:pointer">💬 打开招生群弹窗编辑内部说明与群二维码图片 →</button></div>` : ""}
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          ${hasCustom ? `<button type="button" id="ce-reset" style="margin-right:auto;padding:8px 12px;border-radius:8px;background:#fee2e2;color:#b91c1c;border:none;font-weight:600;cursor:pointer">↩️ 恢复初始默认</button>` : ""}
+          <button type="button" id="ce-cancel" style="padding:8px 14px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;cursor:pointer">取消</button>
+          <button type="button" class="btn-navy" id="ce-save">💾 保存并立即生效</button>
+        </div>
+      `;
+      $cmsModal.classList.add("open");
+      setTimeout(() => document.getElementById("ce-zh").focus(), 40);
+      if (document.getElementById("ce-jump-grp")) {
+        document.getElementById("ce-jump-grp").onclick = () => openCmsEditor("group_modal", "group_modal", "官方招生群弹窗内容与群二维码图片");
+      }
+      document.getElementById("ce-cancel").onclick = () => $cmsModal.classList.remove("open");
+      if (hasCustom) document.getElementById("ce-reset").onclick = () => resetCmsKey(key, label);
+      document.getElementById("ce-save").onclick = async () => {
+        const zh = document.getElementById("ce-zh").value.trim();
+        if (!zh) { alert("简体中文文案不能为空！"); return; }
+        const val = { "zh-CN": zh };
+        const hk = document.getElementById("ce-hk").value.trim();
+        const en = document.getElementById("ce-en").value.trim();
+        const pt = document.getElementById("ce-pt").value.trim();
+        if (hk) val["zh-HK"] = hk;
+        if (en) val["en"] = en;
+        if (pt) val["pt"] = pt;
+        try { await saveCmsKey(key, val, label); } catch (err) { alert(err.message); }
+      };
+      return;
+    }
+
+    if (type === "welcome") {
+      const saved = rawUiConfigs["welcome"] || {};
+      const zhVal = saved["zh-CN"] || currentWelcomeRaw;
+      $cmsBody.innerHTML = `
+        <div class="cms-form-row">
+          <label>首屏欢迎语（支持换行与 **加粗文字**）</label>
+          <textarea id="ce-wel-zh" rows="5">${esc(zhVal)}</textarea>
+        </div>
+        <details style="margin-bottom:14px;font-size:12.5px;color:#475569">
+          <summary style="cursor:pointer;font-weight:600;color:var(--um-navy);margin-bottom:8px">▸ 按需单独微调 繁體 / English / Português（选填）</summary>
+          <div class="cms-form-row"><label>繁體中文</label><textarea id="ce-wel-hk" rows="3">${esc(saved["zh-HK"] || "")}</textarea></div>
+          <div class="cms-form-row"><label>English</label><textarea id="ce-wel-en" rows="3">${esc(saved["en"] || "")}</textarea></div>
+          <div class="cms-form-row"><label>Português</label><textarea id="ce-wel-pt" rows="3">${esc(saved["pt"] || "")}</textarea></div>
+        </details>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          ${hasCustom ? `<button type="button" id="ce-reset" style="margin-right:auto;padding:8px 12px;border-radius:8px;background:#fee2e2;color:#b91c1c;border:none;font-weight:600;cursor:pointer">↩️ 恢复默认</button>` : ""}
+          <button type="button" id="ce-cancel" style="padding:8px 14px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;cursor:pointer">取消</button>
+          <button type="button" class="btn-navy" id="ce-save">💾 保存欢迎语</button>
+        </div>
+      `;
+      $cmsModal.classList.add("open");
+      document.getElementById("ce-cancel").onclick = () => $cmsModal.classList.remove("open");
+      if (hasCustom) document.getElementById("ce-reset").onclick = () => resetCmsKey("welcome", label);
+      document.getElementById("ce-save").onclick = async () => {
+        const val = { "zh-CN": document.getElementById("ce-wel-zh").value.trim() };
+        if (!val["zh-CN"]) { alert("欢迎语不能为空"); return; }
+        for (const [lk, eid] of [["zh-HK", "ce-wel-hk"], ["en", "ce-wel-en"], ["pt", "ce-wel-pt"]]) {
+          const v = document.getElementById(eid).value.trim();
+          if (v) val[lk] = v;
+        }
+        try { await saveCmsKey("welcome", val, label); } catch (err) { alert(err.message); }
+      };
+      return;
+    }
+
+    if (type === "hot_questions") {
+      const saved = rawUiConfigs["hot_questions"] || {};
+      const lines = (saved["zh-CN"] || currentHotQuestions).join("\n");
+      $cmsBody.innerHTML = `
+        <div class="cms-form-row">
+          <label>首页预设热门提问气泡（每行写一个问题，建议 3~5 个）</label>
+          <textarea id="ce-hot-zh" rows="5">${esc(lines)}</textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          ${hasCustom ? `<button type="button" id="ce-reset" style="margin-right:auto;padding:8px 12px;border-radius:8px;background:#fee2e2;color:#b91c1c;border:none;font-weight:600;cursor:pointer">↩️ 恢复默认</button>` : ""}
+          <button type="button" id="ce-cancel" style="padding:8px 14px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;cursor:pointer">取消</button>
+          <button type="button" class="btn-navy" id="ce-save">💾 保存热门提问</button>
+        </div>
+      `;
+      $cmsModal.classList.add("open");
+      document.getElementById("ce-cancel").onclick = () => $cmsModal.classList.remove("open");
+      if (hasCustom) document.getElementById("ce-reset").onclick = () => resetCmsKey("hot_questions", label);
+      document.getElementById("ce-save").onclick = async () => {
+        const arr = document.getElementById("ce-hot-zh").value.split("\n").map(s => s.trim()).filter(Boolean);
+        if (!arr.length) { alert("请至少保留 1 个预设提问"); return; }
+        try { await saveCmsKey("hot_questions", { ...saved, "zh-CN": arr }, label); } catch (err) { alert(err.message); }
+      };
+      return;
+    }
+
+    if (type === "timelines") {
+      const mRounds = ((allTimelines.master && allTimelines.master.rounds) || []).map(r => `${r.label} | ${r.date}`).join("\n");
+      const pRounds = ((allTimelines.phd && allTimelines.phd.rounds) || []).map(r => `${r.label} | ${r.date}`).join("\n");
+      $cmsBody.innerHTML = `
+        <div class="cms-form-row">
+          <label>硕士（Master）各期日程（每行一期，格式：期数名称 | 起止日期）</label>
+          <textarea id="ce-tl-m" rows="3">${esc(mRounds)}</textarea>
+        </div>
+        <div class="cms-form-row">
+          <label>博士（Doctoral）各期日程（每行一期，格式：期数名称 | 起止日期）</label>
+          <textarea id="ce-tl-p" rows="3">${esc(pRounds)}</textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          ${hasCustom ? `<button type="button" id="ce-reset" style="margin-right:auto;padding:8px 12px;border-radius:8px;background:#fee2e2;color:#b91c1c;border:none;font-weight:600;cursor:pointer">↩️ 恢复默认日程</button>` : ""}
+          <button type="button" id="ce-cancel" style="padding:8px 14px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;cursor:pointer">取消</button>
+          <button type="button" class="btn-navy" id="ce-save">💾 保存网申日程</button>
+        </div>
+      `;
+      $cmsModal.classList.add("open");
+      document.getElementById("ce-cancel").onclick = () => $cmsModal.classList.remove("open");
+      if (hasCustom) document.getElementById("ce-reset").onclick = () => resetCmsKey("timelines", label);
+      document.getElementById("ce-save").onclick = async () => {
+        const parseLines = txt => txt.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+          const [a, ...rest] = l.split("|");
+          return { label: (a || "").trim(), date: rest.join("|").trim() };
+        }).filter(r => r.label && r.date);
+        const val = {
+          master: { ...(allTimelines.master || {}), rounds: parseLines(document.getElementById("ce-tl-m").value) },
+          phd: { ...(allTimelines.phd || {}), rounds: parseLines(document.getElementById("ce-tl-p").value) },
+        };
+        try { await saveCmsKey("timelines", val, label); } catch (err) { alert(err.message); }
+      };
+      return;
+    }
+
+    if (type === "group_modal") {
+      const items = (groupInfo && groupInfo.items && groupInfo.items.length >= 2) ? groupInfo.items : [
+        { id: "FIC", title: "信息学院（FIC）硕士官方招生群", badge: "学院官方招生群 · 实时群码", scope: "", qr: "/static/images/group_qr_fic.png" },
+        { id: "FEG", title: "工学院（FEG）硕士官方招生群", badge: "学院官方招生群 · 实时群码", scope: "", qr: "/static/images/group_qr_feg.png" },
+      ];
+      const fic = items[0];
+      const feg = items[1];
+      $cmsBody.innerHTML = `
+        <div class="cms-form-row">
+          <label>弹窗主标题</label>
+          <input id="cg-name" type="text" value="${esc(groupInfo.name || t("groupCard"))}" />
+        </div>
+        <div class="cms-form-row">
+          <label>弹窗顶部引导说明</label>
+          <input id="cg-desc" type="text" value="${esc(groupInfo.desc || t("groupDesc"))}" />
+        </div>
+        <div class="cms-subcard">
+          <strong style="color:var(--um-navy);font-size:13.5px;display:block;margin-bottom:8px">① 信息学院（FIC）群卡片与二维码</strong>
+          <div class="cms-form-row"><label>卡片标题</label><input id="cg-fic-t" type="text" value="${esc(fic.title)}" /></div>
+          <div class="cms-form-row"><label>角标说明</label><input id="cg-fic-b" type="text" value="${esc(fic.badge || "")}" /></div>
+          <div class="cms-form-row"><label>包含专业说明</label><textarea id="cg-fic-s" rows="2">${esc(fic.scope || "")}</textarea></div>
+          <div class="cms-form-row" style="margin-bottom:0">
+            <label>二维码图片（点击右侧按钮可直接上传新二维码图片）</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="cg-fic-qr" type="text" value="${esc(fic.qr)}" style="flex:1" />
+              <label style="margin:0"><input type="file" id="cg-fic-file" accept="image/*" style="display:none" /><span class="btn-navy" style="display:inline-block;padding:7px 11px;font-size:12.5px;cursor:pointer;border-radius:8px">📷 上传新码</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="cms-subcard">
+          <strong style="color:var(--um-navy);font-size:13.5px;display:block;margin-bottom:8px">② 工学院（FEG）群卡片与二维码</strong>
+          <div class="cms-form-row"><label>卡片标题</label><input id="cg-feg-t" type="text" value="${esc(feg.title)}" /></div>
+          <div class="cms-form-row"><label>角标说明</label><input id="cg-feg-b" type="text" value="${esc(feg.badge || "")}" /></div>
+          <div class="cms-form-row"><label>包含专业说明</label><textarea id="cg-feg-s" rows="2">${esc(feg.scope || "")}</textarea></div>
+          <div class="cms-form-row" style="margin-bottom:0">
+            <label>二维码图片</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="cg-feg-qr" type="text" value="${esc(feg.qr)}" style="flex:1" />
+              <label style="margin:0"><input type="file" id="cg-feg-file" accept="image/*" style="display:none" /><span class="btn-navy" style="display:inline-block;padding:7px 11px;font-size:12.5px;cursor:pointer;border-radius:8px">📷 上传新码</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="cms-form-row">
+          <label>弹窗底部备注小字</label>
+          <textarea id="cg-note" rows="2">${esc(groupInfo.note || "")}</textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          ${hasCustom ? `<button type="button" id="ce-reset" style="margin-right:auto;padding:8px 12px;border-radius:8px;background:#fee2e2;color:#b91c1c;border:none;font-weight:600;cursor:pointer">↩️ 恢复默认</button>` : ""}
+          <button type="button" id="ce-cancel" style="padding:8px 14px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;cursor:pointer">取消</button>
+          <button type="button" class="btn-navy" id="ce-save">💾 保存招生群设置</button>
+        </div>
+      `;
+      $cmsModal.classList.add("open");
+      document.getElementById("cg-fic-file").onchange = async e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) { try { document.getElementById("cg-fic-qr").value = await cmsUploadFile(f); } catch (err) { alert(err.message); } }
+      };
+      document.getElementById("cg-feg-file").onchange = async e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) { try { document.getElementById("cg-feg-qr").value = await cmsUploadFile(f); } catch (err) { alert(err.message); } }
+      };
+      document.getElementById("ce-cancel").onclick = () => $cmsModal.classList.remove("open");
+      if (hasCustom) document.getElementById("ce-reset").onclick = () => resetCmsKey("group_modal", label);
+      document.getElementById("ce-save").onclick = async () => {
+        const val = {
+          name: document.getElementById("cg-name").value.trim(),
+          desc: document.getElementById("cg-desc").value.trim(),
+          note: document.getElementById("cg-note").value.trim(),
+          url: groupInfo.url || "",
+          items: [
+            { id: "FIC", title: document.getElementById("cg-fic-t").value.trim(), badge: document.getElementById("cg-fic-b").value.trim(), scope: document.getElementById("cg-fic-s").value.trim(), qr: document.getElementById("cg-fic-qr").value.trim() },
+            { id: "FEG", title: document.getElementById("cg-feg-t").value.trim(), badge: document.getElementById("cg-feg-b").value.trim(), scope: document.getElementById("cg-feg-s").value.trim(), qr: document.getElementById("cg-feg-qr").value.trim() },
+          ],
+        };
+        try { await saveCmsKey("group_modal", val, label); } catch (err) { alert(err.message); }
+      };
+    }
+  }
+})();
+</script>
+</body>
+</html>

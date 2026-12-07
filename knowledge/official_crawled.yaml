@@ -1,0 +1,70 @@
+# 澳门大学官方网站（GRS / FIC / FEG / FO / SRS）抓取与核验政策条目（Tier 1: official）
+# 本文件由 scripts/sync_um_official.py 辅助同步维护，优先级高于实操指引（Tier 2: guide）。
+
+- id: official-grs-application-rules
+  source_tier: official
+  academic_year: "2027/2028"
+  category: policy
+  degree: all
+  faculties: []
+  title: 澳门大学研究生院（GRS）网上报名与志愿更改官方规定
+  keywords: [报名规定, 更改志愿, 退费, 报名费退还, 重复报名, 虚假材料, defer, 延期入学]
+  content: |
+    依据澳门大学研究生院（GRS）《网上报名须知》官方规定：
+    1. **报名费不予退还**：中国内地申请人网上报名费为澳门元/港币 **250 元**（本地及其他境外申请人一般为 **200 元**）；一经缴交，无论申请人是否完成申请、是否获录取或主动放弃，**已缴报名费概不退还（Non-refundable）亦不可转让**。
+    2. **志愿提交后不可更改**：正式提交博士、硕士或学士后证书/文凭课程申请后，**一律不接受更改所报读课程志愿（No request for change of choice of programmes）**。
+    3. **保留入学资格（Deferral）规定**：获录取新生一般须按录取通知书指定学期注册入学；除因严重健康原因并获批外，一般不设跨学年保留入学资格，具体须向研究生院（`gradschool@um.edu.mo`）书面查询。
+    4. **不得双重注册**：学生在澳门大学注册修读课程期间，不得同时在澳门大学或其他高等教育机构注册修读任何其他高等教育课程。
+  source_url: https://grs.um.edu.mo/index.php/prospective-students/how-to-apply/
+  verified_at: "2026-12-04"
+
+- id: official-fo-tuition-payment
+  source_tier: official
+  academic_year: "2027/2028"
+  category: finance
+  degree: all
+  faculties: []
+  title: 澳门大学学费分期缴纳与留位费抵扣官方规定（财务部 FO & GRS）
+  keywords: [学费怎么交, 分期交学费, 留位费多少钱, 留位费退不退, 电汇, 账单, Debit Note]
+  content: |
+    依据澳门大学研究生院（GRS）及财务部（Finance Office, FO）学费缴付指引：
+    1. **按学期分期缴交**：全日制硕士（一般正常修读期 2 年，共 4 个学期）及博士课程的学费**并非一次性交齐全部学年**，而是由财务部按学期发出电子缴费通知单（`e-Debit Note`），按正常修读期分学期缴交。
+    2. **留位费（Non-refundable Deposit）**：非本地新生获录取后，须在录取通知书指定截止日期前缴付留位费以确认学位；**留位费一经缴交概不退还**，新生按期完成注册后，该笔留位费将自动全额抵扣第一期应缴学费。
+    3. **缴费方式**：支持网上信用卡（Visa / MasterCard / 银联在线）、聚易用 / 澳门中银手机银行或跨境银行电汇；有关具体账单金额、汇款手续费及缴费状态查询，请直接联系澳门大学财务部（`fo@um.edu.mo`，电话 `+853 8822 8349 / 8054`）。
+  source_url: https://grs.um.edu.mo/index.php/prospective-students/tuition-fees-and-other-fees/
+  verified_at: "2026-12-04"
+
+- id: official-fic-overview
+  source_tier: official
+  academic_year: "2027/2028"
+  category: faculty_official
+  degree: all
+  faculties: [FIC]
+  title: 信息科学及计算学院（FIC）官方课程架构与招生说明
+  keywords: [FIC课程, 信息学院官网, MSICCS, MSICAI, MSICFT, MSICIOT, MSICRAS, MSICECT, MSABDTS, 微电子招生]
+  content: |
+    依据澳门大学信息科学及计算学院（Faculty of Information Science and Computing, `FIC`）及研究生院官方公布课程目录：
+    1. **学院直属理学硕士学位课程（6项）**：计算机科学（`MSCS`）、人工智能（`MSICAI`）、金融科技（`MSICFT`）、物联网（`MSICIOT`）、机器人与自主系统（`MSICRAS`）、电子商贸技术（`MSICECT`）。
+    2. **跨院共建与院所联招硕士课程**：
+       - **理学硕士学位（数据科学，`MSABDTS`，2年制 30 学分）**：由数据科学研究中心（`CDS`，现隶属 `IAIBS`，官方课程专页 https://cds.iaibs.um.edu.mo/postgraduate-programme/ ）统筹，`FIC` 讲授 4 门核心基础课（数据科学编程、实用机器学习、数据库分析、数据可视化）并主导“人工智能应用”等核心方向实质招生，全项目共设人工智能应用、金融科技、市场营销分析、数据战略与合规管理、精准医学、计算语言学、教学分析、智慧政务 8 大专业范畴（本科均分一般须达 GPA 2.8/4.0 或 75/100 以上）；
+       - **微电子学硕士课程**：含 **2 年制授课型理学硕士（MSc in Microelectronics）** 与 **3 年制研究型哲学硕士（MPhil in Microelectronics）**，依托微电子研究院（`IME`）与 `FIC` 微电子系联合培养，实质招生由 `FIC` 负责。
+    3. **博士学位课程**：哲学博士学位（计算机科学，PhD in Computer Science）及微电子学方向博士。
+    4. **官方核实渠道**：学院官网 https://fic.um.edu.mo/ ｜ 咨询邮箱 `fic.enquiry@um.edu.mo` ｜ 电话 `+853 8822 4963`。
+  source_url: https://fic.um.edu.mo/
+  verified_at: "2026-12-04"
+
+- id: official-feg-overview
+  source_tier: official
+  academic_year: "2027/2028"
+  category: faculty_official
+  degree: all
+  faculties: [FEG]
+  title: 工学院（FEG）官方硕博课程目录与招生说明
+  keywords: [FEG课程, 工学院官网, 电机及电脑工程, 机电工程, 土木工程, 建造项目管理, 智慧海洋技术, 智能电网, 智能医学工程]
+  content: |
+    依据澳门大学工学院（Faculty of Engineering, `FEG`）及研究生院官方公布课程目录：
+    1. **学院直属理学硕士学位课程（8项）**：电机及电脑工程、机电工程、土木工程（含水力及环境工程方向）、建造项目管理、海岸带环境与安全、智慧海洋技术、智能电网、智能医学工程。
+    2. **哲学博士学位课程（PhD）**：电机及电脑工程、机电工程、土木工程、应用数学等工程学科方向（具体以当期博士招生简章及导师课题为准）。
+    3. **官方核实渠道**：学院官网 https://feg.um.edu.mo/ ｜ 咨询邮箱 `feg.enquiry@um.edu.mo` ｜ 电话 `+853 8822 4963`。
+  source_url: https://feg.um.edu.mo/
+  verified_at: "2026-12-04"
